@@ -1,0 +1,110 @@
+{
+  "case": "merge-wiring",
+  "manifest": "../manifests/merge-wiring-darwin-amd64.json",
+  "archiveSHA256": "c15e0cd79d81b9c5030bd1f486c235d1fc9b1eb31b471dfe768b6cf9c949cf9a",
+  "previousAttempt": {
+    "pytest": "1 failed in 8.08s",
+    "cause": "server-merge 将框架启动日志与目录 JSON 同时写入 stdout，json.loads 报 Extra data",
+    "runId": "0cf78c8f89b0435a8b86b04ea34f1725",
+    "manifestSHA256": "49111a1fb263c0c54863f7a1d83f86def5debbe0da1b373bc8e5392e9a7be324",
+    "processExitCodes": {
+      "game": 0,
+      "gate-a": 0,
+      "gate-b": 0,
+      "login-a": 0,
+      "login-b": 0
+    },
+    "dependenciesStopped": {
+      "redis": true,
+      "mongo": true,
+      "nats": true,
+      "etcd": true
+    },
+    "observations": {
+      "configSnapshot": {
+        "sha256": "c759630e61da6630a275ae0819ea0540eca90adc5c3232436d0ed2f406a892b3",
+        "sourceArchiveSHA256": "c15e0cd79d81b9c5030bd1f486c235d1fc9b1eb31b471dfe768b6cf9c949cf9a",
+        "version": "301392f7fbcc099a15dd66324f0db7062856e688243616907acdc6d5e757443e"
+      },
+      "environmentRunId": "0cf78c8f89b0435a8b86b04ea34f1725"
+    }
+  },
+  "pytest": "1 passed in 8.61s",
+  "runId": "80ff56abd2b74f72b76ef873b028aa19",
+  "manifestSHA256": "1cfd088a9ad16e5ad47394a2465c78df622dfe69415fb110b19c05432cf1fec9",
+  "processExitCodes": {
+    "game": 0,
+    "gate-a": 0,
+    "gate-b": 0,
+    "login-a": 0,
+    "login-b": 0
+  },
+  "dependenciesStopped": {
+    "redis": true,
+    "mongo": true,
+    "nats": true,
+    "etcd": true
+  },
+  "observations": {
+    "configSnapshot": {
+      "sha256": "915ec207eeee526a93f20f18294905046bfef3367c06b641d84202468fd7efb5",
+      "sourceArchiveSHA256": "c15e0cd79d81b9c5030bd1f486c235d1fc9b1eb31b471dfe768b6cf9c949cf9a",
+      "version": "301392f7fbcc099a15dd66324f0db7062856e688243616907acdc6d5e757443e"
+    },
+    "servers": {
+      "loginChecks": [
+        {
+          "url": "http://127.0.0.1:54575",
+          "serverIDs": [
+            1,
+            2,
+            1001
+          ]
+        },
+        {
+          "url": "http://127.0.0.1:54577",
+          "serverIDs": [
+            1,
+            2,
+            1001
+          ]
+        }
+      ]
+    },
+    "directory": {
+      "id": 1
+    },
+    "wiring": {
+      "locatorDB": 14,
+      "locatorEndpoint": "127.0.0.1:54578",
+      "locatorPrefix": "/clusterctl/80ff56abd2b74f72b76ef873b028aa19/due",
+      "mongoDatabase": "clusterctl",
+      "mongoDatabases": {
+        "main": "clusterctl",
+        "role": "clusterctl",
+        "user": "clusterctl"
+      },
+      "mongoEndpoints": {
+        "main": "127.0.0.1:54579",
+        "role": "127.0.0.1:54579",
+        "user": "127.0.0.1:54579"
+      },
+      "mongoMergePresent": false,
+      "mongoRolePresent": false,
+      "mongoUserPresent": false,
+      "nid": "",
+      "probeID": 1,
+      "redisDB": 14,
+      "redisEndpoint": "127.0.0.1:54578",
+      "redisRolePresent": false
+    },
+    "exits": {
+      "login-b": 0,
+      "login-a": 0,
+      "gate-b": 0,
+      "gate-a": 0,
+      "game": 0
+    },
+    "environmentRunId": "80ff56abd2b74f72b76ef873b028aa19"
+  }
+}

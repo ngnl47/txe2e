@@ -1,0 +1,57 @@
+{
+  "result": "1 passed in 9.65s",
+  "manifest": "manifests/account-takeover-darwin-amd64.json",
+  "manifestSHA256": "ca68bbfe63904281098761257f3ef01c40854bb4b616d72d10a7fb2c0e0a74d7",
+  "inputs": {
+    "conftest.py": "b88270882ecb9345888ce0b7f60f6d924be169e76e26e4bd7aadce2218586a03",
+    "tests/test_account_creation.py": "ddb46bf1a57f5312cb89f94d1d7284d1d315364de3c581531e0be6459a62d7a6",
+    "tools/check_environment.py": "e90c546cee4a11b34a625bb170104d47837041f25d32bc38aeb6a97570c48404",
+    "topologies/account.json": "a174eea95dd2d9795a9337e50a0ffbafd156ab9ed9bdce252dd5b513034b28a8"
+  },
+  "observations": {
+    "gameNIDs": [
+      "txgame-test-504dbd1e-b5df-4e94-ace0-6f0fa55c840f.Z2FtZQ",
+      "txgame-test-dad80569-29a9-434e-b542-3ab2062112c8.Z2FtZQ"
+    ],
+    "attempts": [
+      {
+        "creation": {
+          "accountID": 300000000001,
+          "roleID": 100000000001,
+          "sessionID": 19,
+          "createRequests": 1,
+          "roleLoginRequests": 1
+        },
+        "snapshot": {
+          "accountID": 300000000001,
+          "roleID": 100000000001,
+          "originServerID": 1001,
+          "pendingCount": 0,
+          "accountNode": "txgame-test-504dbd1e-b5df-4e94-ace0-6f0fa55c840f.Z2FtZQ",
+          "roleNode": "txgame-test-dad80569-29a9-434e-b542-3ab2062112c8.Z2FtZQ"
+        }
+      }
+    ],
+    "borrow": {
+      "nonForceRejected": true,
+      "forcedTakeover": true,
+      "playerReturned": true,
+      "oldRecoveryRejected": true,
+      "oldAccountRejected": true,
+      "gmRestored": true,
+      "logoutRejected": true,
+      "sessionIDs": [
+        23,
+        25,
+        28
+      ],
+      "gateInstanceIDs": [
+        "txgame-test-6607279b-6638-4966-bef9-90401bed7c31",
+        "txgame-test-dc108bcc-b23b-4c30-b071-637559d101f4"
+      ]
+    },
+    "environmentRunId": "17b06cc1e7d44f9e944900fba3de9085"
+  },
+  "exitedProcesses": 5,
+  "removedContainers": 4
+}

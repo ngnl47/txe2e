@@ -1,0 +1,259 @@
+{
+  "result": "1 passed in 7.90s",
+  "manifest": "manifests/instance-budget-darwin-amd64.json",
+  "manifestSHA256": "0bedc31848e554091fbd34e9d1a6bcaf3004bcb962bd498f43d82ba7b28dab4d",
+  "inputs": {
+    "conftest.py": "94279fc0650d208c4f18390056576796db9c540f2d966e4042f764cefe9f4965",
+    "tests/test_dual_gate.py": "dc8c8e94c48fa77c484bcf92d4accf4224dd0740c49592a4a405eb550c112cb4",
+    "tools/check_environment.py": "e90c546cee4a11b34a625bb170104d47837041f25d32bc38aeb6a97570c48404",
+    "topologies/dual-gate.json": "090ae27e3bdab4236fe3c263af96577b06553044ff2e865e9168595036f6a2af"
+  },
+  "observations": {
+    "limits": {
+      "gate-a": {
+        "time": "2026-12-06T03:14:50.770+08:00",
+        "level": "INFO",
+        "source": "service/service.go:125",
+        "message": "msgq service initialized",
+        "endpoint": "127.0.0.1:65453",
+        "maxBacklogMessages": 1024,
+        "maxBacklogBytes": 1048576,
+        "maxTotalBacklogBytes": 8192,
+        "replayReclaimWatermark": 4096
+      },
+      "gate-b": {
+        "time": "2026-12-06T03:14:50.874+08:00",
+        "level": "INFO",
+        "source": "service/service.go:125",
+        "message": "msgq service initialized",
+        "endpoint": "127.0.0.1:65456",
+        "maxBacklogMessages": 1024,
+        "maxBacklogBytes": 1048576,
+        "maxTotalBacklogBytes": 8192,
+        "replayReclaimWatermark": 4096
+      }
+    },
+    "budget-detached": {
+      "victim": {
+        "role": 100000000001,
+        "sid": 15,
+        "cid": 1,
+        "attached": false
+      },
+      "healthy": {
+        "role": 100000000002,
+        "sid": 18,
+        "cid": 2,
+        "attached": true
+      }
+    },
+    "budget-recovered": {
+      "victim": {
+        "role": 100000000001,
+        "sid": 20,
+        "cid": 1,
+        "attached": true
+      },
+      "healthy": {
+        "role": 100000000002,
+        "sid": 18,
+        "cid": 2,
+        "attached": true
+      }
+    },
+    "client": {
+      "old": {
+        "roleID": 100000000001,
+        "sessionID": 15
+      },
+      "fresh": {
+        "roleID": 100000000001,
+        "sessionID": 20
+      },
+      "healthy": {
+        "roleID": 100000000002,
+        "sessionID": 18
+      },
+      "rejection": "SessionEndedError",
+      "empty": {
+        "sessions": 2,
+        "messages": 0,
+        "bytes": 0,
+        "charged": 0,
+        "reclaimed": 0
+      },
+      "pending": {
+        "sessions": 2,
+        "messages": 2,
+        "bytes": 3054,
+        "charged": 3182,
+        "reclaimed": 0
+      },
+      "reclaimed": {
+        "sessions": 1,
+        "messages": 2,
+        "bytes": 1620,
+        "charged": 1748,
+        "reclaimed": 1
+      },
+      "finalA": {
+        "sessions": 1,
+        "messages": 0,
+        "bytes": 0,
+        "charged": 0,
+        "reclaimed": 1
+      },
+      "finalB": {
+        "sessions": 1,
+        "messages": 0,
+        "bytes": 0,
+        "charged": 0,
+        "reclaimed": 0
+      },
+      "healthyConsumed": [
+        {
+          "seq": 1,
+          "command": "GlobalNotify"
+        },
+        {
+          "seq": 2,
+          "command": "System_PublishNotifyResp"
+        },
+        {
+          "seq": 3,
+          "command": "System_Pong"
+        },
+        {
+          "seq": 4,
+          "command": "System_SubscribeNotifyResp"
+        },
+        {
+          "seq": 5,
+          "command": "System_PublishNotifyResp"
+        },
+        {
+          "seq": 6,
+          "command": "System_PublishNotifyResp"
+        },
+        {
+          "seq": 7,
+          "command": "GlobalNotify"
+        },
+        {
+          "seq": 8,
+          "command": "System_PublishNotifyResp"
+        },
+        {
+          "seq": 9,
+          "command": "System_PublishNotifyResp"
+        },
+        {
+          "seq": 10,
+          "command": "GlobalNotify"
+        },
+        {
+          "seq": 11,
+          "command": "System_PublishNotifyResp"
+        }
+      ],
+      "baseline": {},
+      "first": {
+        "itemId": 1,
+        "quantity": 1
+      },
+      "missed": {
+        "itemId": 2,
+        "quantity": 1
+      },
+      "covered": {
+        "itemId": 1,
+        "quantity": 1
+      },
+      "snapshot": {
+        "1": 2,
+        "2": 1
+      },
+      "incremental": {
+        "itemId": 2,
+        "quantity": 1
+      },
+      "view": {
+        "1": 2,
+        "2": 2
+      },
+      "readback": {
+        "1": 2,
+        "2": 2
+      },
+      "freshConsumed": [
+        {
+          "seq": 1,
+          "command": "GlobalNotify"
+        },
+        {
+          "seq": 2,
+          "command": "System_PublishNotifyResp"
+        },
+        {
+          "seq": 3,
+          "command": "System_Pong"
+        },
+        {
+          "seq": 4,
+          "command": "Bag_ClaimResp"
+        },
+        {
+          "seq": 5,
+          "command": "System_PublishNotifyResp"
+        },
+        {
+          "seq": 6,
+          "command": "System_SubscribeNotifyResp"
+        },
+        {
+          "seq": 7,
+          "command": "Bag_ClaimResp"
+        },
+        {
+          "seq": 8,
+          "command": "GlobalNotify"
+        },
+        {
+          "seq": 9,
+          "command": "System_PublishNotifyResp"
+        },
+        {
+          "seq": 10,
+          "command": "Bag_GetResp"
+        },
+        {
+          "seq": 11,
+          "command": "Bag_ClaimResp"
+        },
+        {
+          "seq": 12,
+          "command": "GlobalNotify"
+        },
+        {
+          "seq": 13,
+          "command": "System_PublishNotifyResp"
+        },
+        {
+          "seq": 14,
+          "command": "Bag_GetResp"
+        },
+        {
+          "seq": 15,
+          "command": "GlobalNotify"
+        }
+      ]
+    },
+    "environmentRunId": "3a1089a97cf949809c998f879de904f4"
+  },
+  "exitedProcesses": 4,
+  "removedContainers": 4,
+  "priorAttempts": [
+    "首次启动因环境工具的局部变量遮蔽而失败，未进入预算断言。",
+    "修复后首次定向通过（8.39 秒），随后退役旧入口。"
+  ]
+}

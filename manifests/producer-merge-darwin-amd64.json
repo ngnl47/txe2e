@@ -1,0 +1,102 @@
+{
+  "platform": "darwin/amd64",
+  "artifacts": {
+    "program.tar.gz": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        }
+      },
+      "path": "program.tar.gz",
+      "sha256": "d8737829d8af2ff70a1f3d0d6f0e4844339e91a5ce51bee2a6beba1e386b79f5"
+    },
+    "txbot": {
+      "commit": "6f71fb609513dd8ea468200aada6213739a3d047",
+      "dirty": true,
+      "project": "txbot",
+      "path": "txbot",
+      "sha256": "e5befe5b8c765b4b47d730254203971a8e019985a5b81e75e871213651cdd71c",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        },
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        }
+      }
+    },
+    "clusterctl": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "runtime": "Python >= 3.12",
+      "path": "clusterctl",
+      "sha256": "4d49a3b234eca5c998743f94cc6b0904c6a5d0278761f8eb679483932b30a916"
+    },
+    "server-merge": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        }
+      },
+      "path": "server-merge",
+      "sha256": "948b19f729f38b3ceba6bd0648eaa72f4aca3f11d462234917f87dbe738f3df4"
+    },
+    "merge-observe": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        }
+      },
+      "path": "merge-observe",
+      "sha256": "e4acb504d13a5ae26f46cf286c99f3517110278a9a34e8e382c23aa5fe798efa"
+    },
+    "merge-config.tar.gz": {
+      "project": "txgame",
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "sourceArchiveSHA256": "d8737829d8af2ff70a1f3d0d6f0e4844339e91a5ce51bee2a6beba1e386b79f5",
+      "version": "301392f7fbcc099a15dd66324f0db7062856e688243616907acdc6d5e757443e",
+      "path": "merge-config.tar.gz",
+      "sha256": "b7a50540fe4568a97f3c13557795b0f6a0e4ee776020be5078639c83a3b2b502"
+    },
+    "merge-player.mjs": {
+      "commit": "fb61f237b10bf97fc449bd4593c19b34103a1f64",
+      "dirty": true,
+      "project": "txclient",
+      "node": "v26.0.0",
+      "path": "merge-player.mjs",
+      "sha256": "7ea527d6ddb291e3cd982b674c9659efd3dcd8c9f6bcc7ade0b2dbcb296f5dbc"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "result": "1 passed in 7.33s",
+  "manifest": "manifests/account-creation-darwin-amd64.json",
+  "manifestSHA256": "54ebc2e6ea60623204a52e3fa6b669320773ee4732bd17b6486f2b33cbbc3fa3",
+  "inputs": {
+    "conftest.py": "b88270882ecb9345888ce0b7f60f6d924be169e76e26e4bd7aadce2218586a03",
+    "tests/test_account_creation.py": "f10c1908e0208f7689f12db42a2c7ca0716e455239554353fe61de4c84e0012f",
+    "tools/check_environment.py": "e90c546cee4a11b34a625bb170104d47837041f25d32bc38aeb6a97570c48404",
+    "topologies/account.json": "a174eea95dd2d9795a9337e50a0ffbafd156ab9ed9bdce252dd5b513034b28a8"
+  },
+  "nodes": {
+    "first-game": "txgame-test-cc171737-13fc-4718-b059-ca927ec6001c.Z2FtZQ",
+    "second-game": "txgame-test-e60b1c2c-3c8a-46bf-a352-02839e78395a.Z2FtZQ",
+    "gate-a": "txgame-test-84547dd9-ee3c-4640-882e-6ed053674247",
+    "gate-b": "txgame-test-08ca28ff-8952-46e5-a44f-c92b3d9b96e0",
+    "login": "txgame-test-2cc16dea-3d74-4c6e-87ee-bd3f2be9dea7"
+  },
+  "observations": {
+    "gameNIDs": [
+      "txgame-test-cc171737-13fc-4718-b059-ca927ec6001c.Z2FtZQ",
+      "txgame-test-e60b1c2c-3c8a-46bf-a352-02839e78395a.Z2FtZQ"
+    ],
+    "attempts": [
+      {
+        "creation": {
+          "accountID": 300000000001,
+          "roleID": 100000000001,
+          "sessionID": 19,
+          "createRequests": 1,
+          "roleLoginRequests": 1
+        },
+        "snapshot": {
+          "accountID": 300000000001,
+          "roleID": 100000000001,
+          "originServerID": 1001,
+          "pendingCount": 0,
+          "accountNode": "txgame-test-e60b1c2c-3c8a-46bf-a352-02839e78395a.Z2FtZQ",
+          "roleNode": "txgame-test-cc171737-13fc-4718-b059-ca927ec6001c.Z2FtZQ"
+        }
+      }
+    ],
+    "environmentRunId": "a682a5a35b2843aabaa2d43658899912"
+  },
+  "exitedProcesses": 5,
+  "removedContainers": 4
+}

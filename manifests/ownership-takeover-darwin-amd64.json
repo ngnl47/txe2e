@@ -1,0 +1,75 @@
+{
+  "artifacts": {
+    "program.tar.gz": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "path": "program.tar.gz",
+      "sha256": "c15e0cd79d81b9c5030bd1f486c235d1fc9b1eb31b471dfe768b6cf9c949cf9a",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        },
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        }
+      }
+    },
+    "txbot": {
+      "commit": "6f71fb609513dd8ea468200aada6213739a3d047",
+      "dirty": true,
+      "project": "txbot",
+      "path": "txbot",
+      "sha256": "e5befe5b8c765b4b47d730254203971a8e019985a5b81e75e871213651cdd71c",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        },
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        }
+      }
+    },
+    "clusterctl": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "path": "clusterctl",
+      "runtime": "Python >= 3.12",
+      "sha256": "3952458c3d8fcea42f40d912440a46dd8100530b4f7dc98ec151da302a2b6395"
+    },
+    "account-access.mjs": {
+      "path": "account-access.mjs",
+      "project": "txclient",
+      "commit": "fb61f237b10bf97fc449bd4593c19b34103a1f64",
+      "dirty": true,
+      "sha256": "116fc8892754ee3c95fbbc24587f9ff9006ffcbacc5f09ce55f64e129a960457",
+      "node": "v26.0.0"
+    },
+    "account-observe": {
+      "path": "account-observe",
+      "project": "txgame",
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "sha256": "907868dd47e28f5e2ad1dacee847087637a6e544a68247102048a519d3ac34ae",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        },
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        }
+      }
+    }
+  },
+  "platform": "darwin/amd64"
+}

@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-06",
+  "platform": "darwin/amd64",
+  "manifest": "clusterctl-darwin-amd64.json",
+  "manifestSHA256": "3806047c596ac884ac2122dd16f1207a8913eeec7c7e7f5bf3df7a3f35a9f598",
+  "driverSHA256": "c5055111b6d4cfd7bd59d6eecb9af6b039d3e4886eb95ab13499f9d2c339c772",
+  "result": "passed",
+  "cases": [
+    {
+      "case": "lobby",
+      "observations": {
+        "login": {
+          "roleId": 100000000001,
+          "sessionId": 12,
+          "ack": 0
+        },
+        "afterRestart": {
+          "roleId": 100000000002,
+          "sessionId": 22,
+          "ack": 0
+        }
+      },
+      "environment": {
+        "runId": "4681491ab7c4411eabd10796c99956ad",
+        "topology": "lobby",
+        "containers": {
+          "redis": {
+            "id": "cecf439a8ed1e6371cb8cb733e3f4969723e56a955d7096f9fe38cf538305900",
+            "image": "redis:8.8",
+            "stopped": true
+          },
+          "mongo": {
+            "id": "38474d74911505bda7301b2ada8540ed1e2d6b679c0bed916ef53b83d83207c7",
+            "image": "mongo:8.0",
+            "stopped": true
+          },
+          "nats": {
+            "id": "8f62609236c319f0627deb4f4ad46049c76ba0caf1bb40763c45eefaa41c003e",
+            "image": "nats:2.14.6-alpine",
+            "stopped": true
+          },
+          "etcd": {
+            "id": "c9fb47e70320c4d379c8b6b1bbc19bcc22ecf69271a689da234a2b552a9bfd8d",
+            "image": "quay.io/coreos/etcd:v3.5.15",
+            "stopped": true
+          }
+        },
+        "nodes": [
+          {
+            "node": "game",
+            "pid": 12159,
+            "endpoint": "127.0.0.1:58721",
+            "log": "0-game.log",
+            "instanceId": "txgame-test-d3f2b770-f765-4102-9090-9d8777142e7c",
+            "exitCode": 0
+          },
+          {
+            "node": "gate",
+            "pid": 12163,
+            "endpoint": "127.0.0.1:58723",
+            "log": "1-gate.log",
+            "instanceId": "txgame-test-2dac0ac1-ce82-454e-b433-95c95e3059c6",
+            "exitCode": 0
+          },
+          {
+            "node": "login",
+            "pid": 12167,
+            "endpoint": "127.0.0.1:58725",
+            "log": "2-login.log",
+            "instanceId": "txgame-test-3ac777d3-4c00-4254-af39-31443cba912f",
+            "exitCode": 0
+          },
+          {
+            "node": "gate",
+            "pid": 12172,
+            "endpoint": "127.0.0.1:58723",
+            "log": "3-gate.log",
+            "instanceId": "txgame-test-b93db497-7c2a-4dce-af58-0ebc4fbfc975",
+            "exitCode": 0
+          }
+        ],
+        "status": "stopped",
+        "package": {
+          "kind": "ordinary-test-package",
+          "archiveSHA256": "763cf3fd50e456523736d6c421318189930fd958dbf780c517e9f0e0a9a6e670",
+          "binarySHA256": "f16f99909b51769950b8e4a35cbf82e0cda480206bfa42baa6c01bb2679c0e3a",
+          "package": {
+            "environment": "test",
+            "edition": "beijing",
+            "timeZone": "Asia/Shanghai",
+            "dataVersion": "71ec5865a7c8b1b792b3c11c3e29fbbb65313589e33c3fa1ac0d164c3dd0fe99",
+            "diagnostics": false,
+            "binarySHA256": "f16f99909b51769950b8e4a35cbf82e0cda480206bfa42baa6c01bb2679c0e3a"
+          }
+        }
+      }
+    },
+    {
+      "case": "battle",
+      "observations": {
+        "pvpUdp": [
+          "127.0.0.1:60849"
+        ],
+        "login": {
+          "roleId": 100000000001,
+          "sessionId": 16,
+          "ack": 0
+        }
+      },
+      "environment": {
+        "runId": "054b5a3b656e4b62ba0738c4caf74c8f",
+        "topology": "battle",
+        "containers": {
+          "redis": {
+            "id": "3ad57a8dbff17ca7b8385ad15878306f70cfeaeeae209e791f483c0d91deebac",
+            "image": "redis:8.8",
+            "stopped": true
+          },
+          "mongo": {
+            "id": "37e41ccca90153ae413d4e44c1999cd489f34c3c76a9bbc88ae4e545bd929f3f",
+            "image": "mongo:8.0",
+            "stopped": true
+          },
+          "nats": {
+            "id": "5294c8a7bb90e1909eceba2defe698255665c838fee08715f453708ec554e60d",
+            "image": "nats:2.14.6-alpine",
+            "stopped": true
+          },
+          "etcd": {
+            "id": "aed1d87348ed6ac6fc929d4ed25245d77d7794707f00236947a776515e09661d",
+            "image": "quay.io/coreos/etcd:v3.5.15",
+            "stopped": true
+          }
+        },
+        "nodes": [
+          {
+            "node": "game",
+            "pid": 12238,
+            "endpoint": "127.0.0.1:58845",
+            "log": "0-game.log",
+            "instanceId": "txgame-test-78bcb87c-cfad-4114-8c28-ae0a6f3af819",
+            "exitCode": 0
+          },
+          {
+            "node": "gate",
+            "pid": 12248,
+            "endpoint": "127.0.0.1:58847",
+            "log": "1-gate.log",
+            "instanceId": "txgame-test-3ae3cd90-7525-4450-99db-8ddeee24a0f9",
+            "exitCode": 0
+          },
+          {
+            "node": "login",
+            "pid": 12253,
+            "endpoint": "127.0.0.1:58849",
+            "log": "2-login.log",
+            "instanceId": "txgame-test-afb45663-6a2c-40ba-a19a-377fffbbb43a",
+            "exitCode": 0
+          },
+          {
+            "node": "pvp",
+            "pid": 12259,
+            "endpoint": "127.0.0.1:58846",
+            "log": "3-pvp.log",
+            "instanceId": "txgame-test-58b3ad3c-bae4-4ed3-a041-524901324ad9",
+            "exitCode": 0
+          }
+        ],
+        "status": "stopped",
+        "package": {
+          "kind": "ordinary-test-package",
+          "archiveSHA256": "763cf3fd50e456523736d6c421318189930fd958dbf780c517e9f0e0a9a6e670",
+          "binarySHA256": "f16f99909b51769950b8e4a35cbf82e0cda480206bfa42baa6c01bb2679c0e3a",
+          "package": {
+            "environment": "test",
+            "edition": "beijing",
+            "timeZone": "Asia/Shanghai",
+            "dataVersion": "71ec5865a7c8b1b792b3c11c3e29fbbb65313589e33c3fa1ac0d164c3dd0fe99",
+            "diagnostics": false,
+            "binarySHA256": "f16f99909b51769950b8e4a35cbf82e0cda480206bfa42baa6c01bb2679c0e3a"
+          }
+        }
+      }
+    },
+    {
+      "case": "partial",
+      "observations": {},
+      "environment": {
+        "runId": "1e64fd8ad4114800acff80a9962251ca",
+        "topology": "battle",
+        "containers": {
+          "redis": {
+            "id": "6db02efcc29d28710ef6f7fce4088ebfb0ebb7199a11e409a4310590fc70a9f2",
+            "image": "redis:8.8",
+            "stopped": true
+          },
+          "mongo": {
+            "id": "93daf74f98d6af6c13359089e2547a98ff52ca0a7fc856e90a2e0c61a5671199",
+            "image": "mongo:8.0",
+            "stopped": true
+          },
+          "nats": {
+            "id": "fa75e3ad4613366ca95a4c16498e2f9e163e889a8c1717d8a61068f2e4ac9b50",
+            "image": "nats:2.14.6-alpine",
+            "stopped": true
+          },
+          "etcd": {
+            "id": "120d387f5d64d617f39ec91632e2a022db6973c006eea6dfa9a872df058cc337",
+            "image": "quay.io/coreos/etcd:v3.5.15",
+            "stopped": true
+          }
+        },
+        "nodes": [
+          {
+            "node": "game",
+            "pid": 12292,
+            "endpoint": "127.0.0.1:58945",
+            "log": "0-game.log",
+            "instanceId": "txgame-test-00f11bf7-0ffc-4053-ac32-5aca477fe522",
+            "exitCode": 0
+          },
+          {
+            "node": "gate",
+            "pid": 12296,
+            "endpoint": "127.0.0.1:58947",
+            "log": "1-gate.log",
+            "instanceId": "txgame-test-bded29f6-2505-4264-9670-b05a6f08f64d",
+            "exitCode": 0
+          },
+          {
+            "node": "login",
+            "pid": 12300,
+            "endpoint": "127.0.0.1:58949",
+            "log": "2-login.log",
+            "instanceId": "txgame-test-3b33743e-076c-4d04-af37-f2f1f7f047d5",
+            "exitCode": 0
+          }
+        ],
+        "status": "failed",
+        "package": {
+          "kind": "ordinary-test-package",
+          "archiveSHA256": "763cf3fd50e456523736d6c421318189930fd958dbf780c517e9f0e0a9a6e670",
+          "binarySHA256": "f16f99909b51769950b8e4a35cbf82e0cda480206bfa42baa6c01bb2679c0e3a",
+          "package": {
+            "environment": "test",
+            "edition": "beijing",
+            "timeZone": "Asia/Shanghai",
+            "dataVersion": "71ec5865a7c8b1b792b3c11c3e29fbbb65313589e33c3fa1ac0d164c3dd0fe99",
+            "diagnostics": false,
+            "binarySHA256": "f16f99909b51769950b8e4a35cbf82e0cda480206bfa42baa6c01bb2679c0e3a"
+          }
+        },
+        "error": "Command '['openssl', 'genpkey', '-algorithm', 'RSA', '-pkeyopt', 'rsa_keygen_bits:2048']' returned non-zero exit status 23."
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "platform": "darwin/amd64",
+  "artifacts": {
+    "program.tar.gz": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        }
+      },
+      "schedDeclarationSHA256": "a9f03301d1874435f12e457247dd952ac8f1c6312fe615939a25e4afb9da9dea",
+      "path": "program.tar.gz",
+      "sha256": "7372e1fd834aed00aaa5aa9ddecdb264674995d3d10c225dedb0752008fd2228"
+    },
+    "clusterctl": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "runtime": "Python >= 3.12",
+      "path": "clusterctl",
+      "sha256": "39252adb90297c595c100d4aa466578e960a18bccf5bcc658cc4846c19fb765d"
+    },
+    "sched-probe": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        }
+      },
+      "path": "sched-probe",
+      "sha256": "cae5314af98dfa9effd0c2b2ec0f3489973f2e71bb95057e82ca60b3754ba11f"
+    },
+    "program-b.tar.gz": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        }
+      },
+      "schedDeclarationSHA256": "5427bc0c08963ba8574a3e053886803fc0fd6835ea51cce036fec69a21dfda5c",
+      "path": "program-b.tar.gz",
+      "sha256": "805480743b2411892806f3031b40cb2282f5ae7ab6d257a98ea1ffdfe51cb5e4"
+    },
+    "txbot": {
+      "commit": "6f71fb609513dd8ea468200aada6213739a3d047",
+      "dirty": true,
+      "project": "txbot",
+      "path": "txbot",
+      "sha256": "e5befe5b8c765b4b47d730254203971a8e019985a5b81e75e871213651cdd71c",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        },
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        }
+      }
+    }
+  }
+}

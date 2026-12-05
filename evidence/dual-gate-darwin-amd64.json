@@ -1,0 +1,252 @@
+{
+  "case": "dual-gate",
+  "result": "1 passed",
+  "manifest": "manifests/dual-gate-darwin-amd64.json",
+  "sha256": {
+    "manifests/dual-gate-darwin-amd64.json": "d3291cc7079006f4fd5dc09eb751a626ef040384d03d8b7633b47c374b467e7c",
+    "tests/test_dual_gate.py": "800fed823362e6a9a63dfd8bf38e0248e1b68f087ac395f88e9243203c262553",
+    "conftest.py": "3fd96b43a09c687832d7f982cff3e9b2ea54fd6d2909fdcfb5bfcb8b36515ece",
+    "tools/check_environment.py": "c5055111b6d4cfd7bd59d6eecb9af6b039d3e4886eb95ab13499f9d2c339c772"
+  },
+  "observations": {
+    "online": {
+      "a": {
+        "role": 100000000001,
+        "sid": 16,
+        "cid": 1,
+        "attached": true
+      },
+      "b": {
+        "role": 100000000002,
+        "sid": 18,
+        "cid": 1,
+        "attached": true
+      }
+    },
+    "a-offline": {
+      "a": {
+        "role": 100000000001,
+        "sid": 16,
+        "cid": 1,
+        "attached": false
+      },
+      "b": {
+        "role": 100000000002,
+        "sid": 18,
+        "cid": 1,
+        "attached": true
+      }
+    },
+    "a-restored": {
+      "a": {
+        "role": 100000000001,
+        "sid": 16,
+        "cid": 2,
+        "attached": true
+      },
+      "b": {
+        "role": 100000000002,
+        "sid": 18,
+        "cid": 1,
+        "attached": true
+      }
+    },
+    "b-offline": {
+      "a": {
+        "role": 100000000001,
+        "sid": 16,
+        "cid": 2,
+        "attached": true
+      },
+      "b": {
+        "role": 100000000002,
+        "sid": 18,
+        "cid": 1,
+        "attached": false
+      }
+    },
+    "b-restored": {
+      "a": {
+        "role": 100000000001,
+        "sid": 16,
+        "cid": 2,
+        "attached": true
+      },
+      "b": {
+        "role": 100000000002,
+        "sid": 18,
+        "cid": 2,
+        "attached": true
+      }
+    },
+    "rounds": [
+      {
+        "side": "a",
+        "sessionID": 16,
+        "restoreAck": 3,
+        "peerAck": 6,
+        "original": {
+          "seq": 4,
+          "commandHash": 1203136699,
+          "payloadHex": "08010507636f6e74656e740518612d3130303030303030303030312de69caae6b688e8b4b9"
+        },
+        "replay": [
+          {
+            "seq": 4,
+            "commandHash": 1203136699,
+            "payloadHex": "08010507636f6e74656e740518612d3130303030303030303030312de69caae6b688e8b4b9"
+          },
+          {
+            "seq": 5,
+            "commandHash": 1203136699,
+            "payloadHex": "08010507636f6e74656e740518612d3130303030303030303030312de7a6bbe7babfe4b880"
+          },
+          {
+            "seq": 6,
+            "commandHash": 1203136699,
+            "payloadHex": "08010507636f6e74656e740518612d3130303030303030303030312de7a6bbe7babfe4ba8c"
+          }
+        ],
+        "consumed": [
+          "a-100000000001-未消费",
+          "a-100000000001-离线一",
+          "a-100000000001-离线二"
+        ],
+        "slowConsumption": {
+          "heldAck": 1,
+          "consumed": [
+            "a-slow-1",
+            "a-slow-2"
+          ],
+          "finalAck": 3
+        },
+        "finalAck": 6,
+        "nextUpSeq": 2,
+        "sentUp": [
+          2
+        ],
+        "pending": {
+          "sessions": 2,
+          "messages": 3,
+          "bytes": 150,
+          "charged": 342,
+          "reclaimed": 0
+        },
+        "cleared": {
+          "sessions": 2,
+          "messages": 0,
+          "bytes": 0,
+          "charged": 0,
+          "reclaimed": 0
+        }
+      },
+      {
+        "side": "b",
+        "sessionID": 18,
+        "restoreAck": 8,
+        "peerAck": 12,
+        "original": {
+          "seq": 9,
+          "commandHash": 1203136699,
+          "payloadHex": "08010507636f6e74656e740518622d3130303030303030303030322de69caae6b688e8b4b9"
+        },
+        "replay": [
+          {
+            "seq": 9,
+            "commandHash": 1203136699,
+            "payloadHex": "08010507636f6e74656e740518622d3130303030303030303030322de69caae6b688e8b4b9"
+          },
+          {
+            "seq": 10,
+            "commandHash": 1203136699,
+            "payloadHex": "08010507636f6e74656e740518622d3130303030303030303030322de7a6bbe7babfe4b880"
+          },
+          {
+            "seq": 11,
+            "commandHash": 1203136699,
+            "payloadHex": "08010507636f6e74656e740518622d3130303030303030303030322de7a6bbe7babfe4ba8c"
+          }
+        ],
+        "consumed": [
+          "b-100000000002-未消费",
+          "b-100000000002-离线一",
+          "b-100000000002-离线二"
+        ],
+        "slowConsumption": {
+          "heldAck": 6,
+          "consumed": [
+            "b-slow-1",
+            "b-slow-2"
+          ],
+          "finalAck": 8
+        },
+        "finalAck": 11,
+        "nextUpSeq": 7,
+        "sentUp": [
+          7
+        ],
+        "pending": {
+          "sessions": 2,
+          "messages": 3,
+          "bytes": 150,
+          "charged": 342,
+          "reclaimed": 0
+        },
+        "cleared": {
+          "sessions": 2,
+          "messages": 0,
+          "bytes": 0,
+          "charged": 0,
+          "reclaimed": 0
+        }
+      }
+    ],
+    "switch": {
+      "old": {
+        "accountID": 300000000001,
+        "roleID": 100000000001,
+        "sessionID": 16,
+        "gate": "txgame-test-d675a059-8b0c-4308-a324-dde62e930a5b",
+        "serverID": 1001,
+        "gameOwner": "txgame-test-933a530a-039d-40cf-bf47-ace0825e748b",
+        "side": "a",
+        "transport": "websocket",
+        "endpoint": "ws://127.0.0.1:60576",
+        "ack": 12
+      },
+      "fresh": {
+        "accountID": 300000000001,
+        "roleID": 100000000001,
+        "sessionID": 21,
+        "gate": "txgame-test-93f419c9-9fa2-401e-bb9f-65c86d157fec",
+        "serverID": 1001,
+        "gameOwner": "txgame-test-933a530a-039d-40cf-bf47-ace0825e748b",
+        "side": "b",
+        "transport": "websocket",
+        "endpoint": "ws://127.0.0.1:60577",
+        "ack": 2
+      },
+      "rejected": "SessionEndedError"
+    },
+    "final": {
+      "sessions": 0,
+      "messages": 0,
+      "bytes": 0,
+      "charged": 0,
+      "reclaimed": 0
+    },
+    "environmentRunId": "dc665d881d6f465b9d8a9949b81b0e95"
+  },
+  "exitCodes": {
+    "game": 0,
+    "gate-a": 0,
+    "gate-b": 0,
+    "login": 0
+  },
+  "containersStopped": {
+    "redis": true,
+    "mongo": true,
+    "nats": true,
+    "etcd": true
+  }
+}

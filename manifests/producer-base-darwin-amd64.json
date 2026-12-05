@@ -1,0 +1,137 @@
+{
+  "platform": "darwin/amd64",
+  "artifacts": {
+    "program.tar.gz": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        }
+      },
+      "path": "program.tar.gz",
+      "sha256": "d8737829d8af2ff70a1f3d0d6f0e4844339e91a5ce51bee2a6beba1e386b79f5"
+    },
+    "clusterctl": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "runtime": "Python >= 3.12",
+      "path": "clusterctl",
+      "sha256": "39252adb90297c595c100d4aa466578e960a18bccf5bcc658cc4846c19fb765d"
+    },
+    "sched-probe": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        }
+      },
+      "path": "sched-probe",
+      "sha256": "cae5314af98dfa9effd0c2b2ec0f3489973f2e71bb95057e82ca60b3754ba11f"
+    },
+    "account-observe": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        }
+      },
+      "path": "account-observe",
+      "sha256": "cbde406c75d52681aedaeb3e3b63932d745705b444a39bef2e9a45968dc34942"
+    },
+    "packet-config": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        }
+      },
+      "path": "packet-config",
+      "sha256": "9b303b51c4be8cbb6a781e5b44b73c3aaf343c75cd83c7cb4bee419e1181ffa6"
+    },
+    "txctl": {
+      "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+      "dirty": true,
+      "project": "tx",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        }
+      },
+      "path": "txctl",
+      "sha256": "0d3394545ec041bfaa18ce2e11ab5abb8c8c733ac6032836cd92b7cc2d61cb11"
+    },
+    "txbot": {
+      "commit": "6f71fb609513dd8ea468200aada6213739a3d047",
+      "dirty": true,
+      "project": "txbot",
+      "path": "txbot",
+      "sha256": "e5befe5b8c765b4b47d730254203971a8e019985a5b81e75e871213651cdd71c",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        },
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        }
+      }
+    },
+    "dual-gate.mjs": {
+      "commit": "fb61f237b10bf97fc449bd4593c19b34103a1f64",
+      "dirty": true,
+      "project": "txclient",
+      "path": "dual-gate.mjs",
+      "node": "v26.0.0",
+      "sha256": "a72a18dd70aecd3f2dd81583c599f5a0917b51370792c5275625e8ca934e6dc7"
+    },
+    "account-access.mjs": {
+      "commit": "fb61f237b10bf97fc449bd4593c19b34103a1f64",
+      "dirty": true,
+      "project": "txclient",
+      "path": "account-access.mjs",
+      "node": "v26.0.0",
+      "sha256": "1be39a79d6b6281347aa2691ef07cf39af4558fc461a1dd5a5fd4bac49ee288e"
+    }
+  }
+}

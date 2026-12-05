@@ -1,0 +1,294 @@
+{
+  "manifest": "../manifests/ownership-takeover-darwin-amd64.json",
+  "priorEvidence": "ownership-darwin-amd64.json",
+  "sourceSHA256": {
+    "tests/test_ownership.py": "6bf783d1004e405743a8c0e4bf4223a7f5a24b3a055e56b7c2b899f2991eed47",
+    "conftest.py": "94279fc0650d208c4f18390056576796db9c540f2d966e4042f764cefe9f4965",
+    "tools/ws_observer.py": "6547f329f4900d90e670bf325cb723568fba8c563a61a3431c695920e995eb9b",
+    "topologies/ownership.json": "c8a242ee44ee28a3240b194a117d92c2cdb0bbadf2fd86446a532ee5a5e5f5c8"
+  },
+  "attempts": [
+    {
+      "stage": "退役前",
+      "pytest": "1 passed in 8.88s",
+      "observerSHA256": "be5cb520db850910f794f1efad2adda5cbb2ddd5f15ef2e3d7f79c53eb2ce6aa",
+      "cleanShutdown": true,
+      "observations": {
+        "seed": {
+          "roleID": 100000000001,
+          "gameOwner": "txgame-test-349ee74c-c8a3-46b2-9374-a1ddc8843095"
+        },
+        "before": {
+          "exitConfirmed": false,
+          "games": {
+            "txgame-test-349ee74c-c8a3-46b2-9374-a1ddc8843095.Z2FtZQ": "work"
+          },
+          "nid": "txgame-test-349ee74c-c8a3-46b2-9374-a1ddc8843095.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "stopped": {
+          "exitConfirmed": true,
+          "games": {},
+          "nid": "txgame-test-349ee74c-c8a3-46b2-9374-a1ddc8843095.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "competition": [
+          {
+            "ready": false,
+            "closeCode": 1006
+          },
+          {
+            "ready": true,
+            "sessionID": 58
+          }
+        ],
+        "admissionWrites": [
+          {
+            "event": "admission",
+            "sid": 57,
+            "cid": 0,
+            "headerSID": 0,
+            "role": 0,
+            "attached": false,
+            "order": 55
+          },
+          {
+            "event": "binding",
+            "sid": 57,
+            "cid": 2,
+            "gate": "txgame-test-fb516326-5639-457b-b655-19eb8fc183de"
+          },
+          {
+            "event": "admission",
+            "sid": 57,
+            "cid": 2,
+            "headerSID": 57,
+            "role": 100000000001,
+            "attached": true,
+            "order": 55
+          },
+          {
+            "event": "admission",
+            "sid": 57,
+            "cid": 2,
+            "headerSID": 57,
+            "role": 100000000001,
+            "attached": false,
+            "order": 55
+          },
+          {
+            "event": "admission",
+            "sid": 0,
+            "cid": 0,
+            "headerSID": 0,
+            "role": 0,
+            "attached": false,
+            "order": 55
+          },
+          {
+            "event": "admission",
+            "sid": 58,
+            "cid": 0,
+            "headerSID": 0,
+            "role": 0,
+            "attached": false,
+            "order": 56
+          },
+          {
+            "event": "binding",
+            "sid": 58,
+            "cid": 1,
+            "gate": "txgame-test-6c5be3bc-a214-49e2-99b7-7e7ece45cd7a"
+          },
+          {
+            "event": "admission",
+            "sid": 58,
+            "cid": 1,
+            "headerSID": 58,
+            "role": 100000000001,
+            "attached": true,
+            "order": 56
+          },
+          {
+            "event": "admission",
+            "sid": 58,
+            "cid": 1,
+            "headerSID": 58,
+            "role": 100000000001,
+            "attached": false,
+            "order": 56
+          }
+        ],
+        "after": {
+          "exitConfirmed": true,
+          "games": {
+            "txgame-test-56584e44-097f-42e9-a8ff-5c27c64b7c56.Z2FtZQ": "work",
+            "txgame-test-dec9ad4b-fbd0-483e-b9b3-632e4f036b1b.Z2FtZQ": "work"
+          },
+          "nid": "txgame-test-dec9ad4b-fbd0-483e-b9b3-632e4f036b1b.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "recovery": {
+          "roleID": 100000000001,
+          "gameOwner": "txgame-test-dec9ad4b-fbd0-483e-b9b3-632e4f036b1b",
+          "consumed": [
+            {
+              "seq": 1,
+              "command": "System_SubscribeNotifyResp"
+            },
+            {
+              "seq": 2,
+              "command": "System_Pong"
+            }
+          ]
+        },
+        "activations": {
+          "txgame-test-56584e44-097f-42e9-a8ff-5c27c64b7c56.Z2FtZQ": 0,
+          "txgame-test-dec9ad4b-fbd0-483e-b9b3-632e4f036b1b.Z2FtZQ": 1
+        },
+        "environmentRunId": "26ed9d6e96754c80910b970611fa497e"
+      }
+    },
+    {
+      "stage": "退役后",
+      "pytest": "3 passed in 9.21s",
+      "observerSHA256": "116fc8892754ee3c95fbbc24587f9ff9006ffcbacc5f09ce55f64e129a960457",
+      "cleanShutdown": true,
+      "observations": {
+        "seed": {
+          "roleID": 100000000001,
+          "gameOwner": "txgame-test-789d1e74-50fd-48f1-9c4c-f2eeb19563a3"
+        },
+        "before": {
+          "exitConfirmed": false,
+          "games": {
+            "txgame-test-789d1e74-50fd-48f1-9c4c-f2eeb19563a3.Z2FtZQ": "work"
+          },
+          "nid": "txgame-test-789d1e74-50fd-48f1-9c4c-f2eeb19563a3.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "stopped": {
+          "exitConfirmed": true,
+          "games": {},
+          "nid": "txgame-test-789d1e74-50fd-48f1-9c4c-f2eeb19563a3.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "competition": [
+          {
+            "ready": false,
+            "closeCode": 1006
+          },
+          {
+            "ready": true,
+            "sessionID": 58
+          }
+        ],
+        "admissionWrites": [
+          {
+            "event": "admission",
+            "sid": 57,
+            "cid": 0,
+            "headerSID": 0,
+            "role": 0,
+            "attached": false,
+            "order": 55
+          },
+          {
+            "event": "binding",
+            "sid": 57,
+            "cid": 2,
+            "gate": "txgame-test-4e9130aa-2421-4a3d-8b20-93835dfa8115"
+          },
+          {
+            "event": "admission",
+            "sid": 57,
+            "cid": 2,
+            "headerSID": 57,
+            "role": 100000000001,
+            "attached": true,
+            "order": 55
+          },
+          {
+            "event": "admission",
+            "sid": 57,
+            "cid": 2,
+            "headerSID": 57,
+            "role": 100000000001,
+            "attached": false,
+            "order": 55
+          },
+          {
+            "event": "admission",
+            "sid": 0,
+            "cid": 0,
+            "headerSID": 0,
+            "role": 0,
+            "attached": false,
+            "order": 55
+          },
+          {
+            "event": "admission",
+            "sid": 58,
+            "cid": 0,
+            "headerSID": 0,
+            "role": 0,
+            "attached": false,
+            "order": 56
+          },
+          {
+            "event": "binding",
+            "sid": 58,
+            "cid": 1,
+            "gate": "txgame-test-0a421b7f-29ba-4701-b291-28c01d4b0b83"
+          },
+          {
+            "event": "admission",
+            "sid": 58,
+            "cid": 1,
+            "headerSID": 58,
+            "role": 100000000001,
+            "attached": true,
+            "order": 56
+          },
+          {
+            "event": "admission",
+            "sid": 58,
+            "cid": 1,
+            "headerSID": 58,
+            "role": 100000000001,
+            "attached": false,
+            "order": 56
+          }
+        ],
+        "after": {
+          "exitConfirmed": true,
+          "games": {
+            "txgame-test-0dc3ef65-191a-4d61-aa08-45acecb82d2d.Z2FtZQ": "work",
+            "txgame-test-ac2f1240-76b4-4bef-a04a-1a442d9eaf9a.Z2FtZQ": "work"
+          },
+          "nid": "txgame-test-ac2f1240-76b4-4bef-a04a-1a442d9eaf9a.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "recovery": {
+          "roleID": 100000000001,
+          "gameOwner": "txgame-test-ac2f1240-76b4-4bef-a04a-1a442d9eaf9a",
+          "consumed": [
+            {
+              "seq": 1,
+              "command": "System_SubscribeNotifyResp"
+            },
+            {
+              "seq": 2,
+              "command": "System_Pong"
+            }
+          ]
+        },
+        "activations": {
+          "txgame-test-0dc3ef65-191a-4d61-aa08-45acecb82d2d.Z2FtZQ": 0,
+          "txgame-test-ac2f1240-76b4-4bef-a04a-1a442d9eaf9a.Z2FtZQ": 1
+        },
+        "environmentRunId": "bdde5f0df014451d8f727a03033f5f48"
+      }
+    }
+  ]
+}

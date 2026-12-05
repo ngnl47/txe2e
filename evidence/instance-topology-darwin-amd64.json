@@ -1,0 +1,105 @@
+{
+  "manifest": "manifests/instance-topology-darwin-amd64.json",
+  "manifestSHA256": "5d6702fd682f214b339b94129957036d91e2ca26983fe57bdc88ce677d1d06b0",
+  "inputSHA256": {
+    "topologies/lobby.json": "cb29197ff30cb1b127a708ef4369f3cca51aaef3cf3536b1e78f5c44ab7194d7",
+    "topologies/battle.json": "a2b24ddaf6cbfb287657ff12bfe7209111c9be5c24b1177d68715d673ebb06dc",
+    "topologies/replacement.json": "dc549a4c236d1f12af534f79c2f7326c494edb91d7e9c61528deaa50f39a639f",
+    "topologies/dual-gate.json": "090ae27e3bdab4236fe3c263af96577b06553044ff2e865e9168595036f6a2af",
+    "tests/test_battle_resume.py": "63802095aa8660a6eee309ccc52ff0dc3218e2184dfd839e0203136b8efb531f",
+    "tests/test_dual_gate.py": "5ebf5241c9fea58b9e2f7ef0252be4f2cecbce223cc25ec6b6d4851e94d135da",
+    "tests/test_gate_restart.py": "0d21cae32a785286f44bb9cbadd7ed3d64e8b8574ed91eb7673ef7bc14cac4b4",
+    "conftest.py": "b88270882ecb9345888ce0b7f60f6d924be169e76e26e4bd7aadce2218586a03",
+    "tools/check_environment.py": "e90c546cee4a11b34a625bb170104d47837041f25d32bc38aeb6a97570c48404"
+  },
+  "result": "4 passed in 77.51s",
+  "cases": {
+    "test_battle_resume[battle]": {
+      "runId": "69612ce5314a404b9dd2d75f6c7edf84",
+      "instances": {
+        "game": "game",
+        "gate": "gate",
+        "login": "login",
+        "arena": "pvp"
+      },
+      "processesExited": 4,
+      "containersRemoved": 4
+    },
+    "test_login_replacement_and_gate_restart[replacement]": {
+      "runId": "f1fbdb82119a4b35868f6d7045f4bd6a",
+      "instances": {
+        "game": "game",
+        "pvp": "pvp",
+        "gate-a": "gate",
+        "gate-b": "gate",
+        "login-a": "login",
+        "login-b": "login"
+      },
+      "processesExited": 10,
+      "containersRemoved": 4
+    },
+    "test_dual_gate[dual-gate]": {
+      "runId": "217eea62a8e1450a9918ff80cf379628",
+      "instances": {
+        "game": "game",
+        "gate-a": "gate",
+        "gate-b": "gate",
+        "login": "login"
+      },
+      "processesExited": 5,
+      "containersRemoved": 4
+    },
+    "test_gate_restart[lobby]": {
+      "runId": "6094f5a5abd348fe8eafc604544eb2ce",
+      "instances": {
+        "game": "game",
+        "gate": "gate",
+        "login": "login"
+      },
+      "processesExited": 4,
+      "containersRemoved": 4
+    }
+  },
+  "gateRestart": {
+    "old": "txgame-test-a6b6e9b1-6b8e-4484-82b5-bf37746ae289",
+    "new": "txgame-test-84d340dd-e62f-4543-8f72-8c283db8bdc4"
+  },
+  "survivingSession": 27,
+  "lifecycle": [
+    {
+      "case": "lobby",
+      "status": "stopped",
+      "error": null,
+      "processExitCodes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "containersRemoved": 4
+    },
+    {
+      "case": "battle",
+      "status": "stopped",
+      "error": null,
+      "processExitCodes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "containersRemoved": 4
+    },
+    {
+      "case": "partial",
+      "status": "failed",
+      "error": "Command '['openssl', 'genpkey', '-algorithm', 'RSA', '-pkeyopt', 'rsa_keygen_bits:2048']' returned non-zero exit status 23.",
+      "processExitCodes": [
+        0,
+        0,
+        0
+      ],
+      "containersRemoved": 4
+    }
+  ]
+}

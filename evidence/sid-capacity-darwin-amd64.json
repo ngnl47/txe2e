@@ -1,0 +1,336 @@
+{
+  "result": "1 passed in 21.48s",
+  "manifest": "manifests/sid-capacity-darwin-amd64.json",
+  "manifestSHA256": "3aa2b207deb0c6bad92ee2275222ce3d48fdc1d5c4492c55e37365b0b30a8e06",
+  "inputs": {
+    "conftest.py": "b88270882ecb9345888ce0b7f60f6d924be169e76e26e4bd7aadce2218586a03",
+    "topologies/dual-gate.json": "090ae27e3bdab4236fe3c263af96577b06553044ff2e865e9168595036f6a2af",
+    "tests/test_dual_gate.py": "7dc37eac8a73e719cb6ea7a7824bc7a021855b4d027b3f6c1c29b8b00be96d60",
+    "tools/check_environment.py": "e90c546cee4a11b34a625bb170104d47837041f25d32bc38aeb6a97570c48404"
+  },
+  "observations": {
+    "packetConfig": {
+      "source": "decoded-launch-config",
+      "processes": {
+        "game": 1048576,
+        "gate-a": 1048576,
+        "gate-b": 1048576,
+        "login": 1048576
+      }
+    },
+    "messages": {
+      "limits": {
+        "time": "2026-12-06T03:09:10.605+08:00",
+        "level": "INFO",
+        "source": "service/service.go:125",
+        "message": "msgq service initialized",
+        "endpoint": "127.0.0.1:64994",
+        "maxBacklogMessages": 1024,
+        "maxBacklogBytes": 1048576,
+        "maxTotalBacklogBytes": 268435456,
+        "replayReclaimWatermark": 201326592
+      },
+      "online": {
+        "victim": {
+          "role": 100000000001,
+          "sid": 16,
+          "cid": 1,
+          "attached": true
+        },
+        "healthy": {
+          "role": 100000000002,
+          "sid": 19,
+          "cid": 2,
+          "attached": true
+        }
+      },
+      "full": {
+        "victim": {
+          "role": 100000000001,
+          "sid": 16,
+          "cid": 1,
+          "attached": true
+        },
+        "healthy": {
+          "role": 100000000002,
+          "sid": 19,
+          "cid": 2,
+          "attached": true
+        }
+      },
+      "recovered": {
+        "victim": {
+          "role": 100000000001,
+          "sid": 22,
+          "cid": 4,
+          "attached": true
+        },
+        "healthy": {
+          "role": 100000000002,
+          "sid": 19,
+          "cid": 2,
+          "attached": true
+        }
+      },
+      "eviction": {
+        "time": "2026-12-06T03:09:23.598+08:00",
+        "level": "WARN",
+        "source": "msgq/replay_budget.go:75",
+        "message": "msgq session evicted",
+        "roleID": 100000000001,
+        "sessionID": 16,
+        "connectionID": 1,
+        "instanceID": "txgame-test-59e8c15a-c0cd-4a79-aef2-7d8ddb7dc1e8",
+        "reason": "backlog_overflow"
+      }
+    },
+    "bytes": {
+      "limits": {
+        "time": "2026-12-06T03:09:10.723+08:00",
+        "level": "INFO",
+        "source": "service/service.go:125",
+        "message": "msgq service initialized",
+        "endpoint": "127.0.0.1:64997",
+        "maxBacklogMessages": 1024,
+        "maxBacklogBytes": 1048576,
+        "maxTotalBacklogBytes": 268435456,
+        "replayReclaimWatermark": 201326592
+      },
+      "online": {
+        "victim": {
+          "role": 100000000003,
+          "sid": 24,
+          "cid": 1,
+          "attached": true
+        },
+        "healthy": {
+          "role": 100000000004,
+          "sid": 27,
+          "cid": 2,
+          "attached": true
+        }
+      },
+      "full": {
+        "victim": {
+          "role": 100000000003,
+          "sid": 24,
+          "cid": 1,
+          "attached": true
+        },
+        "healthy": {
+          "role": 100000000004,
+          "sid": 27,
+          "cid": 2,
+          "attached": true
+        }
+      },
+      "recovered": {
+        "victim": {
+          "role": 100000000003,
+          "sid": 30,
+          "cid": 4,
+          "attached": true
+        },
+        "healthy": {
+          "role": 100000000004,
+          "sid": 27,
+          "cid": 2,
+          "attached": true
+        }
+      },
+      "eviction": {
+        "time": "2026-12-06T03:09:25.632+08:00",
+        "level": "WARN",
+        "source": "msgq/replay_budget.go:75",
+        "message": "msgq session evicted",
+        "roleID": 100000000003,
+        "sessionID": 24,
+        "connectionID": 1,
+        "instanceID": "txgame-test-2c4543ab-b7f3-4093-bd15-1ebcc499cdee",
+        "reason": "backlog_overflow"
+      }
+    },
+    "rounds": [
+      {
+        "limit": "messages",
+        "victim": {
+          "accountID": 300000000001,
+          "roleID": 100000000001,
+          "sessionID": 16,
+          "gate": "txgame-test-59e8c15a-c0cd-4a79-aef2-7d8ddb7dc1e8",
+          "serverID": 1001,
+          "gameOwner": "txgame-test-f9585e02-f4e9-45e0-916b-2b2a14c4e2d2",
+          "side": "a",
+          "transport": "websocket",
+          "endpoint": "ws://127.0.0.1:64995",
+          "ack": 1
+        },
+        "healthy": {
+          "accountID": 300000000002,
+          "roleID": 100000000002,
+          "sessionID": 19,
+          "gate": "txgame-test-59e8c15a-c0cd-4a79-aef2-7d8ddb7dc1e8",
+          "serverID": 1001,
+          "gameOwner": "txgame-test-f9585e02-f4e9-45e0-916b-2b2a14c4e2d2",
+          "side": "a",
+          "transport": "websocket",
+          "endpoint": "ws://127.0.0.1:64995",
+          "ack": 1035
+        },
+        "fresh": {
+          "accountID": 300000000001,
+          "roleID": 100000000001,
+          "sessionID": 22,
+          "gate": "txgame-test-59e8c15a-c0cd-4a79-aef2-7d8ddb7dc1e8",
+          "serverID": 1001,
+          "gameOwner": "txgame-test-f9585e02-f4e9-45e0-916b-2b2a14c4e2d2",
+          "side": "a",
+          "transport": "websocket",
+          "endpoint": "ws://127.0.0.1:64995",
+          "ack": 1
+        },
+        "count": 1024,
+        "payloadBytes": 512,
+        "retainedBytes": 524288,
+        "heldAck": 2,
+        "restoreAck": 2,
+        "lastReceivedSeq": 1026,
+        "baseline": {
+          "sessions": 2,
+          "messages": 0,
+          "bytes": 0,
+          "charged": 0,
+          "reclaimed": 0
+        },
+        "full": {
+          "sessions": 2,
+          "messages": 1024,
+          "bytes": 524288,
+          "charged": 589824,
+          "reclaimed": 0
+        },
+        "evicted": {
+          "sessions": 1,
+          "messages": 0,
+          "bytes": 0,
+          "charged": 0,
+          "reclaimed": 0
+        },
+        "rejection": "SessionEndedError",
+        "samples": [
+          {
+            "stage": "before",
+            "seq": 3
+          },
+          {
+            "stage": "half",
+            "seq": 517
+          },
+          {
+            "stage": "full",
+            "seq": 1031
+          },
+          {
+            "stage": "after",
+            "seq": 1034
+          }
+        ]
+      },
+      {
+        "limit": "bytes",
+        "victim": {
+          "accountID": 300000000003,
+          "roleID": 100000000003,
+          "sessionID": 24,
+          "gate": "txgame-test-2c4543ab-b7f3-4093-bd15-1ebcc499cdee",
+          "serverID": 1001,
+          "gameOwner": "txgame-test-f9585e02-f4e9-45e0-916b-2b2a14c4e2d2",
+          "side": "b",
+          "transport": "websocket",
+          "endpoint": "ws://127.0.0.1:64998",
+          "ack": 1
+        },
+        "healthy": {
+          "accountID": 300000000004,
+          "roleID": 100000000004,
+          "sessionID": 27,
+          "gate": "txgame-test-2c4543ab-b7f3-4093-bd15-1ebcc499cdee",
+          "serverID": 1001,
+          "gameOwner": "txgame-test-f9585e02-f4e9-45e0-916b-2b2a14c4e2d2",
+          "side": "b",
+          "transport": "websocket",
+          "endpoint": "ws://127.0.0.1:64998",
+          "ack": 75
+        },
+        "fresh": {
+          "accountID": 300000000003,
+          "roleID": 100000000003,
+          "sessionID": 30,
+          "gate": "txgame-test-2c4543ab-b7f3-4093-bd15-1ebcc499cdee",
+          "serverID": 1001,
+          "gameOwner": "txgame-test-f9585e02-f4e9-45e0-916b-2b2a14c4e2d2",
+          "side": "b",
+          "transport": "websocket",
+          "endpoint": "ws://127.0.0.1:64998",
+          "ack": 1
+        },
+        "count": 64,
+        "payloadBytes": 16384,
+        "retainedBytes": 1048576,
+        "heldAck": 2,
+        "restoreAck": 2,
+        "lastReceivedSeq": 66,
+        "baseline": {
+          "sessions": 2,
+          "messages": 0,
+          "bytes": 0,
+          "charged": 0,
+          "reclaimed": 0
+        },
+        "full": {
+          "sessions": 2,
+          "messages": 64,
+          "bytes": 1048576,
+          "charged": 1052672,
+          "reclaimed": 0
+        },
+        "evicted": {
+          "sessions": 1,
+          "messages": 0,
+          "bytes": 0,
+          "charged": 0,
+          "reclaimed": 0
+        },
+        "rejection": "SessionEndedError",
+        "samples": [
+          {
+            "stage": "before",
+            "seq": 3
+          },
+          {
+            "stage": "half",
+            "seq": 37
+          },
+          {
+            "stage": "full",
+            "seq": 71
+          },
+          {
+            "stage": "after",
+            "seq": 74
+          }
+        ]
+      }
+    ],
+    "final": {
+      "sessions": 0,
+      "messages": 0,
+      "bytes": 0,
+      "charged": 0,
+      "reclaimed": 0
+    },
+    "environmentRunId": "708c7274815d464880d43bf0a58d06d5"
+  },
+  "exitedProcesses": 4,
+  "removedContainers": 4
+}

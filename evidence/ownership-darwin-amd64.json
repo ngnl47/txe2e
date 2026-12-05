@@ -1,0 +1,143 @@
+{
+  "manifest": "../manifests/ownership-darwin-amd64.json",
+  "status": "blocked",
+  "sourceSHA256": {
+    "tests/test_ownership.py": "4e5537d729045a655529b9e29433cafb9826af3a85251859baa968be9c6ad439",
+    "topologies/ownership.json": "c8a242ee44ee28a3240b194a117d92c2cdb0bbadf2fd86446a532ee5a5e5f5c8",
+    "tools/ws_observer.py": "6547f329f4900d90e670bf325cb723568fba8c563a61a3431c695920e995eb9b",
+    "conftest.py": "94279fc0650d208c4f18390056576796db9c540f2d966e4042f764cefe9f4965"
+  },
+  "attempts": [
+    {
+      "environmentRunId": "ec7bcbffde6346bfb920df776609e2c9",
+      "passed": false,
+      "seconds": 10.52,
+      "cleanShutdown": true,
+      "observations": {
+        "seed": {
+          "roleID": 100000000001,
+          "gameOwner": "txgame-test-2eac9201-5404-4ed6-9570-54a48f63960a"
+        },
+        "before": {
+          "exitConfirmed": false,
+          "games": {
+            "txgame-test-2eac9201-5404-4ed6-9570-54a48f63960a.Z2FtZQ": "work"
+          },
+          "nid": "txgame-test-2eac9201-5404-4ed6-9570-54a48f63960a.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "stopped": {
+          "exitConfirmed": true,
+          "games": {},
+          "nid": "txgame-test-2eac9201-5404-4ed6-9570-54a48f63960a.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "environmentRunId": "ec7bcbffde6346bfb920df776609e2c9"
+      },
+      "failure": "owner-race: 接入出现非预期失败：Error: WebSocket 连接或传输失败"
+    },
+    {
+      "environmentRunId": "8c9ce5a6cf2446dcaa0b90dab2a24c5e",
+      "passed": true,
+      "seconds": 8.51,
+      "cleanShutdown": true,
+      "observations": {
+        "seed": {
+          "roleID": 100000000001,
+          "gameOwner": "txgame-test-ee0ff7cd-fba1-417f-86db-e512f3b5459d"
+        },
+        "before": {
+          "exitConfirmed": false,
+          "games": {
+            "txgame-test-ee0ff7cd-fba1-417f-86db-e512f3b5459d.Z2FtZQ": "work"
+          },
+          "nid": "txgame-test-ee0ff7cd-fba1-417f-86db-e512f3b5459d.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "stopped": {
+          "exitConfirmed": true,
+          "games": {},
+          "nid": "txgame-test-ee0ff7cd-fba1-417f-86db-e512f3b5459d.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "competition": [
+          {
+            "ready": true,
+            "sessionID": 56
+          },
+          {
+            "ready": false,
+            "rejection": "SessionEndedError"
+          }
+        ],
+        "after": {
+          "exitConfirmed": true,
+          "games": {
+            "txgame-test-582cdb61-c983-400e-934b-be1fbfb7b42d.Z2FtZQ": "work",
+            "txgame-test-ac798b2f-65ef-4e4d-942a-c48f4898aebb.Z2FtZQ": "work"
+          },
+          "nid": "txgame-test-ac798b2f-65ef-4e4d-942a-c48f4898aebb.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "recovery": {
+          "roleID": 100000000001,
+          "gameOwner": "txgame-test-ac798b2f-65ef-4e4d-942a-c48f4898aebb",
+          "consumed": [
+            {
+              "seq": 1,
+              "command": "System_SubscribeNotifyResp"
+            },
+            {
+              "seq": 2,
+              "command": "System_Pong"
+            }
+          ]
+        },
+        "activations": {
+          "txgame-test-582cdb61-c983-400e-934b-be1fbfb7b42d.Z2FtZQ": 0,
+          "txgame-test-ac798b2f-65ef-4e4d-942a-c48f4898aebb.Z2FtZQ": 1
+        },
+        "environmentRunId": "8c9ce5a6cf2446dcaa0b90dab2a24c5e"
+      }
+    },
+    {
+      "environmentRunId": "b02f45a2e3b84e5a90829c6140ca0f54",
+      "passed": false,
+      "seconds": 8.91,
+      "cleanShutdown": true,
+      "observations": {
+        "seed": {
+          "roleID": 100000000001,
+          "gameOwner": "txgame-test-6838e175-6540-4a5e-a69f-758e22e5338e"
+        },
+        "before": {
+          "exitConfirmed": false,
+          "games": {
+            "txgame-test-6838e175-6540-4a5e-a69f-758e22e5338e.Z2FtZQ": "work"
+          },
+          "nid": "txgame-test-6838e175-6540-4a5e-a69f-758e22e5338e.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "stopped": {
+          "exitConfirmed": true,
+          "games": {},
+          "nid": "txgame-test-6838e175-6540-4a5e-a69f-758e22e5338e.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "environmentRunId": "b02f45a2e3b84e5a90829c6140ca0f54"
+      },
+      "failure": "owner-race: 接入出现非预期失败：Error: WebSocket 连接或传输失败",
+      "clientTrace": {
+        "gate-a": [
+          "AccountReady (411)",
+          "error",
+          "close 1006"
+        ],
+        "gate-b": [
+          "AccountReady (411)",
+          "Ready (415)"
+        ]
+      }
+    }
+  ]
+}

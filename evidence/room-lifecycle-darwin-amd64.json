@@ -1,0 +1,87 @@
+{
+  "manifest": "../manifests/room-lifecycle-darwin-amd64.json",
+  "environmentRunId": "d9fd8abdd2754c4fb2565cc4dfdb8759",
+  "sourceSHA256": {
+    "tests/test_room_lifecycle.py": "20cd9ab46c2d533d1f6287311ba301f94157dd51d40f1d9c9d5fd976e9fc52ba",
+    "topologies/room-lifecycle.json": "8e11c90ea3121b8e8295a4811cf0afefc215cfe0a7e9be52ad8495bb2fe07dfb",
+    "tools/ws_observer.py": "6547f329f4900d90e670bf325cb723568fba8c563a61a3431c695920e995eb9b",
+    "conftest.py": "94279fc0650d208c4f18390056576796db9c540f2d966e4042f764cefe9f4965"
+  },
+  "pytest": {
+    "passed": 2,
+    "seconds": 77.05,
+    "cases": [
+      "test_room_lifecycle",
+      "test_dual_gate"
+    ]
+  },
+  "topology": {
+    "game": "game",
+    "pvp": "pvp",
+    "gate": "gate",
+    "login": "login"
+  },
+  "role": 100000000001,
+  "room": 400000000001,
+  "sessions": {
+    "initial": 16,
+    "restored": 16,
+    "fresh": 18,
+    "afterEnd": 20
+  },
+  "actionCounts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "wrongRoom": {
+    "code": 500,
+    "message": "fightroom: requested room does not match bound actor"
+  },
+  "map": {
+    "mapID": 1001,
+    "name": "双人训练场",
+    "playerCount": 2,
+    "prepareSeconds": 600,
+    "battleSeconds": 60,
+    "clientMapResource": "arena_training",
+    "allowUnderfilledStart": true,
+    "allowOwnerStart": true
+  },
+  "battleStartsAt": 1796499718163,
+  "battleEndsAt": 1796499778163,
+  "frameIntervalMs": 50,
+  "final": {
+    "stage": "recovering",
+    "frame": 1200,
+    "actions": 4,
+    "ended": true
+  },
+  "activationCounts": {
+    "roomAtEnd": {
+      "ready": 1,
+      "unloaded": 1
+    },
+    "roleBeforeStop": {
+      "ready": 1,
+      "unloaded": 0
+    },
+    "roleAfterStop": {
+      "ready": 1,
+      "unloaded": 1
+    }
+  },
+  "exitCodes": {
+    "game": 0,
+    "pvp": 0,
+    "gate": 0,
+    "login": 0
+  },
+  "containersStopped": {
+    "redis": true,
+    "mongo": true,
+    "nats": true,
+    "etcd": true
+  }
+}

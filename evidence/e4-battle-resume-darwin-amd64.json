@@ -1,0 +1,121 @@
+{
+  "case": "battle-resume",
+  "result": "1 passed",
+  "platform": "darwin/amd64",
+  "manifest": "manifests/clusterctl-darwin-amd64.json",
+  "sha256": {
+    "manifests/clusterctl-darwin-amd64.json": "3806047c596ac884ac2122dd16f1207a8913eeec7c7e7f5bf3df7a3f35a9f598",
+    "conftest.py": "1283ba8693d36afd2087a7a419a7d2fee2bc952b32be913970ee864120a9db75",
+    "tests/test_battle_resume.py": "63802095aa8660a6eee309ccc52ff0dc3218e2184dfd839e0203136b8efb531f",
+    "tools/check_environment.py": "c5055111b6d4cfd7bd59d6eecb9af6b039d3e4886eb95ab13499f9d2c339c772"
+  },
+  "observations": {
+    "before": {
+      "generation": 1,
+      "roomId": 400000000001,
+      "timelineId": "LKLYZ6CIB5GUZZ3FSRHCZME3KY",
+      "receivedFrame": 3,
+      "executedFrame": 3,
+      "recoveryFrame": 0,
+      "sealedFrame": 3,
+      "watermarkFresh": true,
+      "inputReady": true
+    },
+    "restored": {
+      "generation": 2,
+      "roomId": 400000000001,
+      "timelineId": "LKLYZ6CIB5GUZZ3FSRHCZME3KY",
+      "receivedFrame": 3,
+      "executedFrame": 3,
+      "recoveryFrame": 16,
+      "sealedFrame": 16,
+      "watermarkFresh": true,
+      "inputReady": false
+    },
+    "beforeFirstConfirm": {
+      "generation": 2,
+      "roomId": 400000000001,
+      "timelineId": "LKLYZ6CIB5GUZZ3FSRHCZME3KY",
+      "receivedFrame": 36,
+      "executedFrame": 3,
+      "recoveryFrame": 16,
+      "sealedFrame": 36,
+      "watermarkFresh": true,
+      "inputReady": false
+    },
+    "timing": {
+      "networkRTTMicros": 4321,
+      "serverProcessingMicros": 27,
+      "jitterMicros": 0,
+      "timelineId": "LKLYZ6CIB5GUZZ3FSRHCZME3KY"
+    },
+    "previousInput": {
+      "roomId": 400000000001,
+      "targetFrame": 3,
+      "inputSeq": 2,
+      "moveX": 1,
+      "moveY": 0,
+      "commands": [
+        {
+          "commandID": 2,
+          "code": 9
+        }
+      ]
+    },
+    "previousLiveInput": {
+      "roleID": 100000000001,
+      "inputSeq": 2,
+      "moveX": 1,
+      "moveY": 0,
+      "commands": [
+        {
+          "commandID": 2,
+          "code": 9
+        }
+      ]
+    },
+    "inputReady": {
+      "generation": 2,
+      "roomId": 400000000001,
+      "timelineId": "LKLYZ6CIB5GUZZ3FSRHCZME3KY",
+      "receivedFrame": 38,
+      "executedFrame": 37,
+      "recoveryFrame": 16,
+      "sealedFrame": 38,
+      "watermarkFresh": true,
+      "inputReady": true
+    },
+    "sent": {
+      "roomId": 400000000001,
+      "targetFrame": 39,
+      "inputSeq": 1,
+      "moveX": 1,
+      "moveY": 0,
+      "commands": [
+        {
+          "commandID": 3,
+          "code": 10
+        }
+      ]
+    },
+    "liveInput": {
+      "roleID": 100000000001,
+      "inputSeq": 1,
+      "moveX": 1,
+      "moveY": 0,
+      "commands": [
+        {
+          "commandID": 3,
+          "code": 10
+        }
+      ]
+    },
+    "lastExecuted": 39,
+    "originalSid": 16,
+    "restoredSid": 16,
+    "afterLeave": "operation_failed",
+    "probeID": 32,
+    "current": "none",
+    "environmentRunId": "8f856406a0bc40bfafc00f58a3b6897e"
+  }
+}

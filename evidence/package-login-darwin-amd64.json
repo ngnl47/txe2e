@@ -1,0 +1,189 @@
+{
+  "archiveSHA256": "c15e0cd79d81b9c5030bd1f486c235d1fc9b1eb31b471dfe768b6cf9c949cf9a",
+  "defaultPackage": {
+    "status": "passed",
+    "gameServices": "game",
+    "managedData": false,
+    "loginWithoutNode": true,
+    "rooms": [
+      {
+        "roomID": 400000000001,
+        "expiresAt": 1796498343040,
+        "entered": {
+          "roomId": 400000000001,
+          "expiresAt": 1796498343040
+        },
+        "first": {
+          "roomId": 400000000001,
+          "frame": 19,
+          "actions": 1,
+          "ended": false
+        },
+        "second": {
+          "roomId": 400000000001,
+          "frame": 39,
+          "actions": 2,
+          "ended": false
+        },
+        "left": {
+          "roomId": 400000000001
+        },
+        "operationCommand": "PVP_Act",
+        "path": "client\u2192Gate node\u2192Pvp node\u2192Room actor"
+      },
+      {
+        "roomID": 400000000002,
+        "expiresAt": 1796498345054,
+        "entered": {
+          "roomId": 400000000002,
+          "expiresAt": 1796498345054
+        },
+        "first": {
+          "roomId": 400000000002,
+          "frame": 19,
+          "actions": 1,
+          "ended": false
+        },
+        "second": {
+          "roomId": 400000000002,
+          "frame": 39,
+          "actions": 2,
+          "ended": false
+        },
+        "left": {
+          "roomId": 400000000002
+        },
+        "operationCommand": "PVP_Act",
+        "path": "client\u2192Gate node\u2192Pvp node\u2192Room actor"
+      }
+    ],
+    "exitCodes": {
+      "game": 0,
+      "pvp": 0,
+      "gate-a": 0,
+      "gate-b": 0,
+      "login": 0
+    },
+    "phaseFiles": [
+      "package-result.json"
+    ],
+    "sourceSHA256": "282195fadcc795039e0199027698524938bc6afc42fa8edc7b5c34dfb9c3b87f",
+    "rawEvidenceSHA256": "92a622927342ab7f78b50f33209d28a474a95069e910223d9c22ef4dc5240af7"
+  },
+  "login": {
+    "result": "1 passed in 5.91s",
+    "instancesExited": [
+      0,
+      0,
+      0
+    ],
+    "manifestSHA256": "0bedc31848e554091fbd34e9d1a6bcaf3004bcb962bd498f43d82ba7b28dab4d",
+    "testSHA256": "0917808659a315e0c626100e793e7cce7e1504ad7178c0009d02bcdc860b9a4f",
+    "observations": {
+      "accountIDs": [
+        300000000001,
+        300000000002
+      ],
+      "distinctTickets": 2,
+      "serverID": 1001,
+      "initialRoleCounts": [
+        0,
+        0
+      ],
+      "environmentRunId": "55a9c69a97a1458298817f3615919e7b"
+    }
+  },
+  "dualGate": {
+    "result": "1 passed in 8.56s",
+    "instancesExited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "manifestSHA256": "8a02f70da56278db12ecdc1d6d74f8e8344046dc8f2161feaaab05d6381d92b1",
+    "testSHA256": "dc8c8e94c48fa77c484bcf92d4accf4224dd0740c49592a4a405eb550c112cb4",
+    "observations": {
+      "online": {
+        "a": {
+          "role": 100000000001,
+          "sid": 15,
+          "cid": 1,
+          "attached": true
+        },
+        "b": {
+          "role": 100000000002,
+          "sid": 17,
+          "cid": 1,
+          "attached": true
+        }
+      },
+      "a-offline": {
+        "a": {
+          "role": 100000000001,
+          "sid": 15,
+          "cid": 1,
+          "attached": false
+        },
+        "b": {
+          "role": 100000000002,
+          "sid": 17,
+          "cid": 1,
+          "attached": true
+        }
+      },
+      "a-restored": {
+        "a": {
+          "role": 100000000001,
+          "sid": 15,
+          "cid": 2,
+          "attached": true
+        },
+        "b": {
+          "role": 100000000002,
+          "sid": 17,
+          "cid": 1,
+          "attached": true
+        }
+      },
+      "b-offline": {
+        "a": {
+          "role": 100000000001,
+          "sid": 15,
+          "cid": 2,
+          "attached": true
+        },
+        "b": {
+          "role": 100000000002,
+          "sid": 17,
+          "cid": 1,
+          "attached": false
+        }
+      },
+      "b-restored": {
+        "a": {
+          "role": 100000000001,
+          "sid": 15,
+          "cid": 2,
+          "attached": true
+        },
+        "b": {
+          "role": 100000000002,
+          "sid": 17,
+          "cid": 2,
+          "attached": true
+        }
+      },
+      "final": {
+        "sessions": 0,
+        "messages": 0,
+        "bytes": 0,
+        "charged": 0,
+        "reclaimed": 0
+      },
+      "environmentRunId": "9d8904b25cc14e82b1bf5daeb0ecb12d"
+    },
+    "observerSHA256": "fe7dbf9e1a5b47c50909710af9b55508983267cf2c0835a6159fef7f1a42a281"
+  }
+}

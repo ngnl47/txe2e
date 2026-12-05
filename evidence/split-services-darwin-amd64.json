@@ -1,0 +1,234 @@
+{
+  "manifest": "../manifests/split-services-darwin-amd64.json",
+  "pytest": "1 passed in 6.25s",
+  "package": {
+    "kind": "ordinary-test-package",
+    "archiveSHA256": "c15e0cd79d81b9c5030bd1f486c235d1fc9b1eb31b471dfe768b6cf9c949cf9a",
+    "binarySHA256": "f16f99909b51769950b8e4a35cbf82e0cda480206bfa42baa6c01bb2679c0e3a",
+    "package": {
+      "environment": "test",
+      "edition": "beijing",
+      "timeZone": "Asia/Shanghai",
+      "dataVersion": "71ec5865a7c8b1b792b3c11c3e29fbbb65313589e33c3fa1ac0d164c3dd0fe99",
+      "diagnostics": false,
+      "binarySHA256": "f16f99909b51769950b8e4a35cbf82e0cda480206bfa42baa6c01bb2679c0e3a"
+    }
+  },
+  "observations": {
+    "members": [
+      {
+        "id": "txgame-test-7bffd2d3-dfcc-4b33-abd5-90e78dcaf14b",
+        "services": [
+          "pvp"
+        ],
+        "endpoint": "127.0.0.1:53946",
+        "status": "running"
+      },
+      {
+        "id": "txgame-test-82b6239c-2443-4f6b-b6dc-4db54942fdfc",
+        "services": [
+          "gate"
+        ],
+        "endpoint": "127.0.0.1:53947",
+        "endpoints": {
+          "gate.websocket": "127.0.0.1:53948"
+        },
+        "status": "running"
+      },
+      {
+        "id": "txgame-test-b7650d2a-f9b7-48ce-90fc-8c7a558446f2",
+        "services": [
+          "game"
+        ],
+        "endpoint": "127.0.0.1:53945",
+        "status": "running"
+      },
+      {
+        "id": "txgame-test-fa0d02d0-18c1-47eb-8244-6195adc284e2",
+        "services": [
+          "login"
+        ],
+        "endpoint": "127.0.0.1:53953",
+        "status": "running"
+      },
+      {
+        "id": "txgame-test-fc21039b-0b4c-43b3-8db4-a37a51bea4dd",
+        "services": [
+          "gate"
+        ],
+        "endpoint": "127.0.0.1:53950",
+        "endpoints": {
+          "gate.websocket": "127.0.0.1:53951"
+        },
+        "status": "running"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "txgame-test-7bffd2d3-dfcc-4b33-abd5-90e78dcaf14b.cHZw",
+        "name": "node",
+        "kind": "node",
+        "alias": "pvp",
+        "state": "work",
+        "routes": [
+          {
+            "i": -1210558618,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": -1276750849,
+            "n": true
+          }
+        ],
+        "endpoint": "drpc://192.168.50.136:53979?is_secure=false",
+        "weight": 1
+      },
+      {
+        "id": "txgame-test-b7650d2a-f9b7-48ce-90fc-8c7a558446f2.Z2FtZQ",
+        "name": "node",
+        "kind": "node",
+        "alias": "game",
+        "state": "work",
+        "routes": [
+          {
+            "i": 1002899361,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": 1091737542,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": 1840566717,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": -1809594597,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": 528402825,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": -536124321,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": 1930427190,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": 3571330,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": -51905638,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": -211354989,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": 1769264459,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": 80135381,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": -645629916,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": -1276399315,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": -1791838514,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": -1683602451,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": 53944300,
+            "s": true,
+            "a": true
+          },
+          {
+            "i": 1731150196,
+            "s": true,
+            "a": true
+          }
+        ],
+        "endpoint": "drpc://192.168.50.136:53968?is_secure=false",
+        "weight": 1
+      }
+    ],
+    "meshes": [
+      {
+        "id": "txgame-test-7bffd2d3-dfcc-4b33-abd5-90e78dcaf14b.cHZw",
+        "name": "mesh",
+        "kind": "mesh",
+        "alias": "pvp",
+        "state": "work",
+        "services": [
+          "pvp.Fightroom"
+        ],
+        "endpoint": "grpc://192.168.50.136:53980?is_secure=false",
+        "weight": 1
+      },
+      {
+        "id": "txgame-test-b7650d2a-f9b7-48ce-90fc-8c7a558446f2.Z2FtZQ",
+        "name": "mesh",
+        "kind": "mesh",
+        "alias": "game",
+        "state": "work",
+        "services": [
+          "game.Role",
+          "game.Account",
+          "game.Legion",
+          "game.GlobalGameActor",
+          "game.ServerActor"
+        ],
+        "endpoint": "grpc://192.168.50.136:53969?is_secure=false",
+        "weight": 1
+      }
+    ],
+    "exits": {
+      "login": 0,
+      "gate-b": 0,
+      "gate-a": 0,
+      "pvp": 0,
+      "game": 0
+    },
+    "environmentRunId": "ff9097a67b8845d8bc2f279342e25aa0"
+  },
+  "dependenciesStopped": {
+    "redis": true,
+    "mongo": true,
+    "nats": true,
+    "etcd": true
+  }
+}

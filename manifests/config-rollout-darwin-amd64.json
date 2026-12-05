@@ -1,0 +1,75 @@
+{
+  "platform": "darwin/amd64",
+  "artifacts": {
+    "program.tar.gz": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "path": "program.tar.gz",
+      "sha256": "c15e0cd79d81b9c5030bd1f486c235d1fc9b1eb31b471dfe768b6cf9c949cf9a",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        },
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        }
+      }
+    },
+    "txbot": {
+      "commit": "6f71fb609513dd8ea468200aada6213739a3d047",
+      "dirty": true,
+      "project": "txbot",
+      "path": "txbot",
+      "sha256": "e5befe5b8c765b4b47d730254203971a8e019985a5b81e75e871213651cdd71c",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "tx": {
+          "commit": "b221cd84a783e71817e23984c825436efadaa63d",
+          "dirty": true
+        },
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        }
+      }
+    },
+    "clusterctl": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "runtime": "Python >= 3.12",
+      "path": "clusterctl",
+      "sha256": "6600dd8d9eff35fb8b2c9f9665e6627e228eb327f3c4d609d3e01f99c34c50fa"
+    },
+    "config-a.tar.gz": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "sourceArchiveSHA256": "c15e0cd79d81b9c5030bd1f486c235d1fc9b1eb31b471dfe768b6cf9c949cf9a",
+      "version": "59920bdb2dc2d942d935d3777e87487fcb3256ec4c93c0be8250f70e0c32a701",
+      "path": "config-a.tar.gz",
+      "sha256": "48763490cd8b559e72b1a0b21a9d4b113c505adef53504007f10a5ca29a07625"
+    },
+    "config-b.tar.gz": {
+      "commit": "fd9711c766125deb941715b7d615cf10e5a925a5",
+      "dirty": true,
+      "project": "txgame",
+      "sourceArchiveSHA256": "c15e0cd79d81b9c5030bd1f486c235d1fc9b1eb31b471dfe768b6cf9c949cf9a",
+      "version": "a8c1efc0392c5730da133f60fe6599a33c05e45e6f0ef7cc6a6b940b8024aefb",
+      "path": "config-b.tar.gz",
+      "sha256": "188bac7f855445a55a2ab92d68aff598f060f692a4755d740b1d5938de0ebef7"
+    },
+    "bag-player.mjs": {
+      "commit": "fb61f237b10bf97fc449bd4593c19b34103a1f64",
+      "dirty": true,
+      "project": "txclient",
+      "node": "v26.0.0",
+      "path": "bag-player.mjs",
+      "sha256": "791e73928480a43a2c96ac397dac19126d59c81a775d8f8b0b2b11a76536f3d8"
+    }
+  }
+}

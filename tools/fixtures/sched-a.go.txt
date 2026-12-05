@@ -1,0 +1,18 @@
+package sched
+
+import (
+	"txgame-server/internal/tasktarget"
+	"txgame-server/services/sched/modules"
+)
+
+// 验收版本 A：两项固定巡检使用分钟周期，便于实测停服遗漏。
+func declaredJobs() []modules.FixedJob {
+	return []modules.FixedJob{
+		{JobID: "declared-a", Kind: "rank.inspect", Target: tasktarget.GlobalGame(), Policy: modules.Policy{Enabled: true, Cron: "* * * * *", CatchUp: "latest", MaxLateness: 300}},
+		{JobID: "declared-b", Kind: "rank.inspect", Target: tasktarget.GlobalGame(), Policy: modules.Policy{Enabled: true, Cron: "* * * * *", CatchUp: "latest", MaxLateness: 300}},
+	}
+}
+
+func declaredTypes() []modules.DynamicJobType {
+	return []modules.DynamicJobType{{Kind: "rank.inspect", Policy: modules.Policy{Enabled: true, CatchUp: "all", MaxLateness: 604800}}, {Kind: "rank.inspect.periodic", Policy: modules.Policy{Enabled: true, Cron: "* * * * *", CatchUp: "latest", MaxLateness: 604800}}}
+}

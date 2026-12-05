@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-06",
+  "platform": "darwin/amd64",
+  "pytest": "9.2.0",
+  "result": "passed",
+  "passed": 2,
+  "seconds": 16.188,
+  "manifest": "clusterctl-darwin-amd64.json",
+  "manifestSHA256": "3806047c596ac884ac2122dd16f1207a8913eeec7c7e7f5bf3df7a3f35a9f598",
+  "testFilesSHA256": {
+    "conftest.py": "1283ba8693d36afd2087a7a419a7d2fee2bc952b32be913970ee864120a9db75",
+    "pyproject.toml": "983f469b08a8ec259525bd7ed6f05a847380d63a29298f9a74b45b0967bb3e4c",
+    "requirements-test.txt": "543a97dbbb696f6cc90304e2b2a3140e70ec7bb2b9545949c612578e789e0b39",
+    "tests/test_gate_restart.py": "749918ed1cbd3d405a681f24e597a55593758b4dc5fcaf96d24c2de70a3a9b4c",
+    "tests/test_battle_resume.py": "cf8f566981e0592187df552515b2d340b9970a39cf3791dc3dc58be151f702b5",
+    "tools/check_environment.py": "c5055111b6d4cfd7bd59d6eecb9af6b039d3e4886eb95ab13499f9d2c339c772"
+  },
+  "previousAttempt": "首次业务运行 battle-resume 通过，gate-restart 在解析普通场景最终报告时误读 Due 横幅而失败。修正后两项重跑，沿用三份原制品。",
+  "cases": {
+    "test_battle_resume[battle]": {
+      "seconds": 10.036,
+      "observations": {
+        "before": {
+          "generation": 1,
+          "roomId": 400000000001,
+          "timelineId": "ORDNLVWQHWJXT6PFQKUPDP52PP",
+          "receivedFrame": 1,
+          "executedFrame": 1,
+          "recoveryFrame": 0,
+          "sealedFrame": 1,
+          "watermarkFresh": true,
+          "inputReady": true
+        },
+        "restored": {
+          "generation": 2,
+          "roomId": 400000000001,
+          "timelineId": "ORDNLVWQHWJXT6PFQKUPDP52PP",
+          "receivedFrame": 1,
+          "executedFrame": 1,
+          "recoveryFrame": 12,
+          "sealedFrame": 12,
+          "watermarkFresh": true,
+          "inputReady": false
+        },
+        "beforeFirstConfirm": {
+          "generation": 2,
+          "roomId": 400000000001,
+          "timelineId": "ORDNLVWQHWJXT6PFQKUPDP52PP",
+          "receivedFrame": 34,
+          "executedFrame": 1,
+          "recoveryFrame": 12,
+          "sealedFrame": 34,
+          "watermarkFresh": true,
+          "inputReady": false
+        },
+        "inputReady": {
+          "generation": 2,
+          "roomId": 400000000001,
+          "timelineId": "ORDNLVWQHWJXT6PFQKUPDP52PP",
+          "receivedFrame": 35,
+          "executedFrame": 34,
+          "recoveryFrame": 12,
+          "sealedFrame": 35,
+          "watermarkFresh": true,
+          "inputReady": true
+        },
+        "sent": {
+          "roomId": 400000000001,
+          "targetFrame": 37,
+          "inputSeq": 1,
+          "moveX": 1,
+          "moveY": 0,
+          "commands": [
+            {
+              "commandID": 1,
+              "code": 10
+            }
+          ]
+        },
+        "liveInput": {
+          "roleID": 100000000001,
+          "inputSeq": 1,
+          "moveX": 1,
+          "moveY": 0,
+          "commands": [
+            {
+              "commandID": 1,
+              "code": 10
+            }
+          ]
+        },
+        "lastExecuted": 37,
+        "environmentRunId": "1d5ec0df14094068863caf38c32b9958"
+      },
+      "nodes": [
+        {
+          "node": "game",
+          "pid": 12858,
+          "endpoint": "127.0.0.1:59348",
+          "log": "0-game.log",
+          "instanceId": "txgame-test-ed32e4e5-b187-4c2b-b028-ddcb46684f54",
+          "exitCode": 0
+        },
+        {
+          "node": "gate",
+          "pid": 12862,
+          "endpoint": "127.0.0.1:59350",
+          "log": "1-gate.log",
+          "instanceId": "txgame-test-1f44b2c2-85d1-43c8-9f63-90485d93bbec",
+          "exitCode": 0
+        },
+        {
+          "node": "login",
+          "pid": 12866,
+          "endpoint": "127.0.0.1:59352",
+          "log": "2-login.log",
+          "instanceId": "txgame-test-dcd1f909-e7df-4532-bb40-4db58bdd2c29",
+          "exitCode": 0
+        },
+        {
+          "node": "pvp",
+          "pid": 12872,
+          "endpoint": "127.0.0.1:59349",
+          "log": "3-pvp.log",
+          "instanceId": "txgame-test-dcf77c9e-728c-42f4-b069-0a6289f4f293",
+          "exitCode": 0
+        }
+      ],
+      "containers": {
+        "redis": {
+          "id": "0fdd27a85416bdb6f8677e5813eac70412a43d7f322b97f4f76ab5b17a07b70d",
+          "image": "redis:8.8",
+          "stopped": true
+        },
+        "mongo": {
+          "id": "b9a0bdac363a207ca96bb7caa1b5ba42cb83c94fa4dd0317ca3c7fc0336a70f3",
+          "image": "mongo:8.0",
+          "stopped": true
+        },
+        "nats": {
+          "id": "cc7fb80a834590bfaed492d28a01521104d925395b9cff8f67aef3e8cd740962",
+          "image": "nats:2.14.6-alpine",
+          "stopped": true
+        },
+        "etcd": {
+          "id": "bc6e32833fb47562751b73cff8994aa109ed99deffbcf68c65aefd35cadb4896",
+          "image": "quay.io/coreos/etcd:v3.5.15",
+          "stopped": true
+        }
+      },
+      "environmentStatus": "stopped"
+    },
+    "test_gate_restart[lobby]": {
+      "seconds": 6.069,
+      "observations": {
+        "oldNotifyBeforePong": 3,
+        "afterRestart": "disconnected",
+        "oldRestore": "session_ended",
+        "firstReloginSteps": [
+          "HTTP Login",
+          "AccountReady",
+          "Role Ready",
+          "Bag_Get",
+          "Rank_GetServerRank",
+          "System_SubscribeNotify",
+          "System_PublishNotify",
+          "System_Ping",
+          "Notify→Pong",
+          "Ack sent"
+        ],
+        "roleId": 100000000001,
+        "oldSid": 12,
+        "freshSid": 26,
+        "rolesAfter": [
+          100000000001
+        ],
+        "bag": {
+          "items": {}
+        },
+        "freshNotifyBeforePong": 3,
+        "environmentRunId": "f11db2f41a05455187e365e304f92bfc"
+      },
+      "nodes": [
+        {
+          "node": "game",
+          "pid": 12901,
+          "endpoint": "127.0.0.1:59450",
+          "log": "0-game.log",
+          "instanceId": "txgame-test-88eeff41-59a0-40a9-9dd2-79afad09606f",
+          "exitCode": 0
+        },
+        {
+          "node": "gate",
+          "pid": 12905,
+          "endpoint": "127.0.0.1:59452",
+          "log": "1-gate.log",
+          "instanceId": "txgame-test-40190887-bf20-4293-9391-98fdf350dd3b",
+          "exitCode": 0
+        },
+        {
+          "node": "login",
+          "pid": 12909,
+          "endpoint": "127.0.0.1:59454",
+          "log": "2-login.log",
+          "instanceId": "txgame-test-6a450478-5a81-4c16-9082-6906c2b2235e",
+          "exitCode": 0
+        },
+        {
+          "node": "gate",
+          "pid": 12914,
+          "endpoint": "127.0.0.1:59452",
+          "log": "3-gate.log",
+          "instanceId": "txgame-test-67a030e6-b22b-4455-96f9-ee18a2577b18",
+          "exitCode": 0
+        }
+      ],
+      "containers": {
+        "redis": {
+          "id": "975a092fec03aed47cfdced3f5cc0348011ccb878fe271c9080b28b334096812",
+          "image": "redis:8.8",
+          "stopped": true
+        },
+        "mongo": {
+          "id": "f544c53dede397e238841435a747e757fae94a99a2cd725c357c3d9a16c7f96f",
+          "image": "mongo:8.0",
+          "stopped": true
+        },
+        "nats": {
+          "id": "cee71c52cda14291a27c8b8b7c02a0369cd9d78d1a49eceb3183ff1769f1fca2",
+          "image": "nats:2.14.6-alpine",
+          "stopped": true
+        },
+        "etcd": {
+          "id": "65a0caf8449b664d955071c68b079a1d765baf3fc312aabc8f320a260a68e466",
+          "image": "quay.io/coreos/etcd:v3.5.15",
+          "stopped": true
+        }
+      },
+      "environmentStatus": "stopped"
+    }
+  }
+}

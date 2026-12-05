@@ -1,0 +1,371 @@
+{
+  "manifest": "../manifests/combined-services-darwin-amd64.json",
+  "cases": [
+    {
+      "runId": "3ce39c75c93d4444a47c19deb5e592c4",
+      "serviceOrder": [
+        "game",
+        "pvp"
+      ],
+      "member": "txgame-test-9f6e00ce-ffe3-4308-be38-ee7633413175",
+      "registeredServices": [
+        "game",
+        "pvp"
+      ],
+      "nodes": [
+        {
+          "alias": "game",
+          "nid": "txgame-test-9f6e00ce-ffe3-4308-be38-ee7633413175.Z2FtZQ",
+          "endpoint": "drpc://192.168.50.136:49885?is_secure=false",
+          "routes": [
+            53944300,
+            1731150196,
+            -1791838514,
+            1002899361,
+            1091737542,
+            80135381,
+            3571330,
+            -536124321,
+            -51905638,
+            1769264459,
+            -1809594597,
+            1930427190,
+            -1683602451,
+            -211354989,
+            -1276399315,
+            528402825,
+            -645629916,
+            1840566717
+          ],
+          "meshEndpoint": "grpc://192.168.50.136:49886?is_secure=false"
+        },
+        {
+          "alias": "pvp",
+          "nid": "txgame-test-9f6e00ce-ffe3-4308-be38-ee7633413175.cHZw",
+          "endpoint": "drpc://192.168.50.136:49890?is_secure=false",
+          "routes": [
+            -1210558618,
+            -1276750849
+          ],
+          "meshEndpoint": "grpc://192.168.50.136:49891?is_secure=false"
+        }
+      ],
+      "rooms": [
+        {
+          "roomID": 400000000001,
+          "expiresAt": 1796498579505,
+          "entered": {
+            "roomId": 400000000001,
+            "expiresAt": 1796498579505
+          },
+          "first": {
+            "roomId": 400000000001,
+            "frame": 19,
+            "actions": 1,
+            "ended": false
+          },
+          "second": {
+            "roomId": 400000000001,
+            "frame": 39,
+            "actions": 2,
+            "ended": false
+          },
+          "left": {
+            "roomId": 400000000001
+          },
+          "operationCommand": "PVP_Act",
+          "path": "client→Gate node→Pvp node→Room actor"
+        },
+        {
+          "roomID": 400000000002,
+          "expiresAt": 1796498581532,
+          "entered": {
+            "roomId": 400000000002,
+            "expiresAt": 1796498581532
+          },
+          "first": {
+            "roomId": 400000000002,
+            "frame": 19,
+            "actions": 1,
+            "ended": false
+          },
+          "second": {
+            "roomId": 400000000002,
+            "frame": 39,
+            "actions": 2,
+            "ended": false
+          },
+          "left": {
+            "roomId": 400000000002
+          },
+          "operationCommand": "PVP_Act",
+          "path": "client→Gate node→Pvp node→Room actor"
+        }
+      ],
+      "final": {
+        "sessions": 0,
+        "messages": 0,
+        "bytes": 0,
+        "charged": 0,
+        "reclaimed": 0
+      },
+      "exitCodes": {
+        "host": 0,
+        "gate-a": 0,
+        "gate-b": 0,
+        "login": 0
+      },
+      "containersStopped": {
+        "redis": true,
+        "mongo": true,
+        "nats": true,
+        "etcd": true
+      },
+      "fusionPollSeconds": 607.98,
+      "clientRoles": [
+        {
+          "roleID": 100000000001,
+          "originServerID": 1001,
+          "level": 1,
+          "items": {
+            "2": {
+              "itemId": 2,
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "roleID": 100000000002,
+          "originServerID": 1001,
+          "level": 1,
+          "items": {
+            "2": {
+              "itemId": 2,
+              "quantity": 1
+            }
+          }
+        }
+      ],
+      "myRanks": [
+        {
+          "roleId": 100000000001,
+          "rank": 1,
+          "score": 1,
+          "serverId": 1001,
+          "name": "due-a",
+          "level": 1,
+          "achievedAt": 1796498519426
+        },
+        {
+          "roleId": 100000000002,
+          "rank": 2,
+          "score": 1,
+          "serverId": 1001,
+          "name": "due-b",
+          "level": 1,
+          "achievedAt": 1796498519468
+        }
+      ],
+      "mongoBeforeStop": [
+        {
+          "roleID": 100000000001,
+          "originServerID": 1001,
+          "level": 1,
+          "items": {
+            "2": {
+              "itemId": 2,
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "roleID": 100000000002,
+          "originServerID": 1001,
+          "level": 1,
+          "items": {
+            "2": {
+              "itemId": 2,
+              "quantity": 1
+            }
+          }
+        }
+      ],
+      "mongoAfterStop": [
+        {
+          "roleID": 100000000001,
+          "originServerID": 1001,
+          "level": 1,
+          "items": {
+            "2": {
+              "itemId": 2,
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "roleID": 100000000002,
+          "originServerID": 1001,
+          "level": 1,
+          "items": {
+            "2": {
+              "itemId": 2,
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "runId": "e039dd8915b14f439919ce7ed6bb0edc",
+      "serviceOrder": [
+        "pvp",
+        "game"
+      ],
+      "member": "txgame-test-0ca03a97-445e-4f36-97dd-5e2f23cbedf0",
+      "registeredServices": [
+        "game",
+        "pvp"
+      ],
+      "nodes": [
+        {
+          "alias": "game",
+          "nid": "txgame-test-0ca03a97-445e-4f36-97dd-5e2f23cbedf0.Z2FtZQ",
+          "endpoint": "drpc://192.168.50.136:50406?is_secure=false",
+          "routes": [
+            1840566717,
+            1769264459,
+            -1791838514,
+            -1809594597,
+            528402825,
+            53944300,
+            -211354989,
+            -1276399315,
+            1731150196,
+            -536124321,
+            1091737542,
+            1930427190,
+            80135381,
+            -51905638,
+            1002899361,
+            -1683602451,
+            -645629916,
+            3571330
+          ],
+          "meshEndpoint": "grpc://192.168.50.136:50407?is_secure=false"
+        },
+        {
+          "alias": "pvp",
+          "nid": "txgame-test-0ca03a97-445e-4f36-97dd-5e2f23cbedf0.cHZw",
+          "endpoint": "drpc://192.168.50.136:50411?is_secure=false",
+          "routes": [
+            -1210558618,
+            -1276750849
+          ],
+          "meshEndpoint": "grpc://192.168.50.136:50412?is_secure=false"
+        }
+      ],
+      "rooms": [
+        {
+          "roomID": 400000000001,
+          "expiresAt": 1796499200688,
+          "entered": {
+            "roomId": 400000000001,
+            "expiresAt": 1796499200688
+          },
+          "first": {
+            "roomId": 400000000001,
+            "frame": 19,
+            "actions": 1,
+            "ended": false
+          },
+          "second": {
+            "roomId": 400000000001,
+            "frame": 39,
+            "actions": 2,
+            "ended": false
+          },
+          "left": {
+            "roomId": 400000000001
+          },
+          "operationCommand": "PVP_Act",
+          "path": "client→Gate node→Pvp node→Room actor"
+        },
+        {
+          "roomID": 400000000002,
+          "expiresAt": 1796499202708,
+          "entered": {
+            "roomId": 400000000002,
+            "expiresAt": 1796499202708
+          },
+          "first": {
+            "roomId": 400000000002,
+            "frame": 19,
+            "actions": 1,
+            "ended": false
+          },
+          "second": {
+            "roomId": 400000000002,
+            "frame": 39,
+            "actions": 2,
+            "ended": false
+          },
+          "left": {
+            "roomId": 400000000002
+          },
+          "operationCommand": "PVP_Act",
+          "path": "client→Gate node→Pvp node→Room actor"
+        }
+      ],
+      "final": {
+        "sessions": 0,
+        "messages": 0,
+        "bytes": 0,
+        "charged": 0,
+        "reclaimed": 0
+      },
+      "exitCodes": {
+        "host": 0,
+        "gate-a": 0,
+        "gate-b": 0,
+        "login": 0
+      },
+      "containersStopped": {
+        "redis": true,
+        "mongo": true,
+        "nats": true,
+        "etcd": true
+      }
+    }
+  ],
+  "sourceSHA256": {
+    "tests/test_combined_services.py": "657a842aea9e6d6c9d41feb535c9cfdfe488c5103eef5bb52846baba6a305151",
+    "conftest.py": "94279fc0650d208c4f18390056576796db9c540f2d966e4042f764cefe9f4965",
+    "tools/ws_observer.py": "6e510be680dbc0f14cc5dd955854bd9dd0c673cfccf3f63bc5fc5d929a85db10",
+    "tools/check_environment.py": "e90c546cee4a11b34a625bb170104d47837041f25d32bc38aeb6a97570c48404",
+    "topologies/game-pvp.json": "a8112f8967380f7e7b9b2f2624581c213bf6dbce0f2e9076d876a4bbcc11aa09",
+    "topologies/pvp-game.json": "bbee70a6af7795006aa10b1a2adddd73e92537f0f2e207ada2786158ebf61878"
+  },
+  "pytest": {
+    "passed": 2,
+    "seconds": 632.53
+  },
+  "sharedObserverRegression": {
+    "case": "test_dual_gate",
+    "passed": 1,
+    "seconds": 9.69
+  },
+  "splitPackageRegression": {
+    "runAfterRetirement": true,
+    "archiveSHA256": "c15e0cd79d81b9c5030bd1f486c235d1fc9b1eb31b471dfe768b6cf9c949cf9a",
+    "status": "passed",
+    "exitCodes": {
+      "game": 0,
+      "pvp": 0,
+      "gate-a": 0,
+      "gate-b": 0,
+      "login": 0
+    },
+    "remainingMembers": [],
+    "remainingDueMembers": []
+  }
+}

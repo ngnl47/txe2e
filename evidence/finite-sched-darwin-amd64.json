@@ -1,0 +1,198 @@
+{
+  "manifest": "../manifests/finite-sched-darwin-amd64.json",
+  "pytest": "2 passed in 7.58s",
+  "sourceSHA256": {
+    "tests/test_sched.py": "deb40c5a144b7fcf7bb04975aa0b41ea73ebe8a3d1f33d4086602b6052f10a1f",
+    "conftest.py": "94279fc0650d208c4f18390056576796db9c540f2d966e4042f764cefe9f4965",
+    "topologies/sched.json": "d9439234660540997a9a5298300e089a47fa8bc5c16b13a0742ffdb4f47abbea"
+  },
+  "observations": {
+    "nodes": {
+      "game": "txgame-test-253c57cf-090c-45de-9c98-db000519d417.Z2FtZQ",
+      "sched": "txgame-test-14084b7a-371f-4c21-82ec-3907337c7fd2.c2NoZWQ"
+    },
+    "tasks": {
+      "global": {
+        "key": "txgame-test:rank:{inspection-global}:state",
+        "before": 0,
+        "request": {
+          "jobID": "finite-global",
+          "kind": "rank.inspect",
+          "target": {
+            "type": "global-game",
+            "iD": 900000000001
+          },
+          "runAt": 1796501920892
+        },
+        "created": {
+          "job": {
+            "jobID": "finite-global",
+            "kind": "rank.inspect",
+            "target": {
+              "type": "global-game",
+              "iD": 900000000001
+            },
+            "runAt": 1796501920892
+          },
+          "policy": {
+            "enabled": true,
+            "catchUp": "all",
+            "maxLateness": 604800
+          },
+          "revision": 1,
+          "source": "dynamic",
+          "timeZone": "Asia/Shanghai",
+          "state": "pending",
+          "nextRunAt": 1796501920892
+        },
+        "after": 1,
+        "execution": "00186e0953170523c339e03eb3b551c875262cfe491395e23ba3b87b2ffd937c",
+        "owner": "txgame-test-253c57cf-090c-45de-9c98-db000519d417.Z2FtZQ",
+        "duplicate": {
+          "job": {
+            "jobID": "finite-global",
+            "kind": "rank.inspect",
+            "target": {
+              "type": "global-game",
+              "iD": 900000000001
+            },
+            "runAt": 1796501920892
+          },
+          "policy": {
+            "enabled": true,
+            "catchUp": "all",
+            "maxLateness": 604800
+          },
+          "revision": 1,
+          "source": "dynamic",
+          "timeZone": "Asia/Shanghai",
+          "state": "done",
+          "lastExecutionID": "00186e0953170523c339e03eb3b551c875262cfe491395e23ba3b87b2ffd937c",
+          "lastOutcome": "rank inspection recorded; no settlement or rewards"
+        },
+        "final": {
+          "JobID": "finite-global",
+          "Kind": "rank.inspect",
+          "Target": {
+            "type": "global-game",
+            "iD": 900000000001
+          },
+          "RunAt": 1796501920892,
+          "Format": 3,
+          "Source": "dynamic",
+          "Revision": 1,
+          "TimeZone": "Asia/Shanghai",
+          "State": "done",
+          "NextRunAt": 0,
+          "RetryAt": 0,
+          "Attempts": 0,
+          "LastExecutionID": "00186e0953170523c339e03eb3b551c875262cfe491395e23ba3b87b2ffd937c",
+          "LastOutcome": "rank inspection recorded; no settlement or rewards",
+          "LastError": "",
+          "Active": null,
+          "PolicyEnabled": true,
+          "ScheduleHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "RecoveryHash": "all/604800",
+          "ResumeCursor": 0
+        },
+        "finalCount": 1
+      },
+      "1001": {
+        "key": "txgame-test:rank:{inspection-1001}:state",
+        "before": 0,
+        "request": {
+          "jobID": "finite-1001",
+          "kind": "rank.inspect",
+          "target": {
+            "type": "server",
+            "iD": 1001
+          },
+          "runAt": 1796501921010
+        },
+        "created": {
+          "job": {
+            "jobID": "finite-1001",
+            "kind": "rank.inspect",
+            "target": {
+              "type": "server",
+              "iD": 1001
+            },
+            "runAt": 1796501921010
+          },
+          "policy": {
+            "enabled": true,
+            "catchUp": "all",
+            "maxLateness": 604800
+          },
+          "revision": 1,
+          "source": "dynamic",
+          "timeZone": "Asia/Shanghai",
+          "state": "pending",
+          "nextRunAt": 1796501921010
+        },
+        "after": 1,
+        "execution": "6675538fafed15cdbccbdac27d795802c5115ba7c3e2824788fa0a507ddda892",
+        "owner": "txgame-test-253c57cf-090c-45de-9c98-db000519d417.Z2FtZQ",
+        "duplicate": {
+          "job": {
+            "jobID": "finite-1001",
+            "kind": "rank.inspect",
+            "target": {
+              "type": "server",
+              "iD": 1001
+            },
+            "runAt": 1796501921010
+          },
+          "policy": {
+            "enabled": true,
+            "catchUp": "all",
+            "maxLateness": 604800
+          },
+          "revision": 1,
+          "source": "dynamic",
+          "timeZone": "Asia/Shanghai",
+          "state": "done",
+          "lastExecutionID": "6675538fafed15cdbccbdac27d795802c5115ba7c3e2824788fa0a507ddda892",
+          "lastOutcome": "rank inspection recorded; no settlement or rewards"
+        },
+        "final": {
+          "JobID": "finite-1001",
+          "Kind": "rank.inspect",
+          "Target": {
+            "type": "server",
+            "iD": 1001
+          },
+          "RunAt": 1796501921010,
+          "Format": 3,
+          "Source": "dynamic",
+          "Revision": 1,
+          "TimeZone": "Asia/Shanghai",
+          "State": "done",
+          "NextRunAt": 0,
+          "RetryAt": 0,
+          "Attempts": 0,
+          "LastExecutionID": "6675538fafed15cdbccbdac27d795802c5115ba7c3e2824788fa0a507ddda892",
+          "LastOutcome": "rank inspection recorded; no settlement or rewards",
+          "LastError": "",
+          "Active": null,
+          "PolicyEnabled": true,
+          "ScheduleHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "RecoveryHash": "all/604800",
+          "ResumeCursor": 0
+        },
+        "finalCount": 1
+      }
+    },
+    "environmentRunId": "929d0b96fb204afe83717f75425fab86"
+  },
+  "exitCodes": {
+    "game": 0,
+    "sched": 0
+  },
+  "containersStopped": {
+    "redis": true,
+    "mongo": true,
+    "nats": true,
+    "etcd": true
+  }
+}

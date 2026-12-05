@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+minversion = "8"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["system: 需要真实制品及集群的系统验收"]

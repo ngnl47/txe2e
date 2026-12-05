@@ -1,0 +1,17 @@
+package sched
+
+import (
+	"txgame-server/internal/tasktarget"
+	"txgame-server/services/sched/modules"
+)
+
+// 验收版本 B：同 ID 改为周任务，另一固定任务移除。
+func declaredJobs() []modules.FixedJob {
+	return []modules.FixedJob{
+		{JobID: "declared-a", Kind: "rank.inspect", Target: tasktarget.GlobalGame(), Policy: modules.Policy{Enabled: true, Cron: "0 0 * * 1", CatchUp: "latest", MaxLateness: 300}},
+	}
+}
+
+func declaredTypes() []modules.DynamicJobType {
+	return []modules.DynamicJobType{{Kind: "rank.inspect", Policy: modules.Policy{Enabled: true, CatchUp: "all", MaxLateness: 604800}}, {Kind: "rank.inspect.periodic", Policy: modules.Policy{Enabled: true, Cron: "0 * * * *", CatchUp: "latest", MaxLateness: 604800}}}
+}
