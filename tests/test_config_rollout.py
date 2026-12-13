@@ -1,12 +1,11 @@
 """用同一普通程序包验证配置发布、逐台重启和回滚后的领奖结果。"""
 import hashlib
 import json
-import os
 import shutil
-import subprocess
+from tools.player import Player, claim as claim_reward
 
 import pytest
-from conftest import running_cluster
+from conftest import players, running_cluster
 
 
 @pytest.mark.parametrize("field,value", [
@@ -41,7 +40,7 @@ def digest(path):
 def rollout_environment(inputs, request):
     bundle, root = inputs
     entries = json.loads((root / "manifest.json").read_text())["artifacts"]
-    for name in ("config-a.tar.gz", "config-b.tar.gz", "bag-player.mjs"):
+    for name in ("config-a.tar.gz", "config-b.tar.gz"):
         assert entries[name]["path"] == name and entries[name]["sha256"] == digest(bundle / name)
     snapshots = {}
     for label in ("a", "b"):
@@ -55,7 +54,8 @@ def rollout_environment(inputs, request):
         server = work / "environment/program/server"
         binary = digest(server)
         observed.update(initialSnapshot=ready["configSnapshot"], binarySHA256Before=binary)
-        yield (*state, snapshots)
+        with players(inputs, ready, work) as bot:
+            yield (*state, snapshots, bot)
         observed["binarySHA256After"] = digest(server)
         assert observed["binarySHA256After"] == binary
     package = json.loads((work / "environment/environment.json").read_text())["package"]
@@ -64,10 +64,11 @@ def rollout_environment(inputs, request):
 
 @pytest.mark.parametrize("rollout_environment", [("config-rollout", "--actor-logs")], indirect=True)
 def test_config_rollout(rollout_environment, inputs):
-    ctl, ready, observed, work, snapshots = rollout_environment
+    ctl, ready, observed, work, snapshots, bot = rollout_environment
     bundle, _ = inputs
     nodes = dict(ready["nodes"])
     assert set(nodes) == {"game-a", "game-b", "gate", "login"}
+    games = ("game-a", "game-b")
     credential = "debug:config-" + ready["runId"]
     stages = observed["stages"] = []
     changes = observed["changes"] = []
@@ -88,30 +89,30 @@ def test_config_rollout(rollout_environment, inputs):
 
     def claim(phase, reward):
         nonlocal previous
-        scenario = dict(credential=credential, rewardID=reward, before=previous.get("after", {}))
-        if previous:
-            scenario["roleID"] = previous["roleID"]
-        path = work / f"{phase}-input.json"
-        path.write_text(json.dumps(scenario))
         stage = dict(phase=phase, members=members())
         stages.append(stage)
-        env = dict(os.environ, TXCLIENT_BAG_SCENARIO=str(path), TXCLIENT_LOGIN_URL=nodes["login"]["httpUrl"])
-        with (work / f"{phase}.json").open("w") as out, (work / f"{phase}.log").open("w") as log:
-            proc = subprocess.run(["node", bundle / "bag-player.mjs"], cwd=work, env=env,
-                                  stdout=out, stderr=log, timeout=45)
-        stage["exitCode"] = proc.returncode
-        proc.check_returncode()
-        result = stage["result"] = json.loads((work / f"{phase}.json").read_text())
+        p = Player(bot, phase)
+        p.enter(credential, role=previous.get("roleID"))
+        before, reply = claim_reward(p)
+        # 归并数量前先核对跨进程恢复的道具身份。领奖后的完整背包由 claim_reward 核对。
+        assert all(str(v["itemId"]) == k for k, v in before.items())
+        result = stage["result"] = dict(accountID=p.access["accountId"], roleID=p.role, sessionID=p.sid,
+                                         before={k: v["quantity"] for k, v in before.items()},
+                                         after={k: v["quantity"] for k, v in reply["items"].items()},
+                                         rewardID=reply["reward"]["itemId"])
+        # 每次启动都有独立日志，只在当前存活的 Game 中查找该角色的驻留实例。
+        marker = f"actor activation kind=role uid={p.role} state=ready"
+        owners = [n for n in games if n in nodes and marker in (work / "environment" / nodes[n]["log"]).read_text()]
+        assert len(owners) == 1, owners
+        stage["gameOwner"] = nodes[owners[0]]["instanceId"]
+        p.op("logout")
+        p.op("release")
         check_claim(previous, result, reward)
         previous = result
+        return owners[0]
 
-    claim("initial-a", 1)
     # 首次停实际承载该角色的 Game，随后每次领奖只留下一个可选 Game。
-    marker = f"actor activation kind=role uid={previous['roleID']} state=ready"
-    games = ("game-a", "game-b")
-    owners = [n for n in games if marker in (work / "environment" / nodes[n]["log"]).read_text()]
-    assert len(owners) == 1, owners
-    first = observed["initialOwner"] = owners[0]
+    first = observed["initialOwner"] = claim("initial-a", 1)
     second, = (name for name in games if name != first)
     for label, old_reward, new_reward in (("b", 1, 2), ("a", 2, 1)):
         path = bundle / f"config-{label}.tar.gz"

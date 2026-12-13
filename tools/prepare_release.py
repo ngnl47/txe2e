@@ -7,7 +7,7 @@ import sys
 from snapshot_bundle import bundle_parser, prepare_bundle, write_snapshot
 
 
-def prepare_release(game, client, base, selected, dest, config_a, config_b):
+def prepare_release(game, base, selected, dest, config_a, config_b):
     def build(work, stage, origin, game_meta, record):
         initial = work / "program/config/current/beijing"
         original = json.loads((initial / "manifest.json").read_bytes())
@@ -30,7 +30,7 @@ def prepare_release(game, client, base, selected, dest, config_a, config_b):
             name = f"config-{label}.tar.gz"
             record(name, dict(game_meta, **write_snapshot(stage, name, snapshot, origin)))
 
-    prepare_bundle(game, client, base, selected, dest, [], build, "bag-player.mjs", "bag-e2e.ts")
+    prepare_bundle(game, base, selected, dest, [], build)
 
 
 if __name__ == "__main__":
@@ -38,4 +38,4 @@ if __name__ == "__main__":
     for flag in ("config-a", "config-b"):
         parser.add_argument("--" + flag, required=True, type=Path, help="txgen 已导出的服务端 json 根目录")
     args = parser.parse_args()
-    prepare_release(args.txgame, args.txclient, args.bundle, args.manifest, args.output, args.config_a, args.config_b)
+    prepare_release(args.txgame, args.bundle, args.manifest, args.output, args.config_a, args.config_b)

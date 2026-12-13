@@ -1,0 +1,481 @@
+{
+  "case": "e6-account",
+  "result": "3 passed",
+  "timestamp": "2026-12-12T12:44:58.284916+08:00",
+  "durationSeconds": 20.984,
+  "manifest": "manifests/e6-base-darwin-amd64.json",
+  "sha256": {
+    "manifests/e6-base-darwin-amd64.json": "09660d4edecb3f7849b72be8d2009c4e04b04c7f83afb0ac0783cc0011704036",
+    "tests/test_account_creation.py": "f02fc33c76a5db1942e0c0abf62d67185b7bcfaea75039757e5007f680ba5e1d",
+    "tests/test_ownership.py": "fb2edceb51b302824237a5b4f46947e6614478f5ab62a20420bbb198a6ebfcf9",
+    "conftest.py": "2ce2eaf30b764f005ff7accbc4935d8ad88b62e39ee675428fe3128872fac761",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "tools/player.py": "1311d5113d3907868e3982821a0df6c3d1fa8710743af9a670e9e99b2895b6b7",
+    "topologies/lobby.json": "cb29197ff30cb1b127a708ef4369f3cca51aaef3cf3536b1e78f5c44ab7194d7",
+    "topologies/account.json": "a174eea95dd2d9795a9337e50a0ffbafd156ab9ed9bdce252dd5b513034b28a8",
+    "topologies/ownership.json": "c8a242ee44ee28a3240b194a117d92c2cdb0bbadf2fd86446a532ee5a5e5f5c8"
+  },
+  "junitSHA256": "ca0231a355d05d40c9e02021fdc739fc39b992437beea3fdfb4a15dd18b0be2b",
+  "dockerServer": "29.6.1",
+  "serverBinarySHA256": "f0a7dd756cc365edd8ecb93e837a0ce224df1eca1ecf10dc4a8f5f4e4086f719",
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15"
+  },
+  "cases": {
+    "test_new_account_allocations[lobby]": {
+      "durationSeconds": 5.999,
+      "exitedProcesses": 3,
+      "removedContainers": 4,
+      "nodes": [
+        {
+          "node": "game",
+          "instanceId": "txgame-test-d39d3030-d78a-46e8-abdd-ab63d8ab2ef2",
+          "nid": "txgame-test-d39d3030-d78a-46e8-abdd-ab63d8ab2ef2.Z2FtZQ",
+          "exitCode": 0
+        },
+        {
+          "node": "gate",
+          "instanceId": "txgame-test-681fe8ad-8f83-4b6c-aecc-5b11c13e1d0d",
+          "exitCode": 0
+        },
+        {
+          "node": "login",
+          "instanceId": "txgame-test-91f0ad69-ff3d-4511-85da-77189ea5b116",
+          "exitCode": 0
+        }
+      ],
+      "observations": {
+        "accountIDs": [
+          300000000001,
+          300000000002
+        ],
+        "distinctTickets": 2,
+        "serverID": 1001,
+        "initialRoleCounts": [
+          0,
+          0
+        ],
+        "environmentRunId": "14b0be123ff64207b1f1a3c691c3b975"
+      }
+    },
+    "test_cross_game_creation_and_gate_takeover[account]": {
+      "durationSeconds": 6.88,
+      "exitedProcesses": 5,
+      "removedContainers": 4,
+      "nodes": [
+        {
+          "node": "first-game",
+          "instanceId": "txgame-test-1df246bc-7abf-47c0-861e-82475e3baba0",
+          "nid": "txgame-test-1df246bc-7abf-47c0-861e-82475e3baba0.Z2FtZQ",
+          "exitCode": 0
+        },
+        {
+          "node": "second-game",
+          "instanceId": "txgame-test-76a34f7f-cd47-4088-8362-d62dbf33db34",
+          "nid": "txgame-test-76a34f7f-cd47-4088-8362-d62dbf33db34.Z2FtZQ",
+          "exitCode": 0
+        },
+        {
+          "node": "gate-a",
+          "instanceId": "txgame-test-4ab5e970-e283-4cf7-815b-e8da19917238",
+          "exitCode": 0
+        },
+        {
+          "node": "gate-b",
+          "instanceId": "txgame-test-f823197c-d435-4859-83da-323643345df4",
+          "exitCode": 0
+        },
+        {
+          "node": "login",
+          "instanceId": "txgame-test-067e83ef-b13b-470b-b7b8-68684f1c23fc",
+          "exitCode": 0
+        }
+      ],
+      "observations": {
+        "gameNIDs": [
+          "txgame-test-1df246bc-7abf-47c0-861e-82475e3baba0.Z2FtZQ",
+          "txgame-test-76a34f7f-cd47-4088-8362-d62dbf33db34.Z2FtZQ"
+        ],
+        "attempts": [
+          {
+            "creation": {
+              "accountID": 300000000001,
+              "roleID": 100000000001,
+              "sessionID": 19,
+              "createRequests": 1,
+              "roleLoginRequests": 1
+            },
+            "readyCount": 1,
+            "snapshot": {
+              "accountID": 300000000001,
+              "roleID": 100000000001,
+              "originServerID": 1001,
+              "pendingCount": 0,
+              "accountNode": "txgame-test-1df246bc-7abf-47c0-861e-82475e3baba0.Z2FtZQ",
+              "roleNode": "txgame-test-76a34f7f-cd47-4088-8362-d62dbf33db34.Z2FtZQ"
+            }
+          }
+        ],
+        "borrow": {
+          "gateInstanceIDs": [
+            "txgame-test-4ab5e970-e283-4cf7-815b-e8da19917238",
+            "txgame-test-f823197c-d435-4859-83da-323643345df4"
+          ],
+          "sessionIDs": [
+            23,
+            25,
+            28
+          ],
+          "roleID": 100000000001,
+          "refused": {
+            "accountRejects": 0,
+            "ack": 0,
+            "ackSends": 0,
+            "bytes": 0,
+            "connected": false,
+            "consumed": 0,
+            "createAttempts": 0,
+            "endedCount": 0,
+            "frameCount": 0,
+            "generation": 3,
+            "held": 0,
+            "lastRequestSeq": 0,
+            "lastSentAck": 0,
+            "overflow": false,
+            "paused": false,
+            "readyCount": 0,
+            "rejections": 1,
+            "restoreAck": 0,
+            "restoreAttempts": 0,
+            "selectAttempts": 1,
+            "transportClosed": false,
+            "upAttempts": 0
+          },
+          "oldTicket": {
+            "accountRejects": 0,
+            "ack": 0,
+            "ackSends": 0,
+            "bytes": 0,
+            "connected": false,
+            "consumed": 0,
+            "createAttempts": 0,
+            "endedCount": 1,
+            "frameCount": 0,
+            "generation": 6,
+            "held": 0,
+            "lastRequestSeq": 0,
+            "lastSentAck": 0,
+            "overflow": false,
+            "paused": false,
+            "readyCount": 0,
+            "rejections": 0,
+            "restoreAck": 0,
+            "restoreAttempts": 0,
+            "selectAttempts": 1,
+            "transportClosed": false,
+            "upAttempts": 0
+          },
+          "oldRecovery": {
+            "accountRejects": 0,
+            "ack": 1,
+            "ackSends": 0,
+            "bytes": 0,
+            "connected": false,
+            "consumed": 0,
+            "createAttempts": 0,
+            "endedCount": 1,
+            "frameCount": 0,
+            "generation": 5,
+            "held": 0,
+            "lastRequestSeq": 0,
+            "lastSentAck": 0,
+            "overflow": false,
+            "paused": false,
+            "readyCount": 0,
+            "rejections": 0,
+            "restoreAck": 1,
+            "restoreAttempts": 1,
+            "selectAttempts": 0,
+            "transportClosed": false,
+            "upAttempts": 0
+          },
+          "borrowerGeneration": 4,
+          "restored": {
+            "roleId": 100000000001,
+            "sessionId": 25,
+            "ack": 0
+          },
+          "recovery": {
+            "accountRejects": 0,
+            "ack": 0,
+            "ackSends": 0,
+            "bytes": 0,
+            "connected": true,
+            "consumed": 0,
+            "createAttempts": 0,
+            "endedCount": 0,
+            "frameCount": 0,
+            "generation": 7,
+            "held": 0,
+            "lastRequestSeq": 0,
+            "lastSentAck": 0,
+            "overflow": false,
+            "paused": false,
+            "readyCount": 1,
+            "rejections": 0,
+            "restoreAck": 0,
+            "restoreAttempts": 1,
+            "selectAttempts": 0,
+            "transportClosed": false,
+            "upAttempts": 0
+          },
+          "displaced": {
+            "accountRejects": 0,
+            "ack": 1,
+            "ackSends": 1,
+            "bytes": 58,
+            "connected": false,
+            "consumed": 1,
+            "createAttempts": 0,
+            "endedCount": 0,
+            "frameCount": 1,
+            "generation": 7,
+            "held": 0,
+            "lastRequestSeq": 1,
+            "lastSentAck": 1,
+            "overflow": false,
+            "paused": false,
+            "readyCount": 1,
+            "rejections": 0,
+            "restoreAck": 0,
+            "restoreAttempts": 1,
+            "selectAttempts": 0,
+            "transportClosed": true,
+            "upAttempts": 1
+          },
+          "loggedOut": {
+            "accountRejects": 0,
+            "ack": 1,
+            "ackSends": 0,
+            "bytes": 0,
+            "connected": false,
+            "consumed": 0,
+            "createAttempts": 0,
+            "endedCount": 1,
+            "frameCount": 0,
+            "generation": 9,
+            "held": 0,
+            "lastRequestSeq": 0,
+            "lastSentAck": 0,
+            "overflow": false,
+            "paused": false,
+            "readyCount": 0,
+            "rejections": 0,
+            "restoreAck": 1,
+            "restoreAttempts": 1,
+            "selectAttempts": 0,
+            "transportClosed": false,
+            "upAttempts": 0
+          }
+        },
+        "environmentRunId": "8c4b6bbe961a4e9b80c104111828f8a5"
+      }
+    },
+    "test_owner_recovery[cluster0]": {
+      "durationSeconds": 7.981,
+      "exitedProcesses": 8,
+      "removedContainers": 4,
+      "nodes": [
+        {
+          "node": "game-a",
+          "instanceId": "txgame-test-83078c26-7eb0-455c-9374-78f2919238ce",
+          "nid": "txgame-test-83078c26-7eb0-455c-9374-78f2919238ce.Z2FtZQ",
+          "exitCode": 0
+        },
+        {
+          "node": "game-b",
+          "instanceId": "txgame-test-40fcbf07-a88a-435c-802d-96422742b8aa",
+          "nid": "txgame-test-40fcbf07-a88a-435c-802d-96422742b8aa.Z2FtZQ",
+          "exitCode": 0
+        },
+        {
+          "node": "game-c",
+          "instanceId": "txgame-test-9488bb98-22e3-4f12-b114-c24cee5d44bf",
+          "nid": "txgame-test-9488bb98-22e3-4f12-b114-c24cee5d44bf.Z2FtZQ",
+          "exitCode": 0
+        },
+        {
+          "node": "login",
+          "instanceId": "txgame-test-7efc7deb-54c7-47e9-a847-c0b8e366c65f",
+          "exitCode": 0
+        },
+        {
+          "node": "gate-a",
+          "instanceId": "txgame-test-c9c29c3b-fb7d-4268-9cbb-f0c0b5194204",
+          "exitCode": 0
+        },
+        {
+          "node": "gate-b",
+          "instanceId": "txgame-test-467ee021-a99e-4c59-aeb2-fec438451d6a",
+          "exitCode": 0
+        },
+        {
+          "node": "game-b",
+          "instanceId": "txgame-test-75daf5e6-2cfb-43b4-89ae-898b7c4950b8",
+          "nid": "txgame-test-75daf5e6-2cfb-43b4-89ae-898b7c4950b8.Z2FtZQ",
+          "exitCode": 0
+        },
+        {
+          "node": "game-c",
+          "instanceId": "txgame-test-5779e74b-cfe4-4634-929a-fc27648cceb4",
+          "nid": "txgame-test-5779e74b-cfe4-4634-929a-fc27648cceb4.Z2FtZQ",
+          "exitCode": 0
+        }
+      ],
+      "observations": {
+        "seed": {
+          "roleID": 100000000001,
+          "sessionID": 38,
+          "accountID": 300000000001,
+          "gate": "txgame-test-c9c29c3b-fb7d-4268-9cbb-f0c0b5194204",
+          "endpoint": "ws://127.0.0.1:62619",
+          "gameOwner": "txgame-test-83078c26-7eb0-455c-9374-78f2919238ce"
+        },
+        "before": {
+          "exitConfirmed": false,
+          "games": {
+            "txgame-test-83078c26-7eb0-455c-9374-78f2919238ce.Z2FtZQ": "work"
+          },
+          "nid": "txgame-test-83078c26-7eb0-455c-9374-78f2919238ce.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "stopped": {
+          "exitConfirmed": true,
+          "games": {},
+          "nid": "txgame-test-83078c26-7eb0-455c-9374-78f2919238ce.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "competition": [
+          {
+            "ready": true,
+            "sessionID": 57,
+            "facts": {
+              "accountRejects": 0,
+              "ack": 0,
+              "ackSends": 0,
+              "bytes": 0,
+              "connected": true,
+              "consumed": 0,
+              "createAttempts": 0,
+              "endedCount": 0,
+              "frameCount": 0,
+              "generation": 2,
+              "held": 0,
+              "lastRequestSeq": 0,
+              "lastSentAck": 0,
+              "overflow": false,
+              "paused": false,
+              "readyCount": 1,
+              "rejections": 0,
+              "restoreAck": 0,
+              "restoreAttempts": 0,
+              "selectAttempts": 1,
+              "transportClosed": false,
+              "upAttempts": 0
+            },
+            "gate": "txgame-test-c9c29c3b-fb7d-4268-9cbb-f0c0b5194204"
+          },
+          {
+            "ready": false,
+            "rejection": "session_ended",
+            "facts": {
+              "accountRejects": 0,
+              "ack": 0,
+              "ackSends": 0,
+              "bytes": 0,
+              "connected": false,
+              "consumed": 0,
+              "createAttempts": 0,
+              "endedCount": 1,
+              "frameCount": 0,
+              "generation": 3,
+              "held": 0,
+              "lastRequestSeq": 0,
+              "lastSentAck": 0,
+              "overflow": false,
+              "paused": false,
+              "readyCount": 0,
+              "rejections": 0,
+              "restoreAck": 0,
+              "restoreAttempts": 0,
+              "selectAttempts": 1,
+              "transportClosed": false,
+              "upAttempts": 0
+            },
+            "gate": "txgame-test-467ee021-a99e-4c59-aeb2-fec438451d6a"
+          }
+        ],
+        "admissionWrites": [
+          {
+            "event": "admission",
+            "sid": 57,
+            "cid": 0,
+            "headerSID": 0,
+            "role": 0,
+            "attached": false,
+            "order": 55
+          },
+          {
+            "event": "binding",
+            "sid": 57,
+            "cid": 2,
+            "gate": "txgame-test-c9c29c3b-fb7d-4268-9cbb-f0c0b5194204"
+          },
+          {
+            "event": "admission",
+            "sid": 57,
+            "cid": 2,
+            "headerSID": 57,
+            "role": 100000000001,
+            "attached": true,
+            "order": 55
+          },
+          {
+            "event": "admission",
+            "sid": 57,
+            "cid": 2,
+            "headerSID": 57,
+            "role": 100000000001,
+            "attached": false,
+            "order": 55
+          }
+        ],
+        "after": {
+          "exitConfirmed": true,
+          "games": {
+            "txgame-test-5779e74b-cfe4-4634-929a-fc27648cceb4.Z2FtZQ": "work",
+            "txgame-test-75daf5e6-2cfb-43b4-89ae-898b7c4950b8.Z2FtZQ": "work"
+          },
+          "nid": "txgame-test-5779e74b-cfe4-4634-929a-fc27648cceb4.Z2FtZQ",
+          "roleID": 100000000001
+        },
+        "recovery": {
+          "roleID": 100000000001,
+          "sessionID": 61,
+          "accountID": 300000000001,
+          "gate": "txgame-test-467ee021-a99e-4c59-aeb2-fec438451d6a",
+          "endpoint": "ws://127.0.0.1:62622",
+          "gameOwner": "txgame-test-5779e74b-cfe4-4634-929a-fc27648cceb4"
+        },
+        "activations": {
+          "txgame-test-75daf5e6-2cfb-43b4-89ae-898b7c4950b8.Z2FtZQ": 0,
+          "txgame-test-5779e74b-cfe4-4634-929a-fc27648cceb4.Z2FtZQ": 1
+        },
+        "environmentRunId": "2c977583873844e9b829a9ec0c4aeced"
+      }
+    }
+  }
+}

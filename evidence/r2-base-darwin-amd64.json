@@ -1,0 +1,377 @@
+{
+  "case": "r2-base",
+  "manifest": "manifests/r2-base-darwin-amd64.json",
+  "manifestSHA256": "da1f80b9dd70cc1237eae30683119e12d20fe9cf8cc93f7509c84d251fb157d7",
+  "dockerServer": "29.6.1",
+  "serverBinarySHA256": {
+    "program.tar.gz": "8adc715bb6e89ba9546c3494573497949840ae50988f3e4074c4e8cf7cf5bfad"
+  },
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15"
+  },
+  "runs": [
+    {
+      "run": "r2-base-01",
+      "result": "6 passed",
+      "timestamp": "2026-12-12T18:50:49.713695+08:00",
+      "durationSeconds": "184.591",
+      "sha256": {
+        "conftest.py": "2ce2eaf30b764f005ff7accbc4935d8ad88b62e39ee675428fe3128872fac761",
+        "tests/test_battle_resume.py": "63802095aa8660a6eee309ccc52ff0dc3218e2184dfd839e0203136b8efb531f",
+        "tests/test_combined_services.py": "c7a6f6b8f6713c5e5dd414de5c1c14e7bd950140ad2c4dd384fb5d9d298946b8",
+        "tests/test_dual_gate.py": "72471ab87cb4ecaa03485fa1f69a996faf07f88aa5e41f4c7fa3e78854dd8399",
+        "tests/test_room_leave.py": "adcd33ccf422a24fae3362996ec4e2c2110251e281083ac2505f5352fefdf69a",
+        "tests/test_room_lifecycle.py": "58ff49f73debfc31996d9b0392d8b7e63e7670f13ce4e798a55da22f531967b9",
+        "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+        "tools/lobby.py": "220c7994f535c160198ee40667d5e1ea3f44784f815fe89672880e2226d0146a",
+        "tools/player.py": "1311d5113d3907868e3982821a0df6c3d1fa8710743af9a670e9e99b2895b6b7",
+        "tools/player_checks.py": "a95ba5e6ecf0c9988bc88df9a1d423229c38af13ac3fcbe7e76aa15da63d4f08",
+        "topologies/battle.json": "a2b24ddaf6cbfb287657ff12bfe7209111c9be5c24b1177d68715d673ebb06dc",
+        "topologies/dual-gate.json": "090ae27e3bdab4236fe3c263af96577b06553044ff2e865e9168595036f6a2af",
+        "topologies/pvp-game.json": "bbee70a6af7795006aa10b1a2adddd73e92537f0f2e207ada2786158ebf61878",
+        "topologies/replacement.json": "dc549a4c236d1f12af534f79c2f7326c494edb91d7e9c61528deaa50f39a639f",
+        "topologies/room-lifecycle.json": "8e11c90ea3121b8e8295a4811cf0afefc215cfe0a7e9be52ad8495bb2fe07dfb"
+      },
+      "junitSHA256": "6535040e677532361a9e3ba25d9ded1b52f989f08deef2d236522e0f807891cd",
+      "cases": {
+        "test_room_lifecycle[cluster0]": {
+          "durationSeconds": 68.819,
+          "exitedProcesses": 4,
+          "removedContainers": 4,
+          "environmentSHA256": "03223cb186858ed663d24f0848c1ad050d94bd2ec2d006ef5eca60d11a6a6644",
+          "observationsSHA256": "88500b63a4516473d1002e97374687ce1ca422c5930eb4a385d7d39a3266dee3",
+          "observed": {
+            "originalSIDRestored": true,
+            "freshSID": true,
+            "actions": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "wrongRoomError": 500,
+            "actionsAfterLogin": 3,
+            "sameTimeline": true,
+            "battle": {
+              "connected": {
+                "generation": 1,
+                "sealedFrame": 4,
+                "receivedFrame": 0
+              },
+              "disconnected": {
+                "generation": 1,
+                "sealedFrame": 20,
+                "receivedFrame": 0
+              },
+              "loggedOut": {
+                "generation": 1,
+                "sealedFrame": 40,
+                "receivedFrame": 0
+              }
+            },
+            "battleSeconds": 60,
+            "finalFrame": 1200,
+            "roomAtEnd": [
+              1,
+              1
+            ],
+            "roleBeforeStop": [
+              1,
+              0
+            ],
+            "roleAfterStop": [
+              1,
+              1
+            ],
+            "drained": [
+              "game",
+              "arena",
+              "gate",
+              "login"
+            ]
+          }
+        },
+        "test_room_leave[cluster0]": {
+          "durationSeconds": 66.419,
+          "exitedProcesses": 4,
+          "removedContainers": 4,
+          "environmentSHA256": "7131ae858e62c1af2b14c4052761df38c88dc338b5aa6b132fa1419862923f9b",
+          "observationsSHA256": "128507c9becaa9600c111833747200ff0e264576177a296147ff2aa4d4542ce5",
+          "observed": {
+            "guestFrames": [
+              0,
+              20,
+              40
+            ],
+            "ownerFrameCount": [
+              6,
+              7
+            ],
+            "actionsAfterReentry": 3,
+            "originalAck": 9,
+            "replay": [
+              {
+                "sequence": 10,
+                "sha256": "64f35ee34926687d2b1e7890a86a2e7db25bf998224d5f9b7134699f78cc0bea"
+              },
+              {
+                "sequence": 11,
+                "sha256": "3d5764d10c96361d3acedbcecc835ed2b4eca3d6ee9a8013e480b830a0f1d210"
+              }
+            ],
+            "consumedAck": 11,
+            "cleared": {
+              "sessions": 2,
+              "messages": 0,
+              "bytes": 0,
+              "charged": 0,
+              "reclaimed": 0
+            },
+            "afterLeaveLogout": {
+              "lastActionFrame": 42,
+              "gate": {
+                "sessions": 1,
+                "messages": 0,
+                "bytes": 0,
+                "charged": 0,
+                "reclaimed": 0
+              },
+              "guestFrame": 42,
+              "roomUnloaded": true,
+              "notificationWarnings": 0
+            }
+          }
+        },
+        "test_combined_services[pvp-game-order1]": {
+          "durationSeconds": 6.83,
+          "exitedProcesses": 4,
+          "removedContainers": 4,
+          "environmentSHA256": "097ea7bfcea9d9180b21ce1aa894f4258d26b342e4ecb3c848babf92b3c7112b",
+          "observationsSHA256": "497ce198f0f4dcdfcb303f855af867326f456fbd1b933f391b1f2205698f3432",
+          "observed": {
+            "rooms": [
+              {
+                "requests": [
+                  5,
+                  8
+                ],
+                "actions": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "requests": [
+                  5,
+                  8
+                ],
+                "actions": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        "test_login_replacement_and_gate_restart[replacement]": {
+          "durationSeconds": 12.185,
+          "exitedProcesses": 10,
+          "removedContainers": 4,
+          "environmentSHA256": "c2f0aadbc370467b1a1cf45d06dfaa09da6961186f95a89c58f245d1e55d923a",
+          "observationsSHA256": "92937980c7244a045a9201d907edcae17ae52924b550bda4b5994dcde837e219",
+          "observed": {
+            "a": {
+              "rejected": 1,
+              "room": {
+                "requests": [
+                  5,
+                  8
+                ],
+                "actions": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "b": {
+              "rejected": 1,
+              "room": {
+                "requests": [
+                  5,
+                  8
+                ],
+                "actions": [
+                  1,
+                  2
+                ]
+              }
+            }
+          }
+        },
+        "test_dual_gate[dual-gate]": {
+          "durationSeconds": 13.301,
+          "exitedProcesses": 5,
+          "removedContainers": 4,
+          "environmentSHA256": "b86cd873229835700fa52172bf88f4d51a0054c519ce3785b22ed91ff351d5ef",
+          "observationsSHA256": "5f0a1bb7fb485b6cd1ac72e94ddb11a56e6c843a33614e2fc96de9c095f277f5",
+          "observed": {
+            "a": {
+              "originalAck": 3,
+              "consumedAck": 6,
+              "replay": [
+                {
+                  "sequence": 4,
+                  "sha256": "bfee26f517aef128586552741006ed012cd1a71f13835eebc2076738351f395c"
+                },
+                {
+                  "sequence": 5,
+                  "sha256": "ff620a6070d6f2fa484d0b6a2e4d155119dc37b2c389409e94b31e4a515215c1"
+                },
+                {
+                  "sequence": 6,
+                  "sha256": "27638bedcb7be18a2c7d60f1ce5cca50a23d24129fb3111660378aa27565e64d"
+                }
+              ],
+              "cleared": {
+                "sessions": 1,
+                "messages": 0,
+                "bytes": 0,
+                "charged": 0,
+                "reclaimed": 0
+              }
+            },
+            "b": {
+              "originalAck": 8,
+              "consumedAck": 11,
+              "replay": [
+                {
+                  "sequence": 9,
+                  "sha256": "1a8f333a61a6efbff9bf0bc42044fa3f4fd5e7b5b0bf61918e5a931d64d8a2ae"
+                },
+                {
+                  "sequence": 10,
+                  "sha256": "f3ab4490ab1bee34a98727cf2c152bb762a13daf7f8caedcfef35490a724844c"
+                },
+                {
+                  "sequence": 11,
+                  "sha256": "05846dccd307d7885d2b5b0b29af8dc3ab3e20a331edd97a5a34eba8d9962903"
+                }
+              ],
+              "cleared": {
+                "sessions": 1,
+                "messages": 0,
+                "bytes": 0,
+                "charged": 0,
+                "reclaimed": 0
+              }
+            }
+          }
+        },
+        "test_battle_resume[battle]": {
+          "durationSeconds": 16.961,
+          "exitedProcesses": 4,
+          "removedContainers": 4,
+          "environmentSHA256": "4bcca78523fa0bf08f4a26926e9dda7e25ce3ba3d35638b6d01d6262cbf343a2",
+          "observationsSHA256": "413a2ef11dccd2e9623776efe42545b9b0a10e91e9a6475735dd954513762108",
+          "observed": {
+            "originalSIDRestored": true,
+            "generations": [
+              1,
+              2
+            ],
+            "receivedBeforeConfirm": 37,
+            "executed": 39,
+            "inputs": [
+              2,
+              1
+            ],
+            "commands": [
+              2,
+              3
+            ],
+            "afterLeave": "operation_failed",
+            "current": "none"
+          }
+        }
+      }
+    },
+    {
+      "run": "r2-base-02",
+      "result": "1 passed",
+      "timestamp": "2026-12-12T18:58:48.788627+08:00",
+      "durationSeconds": "71.308",
+      "sha256": {
+        "conftest.py": "2ce2eaf30b764f005ff7accbc4935d8ad88b62e39ee675428fe3128872fac761",
+        "tests/test_room_lifecycle.py": "a7e5a891398154382197d663b2ad0001d01e635f63de0083e307293ffeb0edf2",
+        "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+        "tools/lobby.py": "220c7994f535c160198ee40667d5e1ea3f44784f815fe89672880e2226d0146a",
+        "tools/player.py": "1311d5113d3907868e3982821a0df6c3d1fa8710743af9a670e9e99b2895b6b7",
+        "tools/player_checks.py": "a95ba5e6ecf0c9988bc88df9a1d423229c38af13ac3fcbe7e76aa15da63d4f08",
+        "topologies/battle.json": "a2b24ddaf6cbfb287657ff12bfe7209111c9be5c24b1177d68715d673ebb06dc"
+      },
+      "junitSHA256": "4bea11538cdcdee2648029a7b5d4819c126191197ed16ba9af21600a4532ea68",
+      "cases": {
+        "test_room_lifecycle[cluster0]": {
+          "durationSeconds": 71.2,
+          "exitedProcesses": 4,
+          "removedContainers": 4,
+          "environmentSHA256": "70e6b2ce2257bbf09eeab2aa9eeb07a9c2ae3a4226feefcf2e70f421fe1e02b4",
+          "observationsSHA256": "c8a522d672060591d9b44b12bdb63231afde7223a5fd54e62a99a2c3771407e9",
+          "observed": {
+            "originalSIDRestored": true,
+            "freshSID": true,
+            "actions": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "wrongRoomError": 500,
+            "actionsAfterLogin": 3,
+            "sameTimeline": true,
+            "battle": {
+              "connected": {
+                "generation": 1,
+                "sealedFrame": 5,
+                "receivedFrame": 5
+              },
+              "disconnected": {
+                "generation": 1,
+                "sealedFrame": 20,
+                "receivedFrame": 20
+              },
+              "loggedOut": {
+                "generation": 1,
+                "sealedFrame": 40,
+                "receivedFrame": 40
+              }
+            },
+            "battleSeconds": 60,
+            "finalFrame": 1200,
+            "roomAtEnd": [
+              1,
+              1
+            ],
+            "roleBeforeStop": [
+              1,
+              0
+            ],
+            "roleAfterStop": [
+              1,
+              1
+            ],
+            "drained": [
+              "game",
+              "arena",
+              "gate",
+              "login"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

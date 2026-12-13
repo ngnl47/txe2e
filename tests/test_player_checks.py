@@ -9,6 +9,43 @@ from tools import player_checks as control
 
 
 class BattleAcceptance(unittest.TestCase):
+    def test_late_entry_confirms_each_batch_and_uses_buffered_live_frames(self):
+        bot = Mock()
+        stream = dict(roomId=70, timelineId="a", generation=3)
+
+        def progress(executed, received):
+            return dict(stream, executedFrame=executed, receivedFrame=received, recoveryFrame=65,
+                        sealedFrame=max(65, received), inputReady=executed >= 64)
+
+        def batch(first, last):
+            return dict(ok=True, data=dict(stream, frames=[dict(number=n) for n in range(first, last + 1)]))
+
+        bot.request.return_value = progress(0, 0)
+        gap = dict(ok=False, error=dict(code="frame_gap"))
+        bot.wait.side_effect = [
+            gap, dict(ok=True, data=progress(0, 32)), batch(1, 32), dict(ok=True, data=progress(32, 32)),
+            gap, dict(ok=True, data=progress(32, 64)), batch(33, 64), dict(ok=True, data=progress(64, 64)),
+            # 已允许输入仍差第 65 帧。补到 65 后，缓冲中的实时帧 66 一并连续可读。
+            gap, dict(ok=True, data=progress(64, 66)), batch(65, 66), dict(ok=True, data=progress(66, 66)),
+        ]
+        deadline = control.time.monotonic() + 15
+        self.assertEqual(control.catch_up_entry(bot, "p1", 70, 47, deadline), progress(66, 66))
+        calls = bot.send.call_args_list
+        self.assertEqual([c.args[0] for c in calls].count("battle.catchup"), 3)
+        self.assertEqual([c.kwargs["args"]["executedFrame"] for c in calls if c.args[0] == "battle.confirm"],
+                         [32, 64, 66])
+        self.assertTrue(all(c.kwargs["deadline"] == deadline for c in bot.wait.call_args_list))
+
+    def test_entry_does_not_confirm_a_replaced_connection(self):
+        bot = Mock()
+        bot.request.return_value = dict(roomId=70, timelineId="a", generation=3, executedFrame=0,
+                                        receivedFrame=1, recoveryFrame=1, sealedFrame=1)
+        bot.wait.return_value = dict(ok=True, data=dict(roomId=70, timelineId="a", generation=4,
+                                                       frames=[dict(number=1)]))
+        with self.assertRaisesRegex(AssertionError, "代次"):
+            control.catch_up_entry(bot, "p1", 70, 47, control.time.monotonic() + 15)
+        self.assertEqual([c.args[0] for c in bot.send.call_args_list], ["battle.frames"])
+
     def test_recovery_commands_share_deadline_even_when_results_succeed(self):
         send = Mock(return_value="1")
         wait = Mock(return_value={"ok": True})

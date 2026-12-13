@@ -1,0 +1,313 @@
+{
+  "case": "e6-room-leave",
+  "result": "1 passed",
+  "timestamp": "2026-12-12T13:51:08.647015+08:00",
+  "durationSeconds": 66.272,
+  "manifest": "manifests/e6-room-leave-darwin-amd64.json",
+  "sha256": {
+    "manifests/e6-room-leave-darwin-amd64.json": "b581fefe13ccacb7b87fdf482f0ebbf5ad2542e1a3dc6c4d06fdf20f6b1d31a5",
+    "conftest.py": "2ce2eaf30b764f005ff7accbc4935d8ad88b62e39ee675428fe3128872fac761",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "tools/player.py": "1311d5113d3907868e3982821a0df6c3d1fa8710743af9a670e9e99b2895b6b7",
+    "tools/lobby.py": "c96a717b3078353a23d884dcff718600b3fc51219094a6b77c9c30b4c422c349",
+    "tests/test_room_leave.py": "655cab7135a941a5f4dc6b9e0487d3f96231fed43e26059a6691ba8b7d9963d0",
+    "topologies/room-lifecycle.json": "8e11c90ea3121b8e8295a4811cf0afefc215cfe0a7e9be52ad8495bb2fe07dfb"
+  },
+  "junitSHA256": "b559c679a0a68586a026d212796c2f6add420481178532133a740e2cd2bd32ba",
+  "dockerServer": "29.6.1",
+  "serverBinarySHA256": "d4a0adcda1deda9bf420bc27dafaffad59eaabbec47c25c816d544e963dd1a29",
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15"
+  },
+  "cases": {
+    "test_room_leave[cluster0]": {
+      "durationSeconds": 66.188,
+      "exitedProcesses": 4,
+      "removedContainers": 4,
+      "nodes": [
+        {
+          "node": "game",
+          "instanceId": "txgame-test-ea29aeaf-33e7-4cc6-aa4d-d28d95c221b4",
+          "nid": "txgame-test-ea29aeaf-33e7-4cc6-aa4d-d28d95c221b4.Z2FtZQ",
+          "exitCode": 0
+        },
+        {
+          "node": "pvp",
+          "instanceId": "txgame-test-efa4ba62-aafb-4058-9698-ea2f6b3bec38",
+          "nid": "txgame-test-efa4ba62-aafb-4058-9698-ea2f6b3bec38.cHZw",
+          "exitCode": 0
+        },
+        {
+          "node": "gate",
+          "instanceId": "txgame-test-5437f3d8-7d30-4df2-813b-3560c56546b6",
+          "exitCode": 0
+        },
+        {
+          "node": "login",
+          "instanceId": "txgame-test-5987661b-3a21-4b2d-a2ef-01513e2fd45b",
+          "exitCode": 0
+        }
+      ],
+      "observations": {
+        "room": 400000000001,
+        "members": [
+          {
+            "roleID": 100000000001,
+            "team": 1,
+            "left": false
+          },
+          {
+            "roleID": 100000000002,
+            "team": 2,
+            "left": false
+          }
+        ],
+        "sid": 16,
+        "onlineLeave": {
+          "guestFrames": [
+            39,
+            59,
+            79
+          ],
+          "before": {
+            "accountRejects": 0,
+            "ack": 7,
+            "ackSends": 7,
+            "bytes": 1865,
+            "connected": true,
+            "consumed": 7,
+            "createAttempts": 1,
+            "endedCount": 0,
+            "frameCount": 7,
+            "generation": 1,
+            "held": 0,
+            "lastRequestSeq": 7,
+            "lastSentAck": 7,
+            "overflow": false,
+            "paused": false,
+            "readyCount": 1,
+            "rejections": 0,
+            "restoreAck": 0,
+            "restoreAttempts": 0,
+            "selectAttempts": 1,
+            "transportClosed": false,
+            "upAttempts": 7
+          },
+          "after": {
+            "accountRejects": 0,
+            "ack": 8,
+            "ackSends": 8,
+            "bytes": 1923,
+            "connected": true,
+            "consumed": 8,
+            "createAttempts": 1,
+            "endedCount": 0,
+            "frameCount": 8,
+            "generation": 1,
+            "held": 0,
+            "lastRequestSeq": 8,
+            "lastSentAck": 8,
+            "overflow": false,
+            "paused": false,
+            "readyCount": 1,
+            "rejections": 0,
+            "restoreAck": 0,
+            "restoreAttempts": 0,
+            "selectAttempts": 1,
+            "transportClosed": false,
+            "upAttempts": 8
+          }
+        },
+        "reentry": {
+          "entered": {
+            "roomId": 400000000001,
+            "expiresAt": 1797054733187,
+            "frame": 80,
+            "actions": 2
+          },
+          "frame": 99,
+          "actions": 3
+        },
+        "replay": {
+          "held": {
+            "accountRejects": 0,
+            "ack": 10,
+            "ackSends": 12,
+            "bytes": 2885,
+            "connected": true,
+            "consumed": 10,
+            "createAttempts": 1,
+            "endedCount": 0,
+            "frameCount": 11,
+            "generation": 1,
+            "held": 1,
+            "lastRequestSeq": 10,
+            "lastSentAck": 10,
+            "overflow": false,
+            "paused": true,
+            "readyCount": 1,
+            "rejections": 0,
+            "restoreAck": 0,
+            "restoreAttempts": 0,
+            "selectAttempts": 1,
+            "transportClosed": false,
+            "upAttempts": 10
+          },
+          "pending": {
+            "sessions": 2,
+            "messages": 2,
+            "bytes": 860,
+            "charged": 988,
+            "reclaimed": 0
+          },
+          "restored": {
+            "accountRejects": 0,
+            "ack": 10,
+            "ackSends": 1,
+            "bytes": 876,
+            "connected": true,
+            "consumed": 0,
+            "createAttempts": 0,
+            "endedCount": 0,
+            "frameCount": 2,
+            "generation": 3,
+            "held": 2,
+            "lastRequestSeq": 0,
+            "lastSentAck": 10,
+            "overflow": false,
+            "paused": true,
+            "readyCount": 1,
+            "rejections": 0,
+            "restoreAck": 10,
+            "restoreAttempts": 1,
+            "selectAttempts": 0,
+            "transportClosed": false,
+            "upAttempts": 0
+          },
+          "consumed": {
+            "accountRejects": 0,
+            "ack": 12,
+            "ackSends": 4,
+            "bytes": 876,
+            "connected": true,
+            "consumed": 2,
+            "createAttempts": 0,
+            "endedCount": 0,
+            "frameCount": 2,
+            "generation": 3,
+            "held": 0,
+            "lastRequestSeq": 0,
+            "lastSentAck": 12,
+            "overflow": false,
+            "paused": false,
+            "readyCount": 1,
+            "rejections": 0,
+            "restoreAck": 10,
+            "restoreAttempts": 1,
+            "selectAttempts": 0,
+            "transportClosed": false,
+            "upAttempts": 0
+          },
+          "frames": [
+            {
+              "sequence": 11,
+              "frame": 119,
+              "actions": 3,
+              "sha256": "99406581eecea9c152b9cce4f276523d522ce19231c837fbae43275f0c2fef16"
+            },
+            {
+              "sequence": 12,
+              "frame": 139,
+              "actions": 4,
+              "sha256": "2ba6d6ea8d86bf5aef35cd937843df5cd8860c7b02c5bfb441d320f0db61c155"
+            }
+          ],
+          "cleared": {
+            "sessions": 2,
+            "messages": 0,
+            "bytes": 0,
+            "charged": 0,
+            "reclaimed": 0
+          }
+        },
+        "afterLeaveLogout": {
+          "lastActionFrame": 159,
+          "gate": {
+            "sessions": 1,
+            "messages": 0,
+            "bytes": 0,
+            "charged": 0,
+            "reclaimed": 0
+          },
+          "guestFrames": [
+            179,
+            199,
+            219,
+            239,
+            259,
+            279,
+            299,
+            319,
+            339,
+            359,
+            379,
+            399,
+            419,
+            439,
+            459,
+            479,
+            499,
+            519,
+            539,
+            559,
+            579,
+            599,
+            619,
+            639,
+            659,
+            679,
+            699,
+            719,
+            739,
+            759,
+            779,
+            799,
+            819,
+            839,
+            859,
+            879,
+            899,
+            919,
+            939,
+            959,
+            979,
+            999,
+            1019,
+            1039,
+            1059,
+            1079,
+            1099,
+            1119,
+            1139,
+            1159,
+            1179,
+            1199,
+            1200
+          ],
+          "roomUnloaded": true,
+          "notificationWarnings": 0
+        },
+        "environmentRunId": "322fec2e9fe34e83b21eccdb3f708278"
+      },
+      "pvpLogSHA256": "b3530de972139d6248088bd2d26739f08353fb61e5452d8cb059ccaa2ae060ec",
+      "pvpLogCounts": {
+        "发送房间通知失败": 0,
+        "not found user's location": 0
+      },
+      "roomNotificationWarnings": []
+    }
+  }
+}

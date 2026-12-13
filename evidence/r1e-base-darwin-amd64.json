@@ -1,0 +1,206 @@
+{
+  "case": "r1e-base",
+  "result": "6 passed",
+  "timestamp": "2026-12-12T18:22:24.732436+08:00",
+  "durationSeconds": "222.626",
+  "manifest": "manifests/r1e-base-darwin-amd64.json",
+  "sha256": {
+    "conftest.py": "2ce2eaf30b764f005ff7accbc4935d8ad88b62e39ee675428fe3128872fac761",
+    "manifests/r1e-base-darwin-amd64.json": "3aa8dc43f189dff4bb7a4e2018033e51aacec682acfbd9f903121537b8553536",
+    "tests/test_account_creation.py": "f02fc33c76a5db1942e0c0abf62d67185b7bcfaea75039757e5007f680ba5e1d",
+    "tests/test_ownership.py": "fb2edceb51b302824237a5b4f46947e6614478f5ab62a20420bbb198a6ebfcf9",
+    "tests/test_room_leave.py": "655cab7135a941a5f4dc6b9e0487d3f96231fed43e26059a6691ba8b7d9963d0",
+    "tests/test_room_lifecycle.py": "ab05ad46af7d0dca6b32f739d32004b1133d2f159037c8025ef13814bf0b30ef",
+    "tests/test_sched.py": "672c4487b0342ddd8e316cc789edb5819714030a81a24b55069ed2f56b9e3b1b",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "tools/lobby.py": "c96a717b3078353a23d884dcff718600b3fc51219094a6b77c9c30b4c422c349",
+    "tools/player.py": "1311d5113d3907868e3982821a0df6c3d1fa8710743af9a670e9e99b2895b6b7",
+    "tools/sched.py": "4ce1bafc9c245a1659ba56103a4af671efebcb548793947f8cd9aac8feaec7e1",
+    "topologies/account.json": "a174eea95dd2d9795a9337e50a0ffbafd156ab9ed9bdce252dd5b513034b28a8",
+    "topologies/lobby.json": "cb29197ff30cb1b127a708ef4369f3cca51aaef3cf3536b1e78f5c44ab7194d7",
+    "topologies/ownership.json": "c8a242ee44ee28a3240b194a117d92c2cdb0bbadf2fd86446a532ee5a5e5f5c8",
+    "topologies/room-lifecycle.json": "8e11c90ea3121b8e8295a4811cf0afefc215cfe0a7e9be52ad8495bb2fe07dfb",
+    "topologies/sched.json": "d9439234660540997a9a5298300e089a47fa8bc5c16b13a0742ffdb4f47abbea"
+  },
+  "junitSHA256": "e762d9fe197b35d381fdd22288be75d894f6d0d2c2acd03831752cd2e8fadc5f",
+  "dockerServer": "29.6.1",
+  "serverBinarySHA256": {
+    "program.tar.gz": "1420a8ecac394902bb8c4b19a0d87b319a0880f2f029437677afbe80f116213a"
+  },
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15"
+  },
+  "cases": {
+    "test_owner_recovery[cluster0]": {
+      "durationSeconds": 18.366,
+      "exitedProcesses": 8,
+      "removedContainers": 4,
+      "environmentSHA256": "dccd8aff31043fb7e552e4b31a390ec8520ea90392f5ebc6faec82f329c5c2f4",
+      "observationsSHA256": "7d78c8a5bc376f3df341473b27b55de35f577eca58be264cd92a42af9aaa86b2",
+      "observed": {
+        "previous": "txgame-test-bbefad89-8979-4e41-8f78-7a9dc6a88e04.Z2FtZQ",
+        "exitConfirmed": true,
+        "winner": "txgame-test-97390c14-6fbc-4779-aa6b-e1bbf8b07b14.Z2FtZQ",
+        "activations": {
+          "txgame-test-97390c14-6fbc-4779-aa6b-e1bbf8b07b14.Z2FtZQ": 1,
+          "txgame-test-1ac21ed9-5d7a-4f77-adc0-d647da2de47e.Z2FtZQ": 0
+        },
+        "selectAttempts": [
+          1,
+          1
+        ],
+        "outcomes": [
+          "ready",
+          "session_ended"
+        ]
+      }
+    },
+    "test_new_account_allocations[lobby]": {
+      "durationSeconds": 16.352,
+      "exitedProcesses": 3,
+      "removedContainers": 4,
+      "environmentSHA256": "856842dffaec22f3485d8430274498382e7b17c3e3968ed2a11efde732f4840f",
+      "observationsSHA256": "965cb2ef4b2346e4a7482987af666a46102be28176f0f7cf39bf1ea9137705e9",
+      "observed": {
+        "distinctAccounts": 2,
+        "distinctTickets": 2,
+        "initialRoleCounts": [
+          0,
+          0
+        ]
+      }
+    },
+    "test_cross_game_creation_and_gate_takeover[account]": {
+      "durationSeconds": 14.47,
+      "exitedProcesses": 5,
+      "removedContainers": 4,
+      "environmentSHA256": "20db9c046ae3824bbe2b8c4aa353a004dbcab0d9f0e77b9efa1e436b40328099",
+      "observationsSHA256": "d8c02ac2c6d2609d36ca17ebb43247bafbb3d0225b7bf50b576ff91d211b4ce2",
+      "observed": {
+        "attempts": 1,
+        "accountNode": "txgame-test-f4f313e3-a66b-47bf-b42d-97918bbf0bdb.Z2FtZQ",
+        "roleNode": "txgame-test-fe6e2d16-0652-4ce7-9bca-870a940ea926.Z2FtZQ",
+        "pendingCount": 0,
+        "createRequests": 1,
+        "roleLoginRequests": 1,
+        "readyCount": 1,
+        "gateInstanceIDs": [
+          "txgame-test-0326abb5-fcbe-4d5d-a074-b407eab511a7",
+          "txgame-test-3a64fb96-8fd6-4bd6-b612-5f316acebd38"
+        ]
+      }
+    },
+    "test_room_leave[cluster0]": {
+      "durationSeconds": 72.794,
+      "exitedProcesses": 4,
+      "removedContainers": 4,
+      "environmentSHA256": "416ba6059fe17db86dce93542b1ce3889727803bc850db1f22fdf54b774b5dd8",
+      "observationsSHA256": "271fdbcc10f447377569ec375d5863cc538d1242e0f1871f765a6aad527cbd2d",
+      "observed": {
+        "guestFrames": [
+          39,
+          59,
+          79
+        ],
+        "actionsAfterReentry": 3,
+        "originalAck": 10,
+        "replay": [
+          {
+            "sequence": 11,
+            "frame": 119,
+            "actions": 3,
+            "sha256": "0c632e6f676d81218ce8643519f77fcfb471af29cb850175d5a28ee7ac179449"
+          },
+          {
+            "sequence": 12,
+            "frame": 139,
+            "actions": 4,
+            "sha256": "12d956112aed3abf07016e5d553a4fcf28442618f0455ed580de7b79621df46d"
+          }
+        ],
+        "consumedAck": 12,
+        "cleared": {
+          "sessions": 2,
+          "messages": 0,
+          "bytes": 0,
+          "charged": 0,
+          "reclaimed": 0
+        },
+        "notificationWarnings": 0
+      }
+    },
+    "test_room_lifecycle[cluster0]": {
+      "durationSeconds": 75.957,
+      "exitedProcesses": 4,
+      "removedContainers": 4,
+      "environmentSHA256": "467029fa13669191efea0db572b80ffca1bd2037b8de776f5c2f47c1ebf951d3",
+      "observationsSHA256": "4c05de8ae11f79301cd190a4dff6effbceff13ffc990f24459116d1085dd3694",
+      "observed": {
+        "originalSIDRestored": true,
+        "freshSID": true,
+        "actions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "battleSeconds": 60,
+        "finalFrame": 1200,
+        "roomAtEnd": [
+          1,
+          1
+        ],
+        "roleBeforeStop": [
+          1,
+          0
+        ],
+        "roleAfterStop": [
+          1,
+          1
+        ],
+        "drained": [
+          "game",
+          "pvp",
+          "gate",
+          "login"
+        ]
+      }
+    },
+    "test_finite_sched[sched]": {
+      "durationSeconds": 24.534,
+      "exitedProcesses": 2,
+      "removedContainers": 4,
+      "environmentSHA256": "6116a143795d33f7020d2c246b14c32144ad4f74defda53b32e8ca7edf5d5e5c",
+      "observationsSHA256": "3f26d08fcea6ddbd279be53c3d22be7b07c54e2c0db554079dea60982f936b2a",
+      "observed": {
+        "nodes": {
+          "game": "txgame-test-57d680af-020f-46c1-a24b-542163fc20cb.Z2FtZQ",
+          "sched": "txgame-test-86cb6c28-5ec9-4985-9553-ffd94c5adc93.c2NoZWQ"
+        },
+        "targets": {
+          "global": {
+            "before": 0,
+            "after": 1,
+            "finalCount": 1,
+            "revision": 1,
+            "duplicateRevision": 1,
+            "executionID": "7ba8693a36748f1b5492e67f6f27ffdc35206c796936217c67dd88e05b3cdd5e",
+            "duplicateExecutionID": "7ba8693a36748f1b5492e67f6f27ffdc35206c796936217c67dd88e05b3cdd5e"
+          },
+          "1001": {
+            "before": 0,
+            "after": 1,
+            "finalCount": 1,
+            "revision": 1,
+            "duplicateRevision": 1,
+            "executionID": "624d11bf4f8230da71f65df4c5b13010e9fc9adb119936e2a9e50ea73d5cd910",
+            "duplicateExecutionID": "624d11bf4f8230da71f65df4c5b13010e9fc9adb119936e2a9e50ea73d5cd910"
+          }
+        }
+      }
+    }
+  }
+}

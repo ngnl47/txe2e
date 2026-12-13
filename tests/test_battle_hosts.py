@@ -4,7 +4,7 @@ import time
 import pytest
 
 from tools.player_checks import (battle_step, check_automatic_start, check_drain_failure, check_expiry,
-                                 check_frames, require, wait_no_current)
+                                 check_frames, consume_battle_batch, require, wait_no_current)
 
 
 @pytest.mark.parametrize("environment", ["battle-hosts"], indirect=True)
@@ -28,10 +28,8 @@ def test_battle_hosts(environment):
     def consume_battle(player, room_id, expected=None, until_end=False):
         deadline = time.monotonic() + (65 if until_end else 15)
 
-        def step(op, ok=True, **fields):
-            result = battle_step(send, wait, deadline, op, player, **fields)
-            if ok is None:
-                return result
+        def step(op):
+            result = battle_step(send, wait, deadline, op, player)
             require(result["ok"], f"{op} 失败：{result}")
             return result.get("data")
 
@@ -39,27 +37,18 @@ def test_battle_hosts(environment):
             if until_end and ended(player, room_id):
                 return
             progress = step("battle.status")
+            require(progress["roomId"] == room_id, "战斗进度房间不符")
             if not until_end and expected is None and progress["inputReady"]:
                 return
             if expected is None and not until_end and not progress["watermarkFresh"]:
                 step("battle.probe")
                 if step("battle.status")["inputReady"]:
                     return
-            result = step("battle.frames", ok=None)
-            if not result["ok"] and result["error"]["code"] == "frame_gap":
-                step("battle.catchup")
-                continue
+            result, found = consume_battle_batch(bot, player, deadline, progress, roles[player], expected)
             if not result["ok"] and until_end:
                 check_drain_failure(result, lambda: ended(player, room_id), consume, min(deadline, time.monotonic() + 5))
                 return
-            require(result["ok"], f"读帧失败：{result}")
-            batch = result["data"]
-            last, found = check_frames(batch, room_id, roles[player], progress["executedFrame"], expected)
-            confirmed = step("battle.confirm", args={"generation": batch["generation"], "executedFrame": last}, ok=None)
-            if not confirmed["ok"] and until_end:
-                check_drain_failure(confirmed, lambda: ended(player, room_id), consume, min(deadline, time.monotonic() + 5))
-                return
-            require(confirmed["ok"], f"确认执行进度失败：{confirmed}")
+            require(result["ok"], f"消费战斗帧失败：{result.get('error')}")
             if expected is not None and found:
                 return
 

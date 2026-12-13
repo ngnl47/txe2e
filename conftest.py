@@ -2,7 +2,10 @@
 from contextlib import contextmanager
 import hashlib
 import itertools
+import io
 import json
+import queue
+import threading
 from pathlib import Path
 import time
 
@@ -18,9 +21,23 @@ def pytest_collection_modifyitems(items):
 
 
 def pytest_addoption(parser):
-    parser.addoption("--bundle", help="包含三份普通制品的目录")
+    parser.addoption("--bundle", help="包含本轮制品的目录")
     parser.addoption("--manifest", help="独立选定的版本清单")
     parser.addoption("--run-dir", help="本轮新的结果目录")
+
+
+@pytest.fixture
+def advance_time(monkeypatch):
+    """离线反例通过读取耗时和休眠推进同一时钟。"""
+    now = 0.
+
+    def advance(seconds):
+        nonlocal now
+        now += seconds
+
+    monkeypatch.setattr(time, "monotonic", lambda: now)
+    monkeypatch.setattr(time, "sleep", advance)
+    return advance
 
 
 @pytest.fixture(scope="session")
@@ -50,6 +67,28 @@ class Commands:
         self.ids = itertools.count(1)
         self.pending = set()
         self.results = {}
+        self.inbox = None
+
+    def drain_stdout(self):
+        # 与服务端取证并行读管道，驱动端仍在用例线程内按 ID 分派。
+        self.inbox = queue.Queue(maxsize=256)
+        self.failed = threading.Event()
+
+        def pump():
+            try:
+                with io.BufferedReader(self.child.stdout) as stream:
+                    for line in stream:
+                        self.inbox.put_nowait(json.loads(line))
+            except (ValueError, OSError, queue.Full):
+                self.failed.set()
+            finally:
+                try:
+                    self.inbox.put_nowait(None)
+                except queue.Full:
+                    self.failed.set()
+
+        self.reader = threading.Thread(target=pump, daemon=True)
+        self.reader.start()
 
     def send(self, op, player=None, **fields):
         ident = str(next(self.ids))
@@ -62,9 +101,15 @@ class Commands:
     def receive(self, deadline):
         remaining = deadline - time.monotonic()
         assert remaining > 0, "等待进程消息超时"
-        message = read(self.child, remaining)
-        assert time.monotonic() <= deadline, "进程消息超出观察期限"
+        if self.inbox is None:
+            message = read(self.child, remaining)
+        else:
+            assert not self.failed.is_set(), "玩家输出溢出或损坏"
+            message = self.inbox.get(timeout=remaining)
+            assert message is not None, "txbot 提前退出"
+        assert time.monotonic() < deadline, "进程消息超出观察期限"
         if message["type"] == "event":
+            assert len(self.events) < 2048, "未处理事件过多"
             self.events.append(message)
         else:
             ident = message["id"]
@@ -76,6 +121,7 @@ class Commands:
         deadline = time.monotonic() + 60 if deadline is None else deadline
         while ident not in self.results:
             self.receive(deadline)
+        assert time.monotonic() < deadline, "进程结果超出观察期限"
         self.pending.remove(ident)
         reply = self.results.pop(ident)
         if ok is None:
@@ -120,20 +166,36 @@ def running_cluster(inputs, request, extra_options=()):
     finally:
         (work / "observations.json").write_text(json.dumps(evidence, indent=2) + "\n")
 
+@contextmanager
+def players(inputs, ready, work, log="player.log"):
+    nodes = ready["nodes"]
+    login = next(n["httpUrl"] for n in nodes.values() if n["service"] == "login")
+    args = [inputs[0] / "txbot", "--run-mode", "stdio", "--login", login]
+    if "arena" in nodes:
+        args += ["--battle-config", nodes["arena"]["battleConfig"]]
+    with process(args, work, work / log) as child:
+        bot = Commands(child)
+        bot.drain_stdout()
+        try:
+            yield bot
+        finally:
+            bot.request("exit")
+            bot.reader.join(5)
+            assert not bot.reader.is_alive() and not bot.failed.is_set()
+    assert child.returncode == 0
+
+
+@pytest.fixture
+def bot(inputs, cluster):
+    with players(inputs, cluster[1], cluster[3]) as driver:
+        yield driver
+
+
 @pytest.fixture
 def environment(request, inputs):
-    bundle, _ = inputs
     with running_cluster(inputs, request) as (ctl, ready, evidence, work):
-        bot_args = [bundle / "txbot", "--run-mode", "stdio", "--login", ready["nodes"]["login"]["httpUrl"]]
-        if "arena" in ready["nodes"]:
-            bot_args += ["--battle-config", ready["nodes"]["arena"]["battleConfig"]]
-        with process(bot_args, work, work / "player.log") as player:
-            bot = Commands(player)
-            try:
-                yield bot, ctl, ready, evidence
-            finally:
-                bot.request("exit")
-        assert player.returncode == 0
+        with players(inputs, ready, work) as driver:
+            yield driver, ctl, ready, evidence
 
 
 @pytest.fixture
@@ -147,7 +209,7 @@ def merge_environment(request, inputs):
     bundle, run = inputs
     entries = json.loads((run / "manifest.json").read_text())["artifacts"]
     snapshot = "merge-config.tar.gz"
-    for name in (snapshot, "server-merge", "merge-player.mjs", "merge-observe"):
+    for name in (snapshot, "server-merge", "merge-observe"):
         assert entries[name]["path"] == name
         with (bundle / name).open("rb") as stream:
             assert hashlib.file_digest(stream, "sha256").hexdigest() == entries[name]["sha256"]

@@ -1,0 +1,555 @@
+{
+  "case": "p4-local",
+  "platform": "darwin/amd64",
+  "txe2e": {
+    "commit": "a12adfc387ca9e2c354ec43c9f67db2279a8bf88",
+    "dirty": true
+  },
+  "sha256": {
+    "bench/artifacts.py": "745f328c9182da0aad16696667a9719fc02a8e6dd1fa66cd4321f3a470f8dceb",
+    "bench/coordinator.py": "c63f84c2a01c173db606b1dc3309790a4ec04e3b6477f94fa4d5fcd309b98a0e",
+    "bench/local.py": "cb29fca5ac93d79bf760255c96c06abf72a577daa7b211f1ffbbcfe0a98f1380",
+    "bench/remote.py": "68d7c18192872bbefa4152fc3bd7dcbb7b2deb19b308df3286d207ef0dd6d42b",
+    "bench/run.py": "8dd2ace307687dda743ea421ba85de3ab197162b62413e570a670b3a0d44788d",
+    "bench/worker.py": "9045c51067f68f7e03777f06b9fd7c774f833d0d24e474c5c85196bab19fb23a",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "tools/lobby.py": "8b2ee633a981596909702179124082d687d31483f19c18e9308c280a47d4c080",
+    "tools/prepare.py": "ea9e5170b7e508cb701537a4193eff1ec1776e7a6ceb2a56f8ff5ce349cdfccf",
+    "topologies/dual-gate.json": "090ae27e3bdab4236fe3c263af96577b06553044ff2e865e9168595036f6a2af",
+    "topologies/lobby.json": "cb29197ff30cb1b127a708ef4369f3cca51aaef3cf3536b1e78f5c44ab7194d7"
+  },
+  "manifests": {
+    "external": {
+      "path": "manifests/p4-external-darwin-amd64.json",
+      "sha256": "c156df0bf07d3b77afe48b14c92f96f978a4a1194d47c22af42ea590019414bb"
+    },
+    "managed": {
+      "path": "manifests/p4-managed-darwin-amd64.json",
+      "sha256": "25035a81844ab7fab30caa033454402076cc0f4362624095caab906f342c0b85"
+    }
+  },
+  "runs": [
+    {
+      "directory": "runs/p4-external-debug-01",
+      "status": "passed",
+      "plan": {
+        "RunID": "txbench-20261212T143638-6e6605ff",
+        "Target": "external",
+        "ServerID": 1001,
+        "Start": "2026-12-12T14:36:56.240069+00:00",
+        "LoginURL": "http://127.0.0.1:64988",
+        "Sessions": 20,
+        "Seconds": 10,
+        "UpRate": 20,
+        "DownRate": 20,
+        "Build": {
+          "ClientSHA256": "b1ed5846f239366e70b7120b5f12e3b74c5ee991f94873212046b319ec9b5964",
+          "ServerSHA256": "",
+          "Scenario": "txbench-pong-v1"
+        }
+      },
+      "summary": {
+        "PlannedUp": 4000,
+        "NetworkStarted": 4000,
+        "CompletedUp": 4000,
+        "InWindow": 4000,
+        "PlannedDown": 4000,
+        "ExpectedDown": 4000,
+        "CompletedDown": 4000,
+        "DownInWindow": 4000,
+        "SupplyRate": 1,
+        "UpCompletion": 1,
+        "DownCompletion": 1,
+        "ClientPassed": true,
+        "LoadSatisfied": true,
+        "Gates": {
+          "ws://127.0.0.1:64989": 20
+        }
+      },
+      "latency": {
+        "Response": {
+          "count": 4000,
+          "p99Us": 17167,
+          "maxUs": 44383
+        },
+        "PlannedResponse": {
+          "count": 4000,
+          "p99Us": 18367,
+          "maxUs": 46431
+        }
+      },
+      "shards": [
+        {
+          "shardID": "client-0",
+          "pid": 80747,
+          "exitCode": 0,
+          "Ready": 20,
+          "Gates": {
+            "ws://127.0.0.1:64989": 20
+          },
+          "Responses": 4000,
+          "Notifications": 0,
+          "Invalid": 0,
+          "BeyondDeadline": 0,
+          "p99Us": 17167
+        }
+      ],
+      "serverEvidence": {
+        "status": "not-collected"
+      },
+      "rawSHA256": {
+        "run.json": "020e930989204ddafcd407e063c05ab3680d86884fbdcc544a3ed79a06e038d4",
+        "evidence.json": "945fdd3f3c2bee152a48683c5854939c5b8353426c8e9f35121b62e60c027067",
+        "summary.json": "cac0ab00bf2548342bcd617c8dfdc7339f35fa4c51a44e6c0dbdd44dcf794fa3",
+        "owner.json": "52eda6eefaaad7bc843380ee6e882a19fa8868909c29c422c274c53744db5935"
+      },
+      "externalOwner": {
+        "env": "debug",
+        "services": [
+          "login",
+          "gate",
+          "game"
+        ],
+        "gate": "ws://127.0.0.1:64989",
+        "sha256": "47ae6773a718f031ac92914d73462b41b74e0d3495de2f6ae0c1f6cbab6000d0",
+        "pid": 80745,
+        "pidAfter": 80745,
+        "instanceId": "txgame-cfff68c0-02d1-42ea-b2dd-8c35574de78b",
+        "instanceAfter": "txgame-cfff68c0-02d1-42ea-b2dd-8c35574de78b",
+        "listeningBefore": true,
+        "listeningAfter": true,
+        "after": "2026-12-12T14:37:06.379441+00:00",
+        "stopping": "2026-12-12T14:37:06.389731+00:00",
+        "exitCode": 0,
+        "txgame": {
+          "commit": "9612392d4540baf63f795c756065147ed234bba5",
+          "dirty": true,
+          "build": "go build ./cmd/server"
+        }
+      }
+    },
+    {
+      "directory": "runs/p4-external-profile-02",
+      "status": "passed",
+      "plan": {
+        "RunID": "txbench-20261212T143721-0f06bf14",
+        "Target": "external",
+        "ServerID": 1001,
+        "Start": "2026-12-12T14:37:39.858622+00:00",
+        "LoginURL": "http://127.0.0.1:65125",
+        "Sessions": 20,
+        "Seconds": 15,
+        "UpRate": 20,
+        "DownRate": 20,
+        "Build": {
+          "ClientSHA256": "b1ed5846f239366e70b7120b5f12e3b74c5ee991f94873212046b319ec9b5964",
+          "ServerSHA256": "",
+          "Scenario": "txbench-pong-v1"
+        }
+      },
+      "summary": {
+        "PlannedUp": 6000,
+        "NetworkStarted": 6000,
+        "CompletedUp": 6000,
+        "InWindow": 6000,
+        "PlannedDown": 6000,
+        "ExpectedDown": 6000,
+        "CompletedDown": 6000,
+        "DownInWindow": 6000,
+        "SupplyRate": 1,
+        "UpCompletion": 1,
+        "DownCompletion": 1,
+        "ClientPassed": true,
+        "LoadSatisfied": true,
+        "Gates": {
+          "ws://127.0.0.1:65126": 20
+        }
+      },
+      "latency": {
+        "Response": {
+          "count": 6000,
+          "p99Us": 1389,
+          "maxUs": 2091
+        },
+        "PlannedResponse": {
+          "count": 6000,
+          "p99Us": 2857,
+          "maxUs": 3319
+        }
+      },
+      "shards": [
+        {
+          "shardID": "client-0",
+          "pid": 80848,
+          "exitCode": 0,
+          "Ready": 20,
+          "Gates": {
+            "ws://127.0.0.1:65126": 20
+          },
+          "Responses": 6000,
+          "Notifications": 0,
+          "Invalid": 0,
+          "BeyondDeadline": 0,
+          "p99Us": 1389
+        }
+      ],
+      "serverEvidence": {
+        "status": "not-collected"
+      },
+      "rawSHA256": {
+        "run.json": "ba71e5e4e83e8007decd9c867e1c494fa9e34d3eb3dbcc198bf0bc6e4f5e71f9",
+        "evidence.json": "97b87e58a52a38225855f19a75159a1aa0a690c19d50829a7801e68523bc77ee",
+        "summary.json": "ebfe60245e843b2922bd14be3ee65e73c7be072e3a4035ac2f2e6fb9cc7e4646",
+        "owner.json": "b05cda0d94183a1b40d4963bab11193c652aa92f7e9758c6e7419ca09cf402d0"
+      },
+      "externalOwner": {
+        "env": "test",
+        "services": [
+          "login",
+          "gate",
+          "game"
+        ],
+        "gate": "ws://127.0.0.1:65126",
+        "sha256": "53e9935c10cd2c0feaf764afbc3d398b5607ed738135bd254f9fe2cf91a67047",
+        "pid": 80846,
+        "pidAfter": 80846,
+        "instanceId": "txgame-test-546e5718-1bd5-4ba3-90e8-b175ca4ae8af",
+        "instanceAfter": "txgame-test-546e5718-1bd5-4ba3-90e8-b175ca4ae8af",
+        "listeningBefore": true,
+        "listeningAfter": true,
+        "after": "2026-12-12T14:37:54.995261+00:00",
+        "stopping": "2026-12-12T14:37:55.005558+00:00",
+        "exitCode": 0,
+        "archiveSHA256": "a140202c5c3081f29b3d272da5c7a621583f4487d0bae6f5305d8e013c56bb32",
+        "profiles": {
+          "cpu": {
+            "start": "2026-12-12T14:37:41.863270+00:00",
+            "end": "2026-12-12T14:37:48.008547+00:00",
+            "sha256": "6d819334dd53164ca97614826590049b104622347b02438db55d6f02a5b3018d",
+            "size": 8491
+          },
+          "heap": {
+            "start": "2026-12-12T14:37:48.009078+00:00",
+            "end": "2026-12-12T14:37:48.014888+00:00",
+            "sha256": "3ee25a645624bbaa0f89b7347c528c58bad46235e2682aa57119b16350f20d4d",
+            "size": 26207
+          }
+        },
+        "cpuSamplesSeconds": 1.07,
+        "heapInuseSpaceKB": 17593.55,
+        "viewer": "GoLand Import Pprof Profile"
+      }
+    },
+    {
+      "directory": "runs/p4-managed-lobby-01",
+      "status": "passed",
+      "plan": {
+        "RunID": "txbench-20261212T143813-e3476ac6",
+        "Target": "managed",
+        "ServerID": 1001,
+        "Start": "2026-12-12T14:38:33.726154+00:00",
+        "LoginURL": "http://127.0.0.1:65265",
+        "Sessions": 20,
+        "Seconds": 10,
+        "UpRate": 20,
+        "DownRate": 20,
+        "Build": {
+          "ClientSHA256": "b1ed5846f239366e70b7120b5f12e3b74c5ee991f94873212046b319ec9b5964",
+          "ServerSHA256": "53e9935c10cd2c0feaf764afbc3d398b5607ed738135bd254f9fe2cf91a67047",
+          "Scenario": "txbench-pong-v1"
+        }
+      },
+      "summary": {
+        "PlannedUp": 4000,
+        "NetworkStarted": 4000,
+        "CompletedUp": 4000,
+        "InWindow": 4000,
+        "PlannedDown": 4000,
+        "ExpectedDown": 4000,
+        "CompletedDown": 4000,
+        "DownInWindow": 4000,
+        "SupplyRate": 1,
+        "UpCompletion": 1,
+        "DownCompletion": 1,
+        "ClientPassed": true,
+        "LoadSatisfied": true,
+        "Gates": {
+          "ws://127.0.0.1:65262": 20
+        }
+      },
+      "latency": {
+        "Response": {
+          "count": 4000,
+          "p99Us": 1280,
+          "maxUs": 2157
+        },
+        "PlannedResponse": {
+          "count": 4000,
+          "p99Us": 3365,
+          "maxUs": 3681
+        }
+      },
+      "shards": [
+        {
+          "shardID": "client-0",
+          "pid": 80951,
+          "exitCode": 0,
+          "Ready": 20,
+          "Gates": {
+            "ws://127.0.0.1:65262": 20
+          },
+          "Responses": 4000,
+          "Notifications": 0,
+          "Invalid": 0,
+          "BeyondDeadline": 0,
+          "p99Us": 1280
+        }
+      ],
+      "serverEvidence": {
+        "status": "passed",
+        "settled": [
+          {
+            "AckSubmitted": true,
+            "RunID": "txbench-20261212T143813-e3476ac6",
+            "ManifestSHA256": "abf118d645089afb9235c3696153af6b30ef6d78ca9c14f0216acfb01a14a53e",
+            "ShardID": "client-0",
+            "Sent": 4000,
+            "Completed": 4000,
+            "ExpectedDown": 4000,
+            "ReceivedDown": 4000,
+            "Invalid": 0,
+            "Pending": 0
+          }
+        ],
+        "published": 4000,
+        "scope": "已发请求闭合与 SID 邮箱裁剪"
+      },
+      "rawSHA256": {
+        "run.json": "c9398db87e18a2804e4633e8e9b54d10067c05cf19050f56480f9e6d5da1ed08",
+        "evidence.json": "e5cc35973f26e2db690f6759299c2cfa6b5c7326702fd6f18225bea62d293977",
+        "summary.json": "9aae4cfe464f47c45695fb18cedfab88dba3e1621b08c26168ad88bba1aea063",
+        "environment.json": "f9b54b83bc4c2775c29f5c4211b4c9c993199035395f855846417e605182b2a7"
+      },
+      "environment": {
+        "runId": "388defe7516a496e960a11d4fe5ad25e",
+        "profile": "pong",
+        "exits": {
+          "game": 0,
+          "gate": 0,
+          "login": 0
+        }
+      },
+      "mailboxes": {
+        "gate": {
+          "ws": "ws://127.0.0.1:65262",
+          "baseline": {
+            "sessions": 20,
+            "messages": 0,
+            "bytes": 0,
+            "charged": 0,
+            "reclaimed": 0,
+            "published": 40,
+            "errors": 0
+          },
+          "final": {
+            "sessions": 20,
+            "messages": 0,
+            "bytes": 0,
+            "charged": 0,
+            "reclaimed": 0,
+            "published": 4040,
+            "errors": 0
+          }
+        }
+      }
+    },
+    {
+      "directory": "runs/p4-managed-dual-01",
+      "status": "passed",
+      "plan": {
+        "RunID": "txbench-20261212T143845-c2c93d83",
+        "Target": "managed",
+        "ServerID": 1001,
+        "Start": "2026-12-12T14:39:06.653171+00:00",
+        "LoginURL": "http://127.0.0.1:65405",
+        "Sessions": 20,
+        "Seconds": 30,
+        "UpRate": 20,
+        "DownRate": 50,
+        "Build": {
+          "ClientSHA256": "b1ed5846f239366e70b7120b5f12e3b74c5ee991f94873212046b319ec9b5964",
+          "ServerSHA256": "53e9935c10cd2c0feaf764afbc3d398b5607ed738135bd254f9fe2cf91a67047",
+          "Scenario": "txbench-alternate-v1"
+        }
+      },
+      "summary": {
+        "PlannedUp": 12000,
+        "NetworkStarted": 12000,
+        "CompletedUp": 12000,
+        "InWindow": 12000,
+        "PlannedDown": 30000,
+        "ExpectedDown": 30000,
+        "CompletedDown": 30000,
+        "DownInWindow": 30000,
+        "SupplyRate": 1,
+        "UpCompletion": 1,
+        "DownCompletion": 1,
+        "ClientPassed": true,
+        "LoadSatisfied": true,
+        "Gates": {
+          "ws://127.0.0.1:65399": 10,
+          "ws://127.0.0.1:65402": 10
+        }
+      },
+      "latency": {
+        "Response": {
+          "count": 12000,
+          "p99Us": 1912,
+          "maxUs": 5875
+        },
+        "PlannedResponse": {
+          "count": 12000,
+          "p99Us": 4147,
+          "maxUs": 29551
+        }
+      },
+      "shards": [
+        {
+          "shardID": "client-0",
+          "pid": 81052,
+          "exitCode": 0,
+          "Ready": 10,
+          "Gates": {
+            "ws://127.0.0.1:65399": 7,
+            "ws://127.0.0.1:65402": 3
+          },
+          "Responses": 6000,
+          "Notifications": 9000,
+          "Invalid": 0,
+          "BeyondDeadline": 0,
+          "p99Us": 1905
+        },
+        {
+          "shardID": "client-1",
+          "pid": 81053,
+          "exitCode": 0,
+          "Ready": 10,
+          "Gates": {
+            "ws://127.0.0.1:65399": 3,
+            "ws://127.0.0.1:65402": 7
+          },
+          "Responses": 6000,
+          "Notifications": 9000,
+          "Invalid": 0,
+          "BeyondDeadline": 0,
+          "p99Us": 1925
+        }
+      ],
+      "serverEvidence": {
+        "status": "passed",
+        "settled": [
+          {
+            "AckSubmitted": true,
+            "RunID": "txbench-20261212T143845-c2c93d83",
+            "ManifestSHA256": "82a3670fc7461b55355b35dfb74df54d796d77efa73faca419da9c398378194c",
+            "ShardID": "client-0",
+            "Sent": 6000,
+            "Completed": 6000,
+            "ExpectedDown": 15000,
+            "ReceivedDown": 15000,
+            "Invalid": 0,
+            "Pending": 0
+          },
+          {
+            "AckSubmitted": true,
+            "RunID": "txbench-20261212T143845-c2c93d83",
+            "ManifestSHA256": "82a3670fc7461b55355b35dfb74df54d796d77efa73faca419da9c398378194c",
+            "ShardID": "client-1",
+            "Sent": 6000,
+            "Completed": 6000,
+            "ExpectedDown": 15000,
+            "ReceivedDown": 15000,
+            "Invalid": 0,
+            "Pending": 0
+          }
+        ],
+        "published": 30000,
+        "scope": "已发请求闭合与 SID 邮箱裁剪"
+      },
+      "rawSHA256": {
+        "run.json": "b9b8b088fd07f5257049fb8f75b48cc8be0c6550bee2a69fd22dd9fca8ec7f09",
+        "evidence.json": "243aa851edfd9707820c714c6d5acba8d425c464dda982c259b6397d412d79d2",
+        "summary.json": "c1da750564d1f43f675cdae5a59f8cb87c8e412a31712da54f10132aebbc86ef",
+        "environment.json": "cca0bac19a1ed0c433d9416b1c520a357bc86ae64c4bdbe089db1f653990d8a1"
+      },
+      "environment": {
+        "runId": "6116564319b24d8dbc67d0aaf41c38eb",
+        "profile": "alternate",
+        "exits": {
+          "game": 0,
+          "gate-a": 0,
+          "gate-b": 0,
+          "login": 0
+        }
+      },
+      "mailboxes": {
+        "gate-a": {
+          "ws": "ws://127.0.0.1:65399",
+          "baseline": {
+            "sessions": 10,
+            "messages": 0,
+            "bytes": 0,
+            "charged": 0,
+            "reclaimed": 0,
+            "published": 50,
+            "errors": 0
+          },
+          "final": {
+            "sessions": 10,
+            "messages": 0,
+            "bytes": 0,
+            "charged": 0,
+            "reclaimed": 0,
+            "published": 15050,
+            "errors": 0
+          }
+        },
+        "gate-b": {
+          "ws": "ws://127.0.0.1:65402",
+          "baseline": {
+            "sessions": 10,
+            "messages": 0,
+            "bytes": 0,
+            "charged": 0,
+            "reclaimed": 0,
+            "published": 50,
+            "errors": 0
+          },
+          "final": {
+            "sessions": 10,
+            "messages": 0,
+            "bytes": 0,
+            "charged": 0,
+            "reclaimed": 0,
+            "published": 15050,
+            "errors": 0
+          }
+        }
+      }
+    }
+  ],
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15"
+  },
+  "cleanup": {
+    "checkedAt": "2026-12-12T14:45:23.415718+00:00",
+    "containersChecked": 16,
+    "processesChecked": 14,
+    "remainingPIDs": [],
+    "remainingContainers": [],
+    "existingRunning": 5
+  }
+}

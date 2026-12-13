@@ -6,7 +6,7 @@ import subprocess
 import time
 
 import pytest
-from tools.ws_observer import observer_command
+from tools.player import Player
 
 
 def observe_competition(ready, role, race):
@@ -69,6 +69,21 @@ def verify_takeover(rows, role, old_gate, new_gate, new_sid):
             assert row["order"] > old_order
 
 
+def selection(reply, facts):
+    assert facts["selectAttempts"] == 1 and not facts["accountRejects"]
+    controls = (facts["readyCount"], facts["rejections"], facts["endedCount"])
+    if reply["ok"]:
+        assert controls[0] == 1 and reply["data"]["sessionId"] > 0
+        return dict(ready=True, sessionID=reply["data"]["sessionId"], facts=facts)
+    code = reply["error"]["code"]
+    if code == "disconnected":
+        assert controls == (0, 0, 0) and facts["transportClosed"]
+        return dict(ready=False, interrupted=True, facts=facts)
+    assert code in ("rejected", "session_ended")
+    assert controls == ((0, 1, 0) if code == "rejected" else (0, 0, 1))
+    return dict(ready=False, rejection=code, facts=facts)
+
+
 def check_owner(before, stopped, after, candidates):
     assert stopped == dict(before, exitConfirmed=True, games={})
     assert after["nid"] in candidates and after["nid"] != before["nid"]
@@ -103,22 +118,47 @@ def test_takeover_requires_matching_disconnect_and_ready():
 
 
 @pytest.mark.parametrize("cluster", [("ownership", "--actor-logs")], indirect=True)
-def test_owner_recovery(cluster, inputs):
+def test_owner_recovery(cluster, inputs, bot):
     ctl, ready, observed, work = cluster
     nodes = ready["nodes"]
     bundle, run = inputs
-    command, env = observer_command(inputs, ready, work, "ownership", "account-access.mjs")
+    credential = "debug:ownership"
     probe = bundle / "account-observe"
     entry = json.loads((run / "manifest.json").read_text())["artifacts"][probe.name]
     assert entry["path"] == probe.name and entry["sha256"] == hashlib.sha256(probe.read_bytes()).hexdigest()
 
-    def player(op, *args):
-        return json.loads(subprocess.check_output([*command, op, *args], cwd=work, env=env, timeout=60))
+    def login(side, role=None):
+        p = Player(bot, "owner-" + side)
+        p.enter(credential, nodes["gate-" + side], role)
+        identity = p.identity(f"owner-{p.role}")
+        p.ping()
+        p.op("ack")
+        p.check_contiguous()
+        p.op("logout")
+        return identity
+
+    def race():
+        clients = [Player(bot, side) for side in ("a", "b")]
+        for p in clients:
+            ticket = p.ticket(credential, nodes["gate-" + p.name])
+            assert ticket["accountId"] == seed["accountID"] and any(r["roleID"] == role for r in ticket["roles"])
+            p.connect()
+        ids = [bot.send("player.selectRole", p.name, roleId=role) for p in clients]
+        replies = [bot.wait(i, ok=None) for i in ids]
+        results = []
+        for p, reply in zip(clients, replies):
+            result = selection(reply, p.obs())
+            if result["ready"]:
+                assert reply["data"]["roleId"] == role
+            results.append(dict(result, gate=p.access["gateId"]))
+        for p in clients:
+            p.op("release")
+        return results
 
     candidates = ("game-b", "game-c")
     for name in candidates:
         assert ctl.request("stop", node=name)["old"]["exitCode"] == 0
-    seed = observed["seed"] = player("owner-seed")
+    seed = observed["seed"] = login("a")
     original = nodes["game-a"]
     role = seed["roleID"]
     assert role > 0 and seed["gameOwner"] == original["instanceId"]
@@ -137,20 +177,21 @@ def test_owner_recovery(cluster, inputs):
     available = {node["nid"]: "work" for node in live.values()}
     assert len(available) == 2 and original["nid"] not in available
     assert snapshot() == dict(stopped, games=available)
-    outcomes, rows = observe_competition(ready, role, lambda: player("owner-race", str(role)))
+    outcomes, rows = observe_competition(ready, role, race)
     observed.update(competition=outcomes, admissionWrites=rows)
     assert len(outcomes) == 2 and any(r["ready"] for r in outcomes)
-    gates = [nodes["gate-a"]["instanceId"], nodes["gate-b"]["instanceId"]]
+    gates = [r["gate"] for r in outcomes]
+    assert len(set(gates)) == 2
     for i, outcome in enumerate(outcomes):
-        if outcome.get("closeCode") == 1006:
+        if outcome.get("interrupted"):
             winner = outcomes[1 - i]
             assert winner["ready"]
             verify_takeover(rows, role, gates[i], gates[1 - i], winner["sessionID"])
         elif not outcome["ready"]:
-            assert outcome["rejection"] in ("HandshakeRejectedError", "SessionEndedError")
+            assert outcome["rejection"] in ("rejected", "session_ended")
     after = observed["after"] = snapshot()
     check_owner(before, stopped, after, available)
-    recovered = observed["recovery"] = player("owner-verify", str(role))
+    recovered = observed["recovery"] = login("b", role)
     assert recovered["roleID"] == role and snapshot() == after
     counts = {}
     for node in live.values():
@@ -160,3 +201,16 @@ def test_owner_recovery(cluster, inputs):
             assert recovered["gameOwner"] == node["instanceId"]
     observed["activations"] = counts
     assert counts == {nid: int(nid == after["nid"]) for nid in available}
+
+
+def test_selection_requires_transport_or_exact_control_frame():
+    closed = dict(ok=False, error=dict(code="disconnected"))
+    rejected = dict(ok=False, error=dict(code="rejected"))
+    facts = dict(selectAttempts=1, accountRejects=0, readyCount=0, rejections=0, endedCount=0, transportClosed=True)
+    assert selection(closed, facts)["interrupted"]
+    assert selection(rejected, dict(facts, rejections=1))["rejection"] == "rejected"
+    for reply, bad in [(closed, dict(facts, transportClosed=False)), (closed, dict(facts, readyCount=1)),
+                       (closed, dict(facts, selectAttempts=2)), (rejected, dict(facts, endedCount=1)),
+                       (rejected, facts), (dict(ok=False, error=dict(code="deadline_exceeded")), facts)]:
+        with pytest.raises(AssertionError):
+            selection(reply, bad)

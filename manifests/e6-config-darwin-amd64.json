@@ -1,0 +1,67 @@
+{
+  "platform": "darwin/amd64",
+  "artifacts": {
+    "program.tar.gz": {
+      "commit": "9612392d4540baf63f795c756065147ed234bba5",
+      "dirty": false,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "29f02176de521789b26639463a4cfdfc1583f741",
+          "dirty": true
+        }
+      },
+      "path": "program.tar.gz",
+      "sha256": "5b8470999456874fa6e3e254d7f58745ff42ea05f620ed1889f4f11878807bde"
+    },
+    "txbot": {
+      "commit": "852ca3df383c9549b2fd8f09f348b71f7d37889b",
+      "dirty": true,
+      "project": "txbot",
+      "path": "txbot",
+      "sha256": "22bc0269a51cae4a58c8ab1c246085acaad68ebcfe9456cd19e71a7383518705",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "tx": {
+          "commit": "29f02176de521789b26639463a4cfdfc1583f741",
+          "dirty": true
+        },
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        }
+      }
+    },
+    "clusterctl": {
+      "commit": "9612392d4540baf63f795c756065147ed234bba5",
+      "dirty": false,
+      "project": "txgame",
+      "runtime": "Python >= 3.12",
+      "path": "clusterctl",
+      "sha256": "1bdb26e6456ab61260ca10d67b9310a8d92943d493c34ecd09ed978e044b7862"
+    },
+    "config-a.tar.gz": {
+      "project": "txgame",
+      "commit": "9612392d4540baf63f795c756065147ed234bba5",
+      "dirty": false,
+      "sourceArchiveSHA256": "5b8470999456874fa6e3e254d7f58745ff42ea05f620ed1889f4f11878807bde",
+      "version": "59920bdb2dc2d942d935d3777e87487fcb3256ec4c93c0be8250f70e0c32a701",
+      "path": "config-a.tar.gz",
+      "sha256": "bb80f7acf73a78302e185e203bb71b27162f7c9c628f28a972ab3ae29da8a3a6"
+    },
+    "config-b.tar.gz": {
+      "project": "txgame",
+      "commit": "9612392d4540baf63f795c756065147ed234bba5",
+      "dirty": false,
+      "sourceArchiveSHA256": "5b8470999456874fa6e3e254d7f58745ff42ea05f620ed1889f4f11878807bde",
+      "version": "a8c1efc0392c5730da133f60fe6599a33c05e45e6f0ef7cc6a6b940b8024aefb",
+      "path": "config-b.tar.gz",
+      "sha256": "48ba85f412bf0affad5ee817e936e1653af2296682ea1e4c18005322ac6c6590"
+    }
+  }
+}

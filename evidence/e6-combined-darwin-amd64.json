@@ -1,0 +1,990 @@
+{
+  "case": "e6-combined",
+  "result": "2 passed",
+  "timestamp": "2026-12-12T12:51:48.183500+08:00",
+  "durationSeconds": 630.146,
+  "manifest": "manifests/e6-base-darwin-amd64.json",
+  "sha256": {
+    "manifests/e6-base-darwin-amd64.json": "09660d4edecb3f7849b72be8d2009c4e04b04c7f83afb0ac0783cc0011704036",
+    "conftest.py": "2ce2eaf30b764f005ff7accbc4935d8ad88b62e39ee675428fe3128872fac761",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "tools/player.py": "1311d5113d3907868e3982821a0df6c3d1fa8710743af9a670e9e99b2895b6b7",
+    "tools/lobby.py": "dfbed6ebae26b852c4398c94a40ebb5489330e3451469fc5fec69e6710515a17",
+    "tests/test_combined_services.py": "c7a6f6b8f6713c5e5dd414de5c1c14e7bd950140ad2c4dd384fb5d9d298946b8",
+    "topologies/game-pvp.json": "a8112f8967380f7e7b9b2f2624581c213bf6dbce0f2e9076d876a4bbcc11aa09",
+    "topologies/pvp-game.json": "bbee70a6af7795006aa10b1a2adddd73e92537f0f2e207ada2786158ebf61878"
+  },
+  "junitSHA256": "110728c6f5cca5c4c08792c61ec65111b16dc910e388082544aed05f9c2e9ef6",
+  "dockerServer": "29.6.1",
+  "serverBinarySHA256": "f0a7dd756cc365edd8ecb93e837a0ce224df1eca1ecf10dc4a8f5f4e4086f719",
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15"
+  },
+  "cases": {
+    "test_combined_services[game-pvp-order0]": {
+      "durationSeconds": 619.631,
+      "exitedProcesses": 4,
+      "removedContainers": 4,
+      "nodes": [
+        {
+          "node": "host",
+          "instanceId": "txgame-test-d2a53155-1d9b-4fad-992d-7420d15bfff4",
+          "exitCode": 0
+        },
+        {
+          "node": "gate-a",
+          "instanceId": "txgame-test-b968ba1f-da1e-4f01-a341-5ce03fbde288",
+          "exitCode": 0
+        },
+        {
+          "node": "gate-b",
+          "instanceId": "txgame-test-4123d948-dc64-4521-9b8d-a6e620ca2afc",
+          "exitCode": 0
+        },
+        {
+          "node": "login",
+          "instanceId": "txgame-test-6de8cbe7-867f-4882-848d-d6b28c4a5ecf",
+          "exitCode": 0
+        }
+      ],
+      "observations": {
+        "host": {
+          "node": "host",
+          "service": [
+            "game",
+            "pvp"
+          ],
+          "pid": 18140,
+          "endpoint": "127.0.0.1:62943",
+          "log": "0-host.log",
+          "packageSHA256": "5b8470999456874fa6e3e254d7f58745ff42ea05f620ed1889f4f11878807bde",
+          "instanceId": "txgame-test-d2a53155-1d9b-4fad-992d-7420d15bfff4",
+          "endpoints": {},
+          "registeredServices": [
+            "game",
+            "pvp"
+          ]
+        },
+        "nodes": [
+          {
+            "id": "txgame-test-d2a53155-1d9b-4fad-992d-7420d15bfff4.Z2FtZQ",
+            "name": "node",
+            "kind": "node",
+            "alias": "game",
+            "state": "work",
+            "routes": [
+              {
+                "i": 80135381,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -645629916,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 3571330,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -211354989,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -1809594597,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 528402825,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 1930427190,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -1683602451,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 1840566717,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -1276399315,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -536124321,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -1791838514,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 53944300,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 1091737542,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -51905638,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 1769264459,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 1731150196,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 1002899361,
+                "s": true,
+                "a": true
+              }
+            ],
+            "endpoint": "drpc://192.168.50.136:62965?is_secure=false",
+            "weight": 1
+          },
+          {
+            "id": "txgame-test-d2a53155-1d9b-4fad-992d-7420d15bfff4.cHZw",
+            "name": "node",
+            "kind": "node",
+            "alias": "pvp",
+            "state": "work",
+            "routes": [
+              {
+                "i": -1210558618,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -1276750849,
+                "n": true
+              }
+            ],
+            "endpoint": "drpc://192.168.50.136:62970?is_secure=false",
+            "weight": 1
+          }
+        ],
+        "meshes": [
+          {
+            "id": "txgame-test-d2a53155-1d9b-4fad-992d-7420d15bfff4.Z2FtZQ",
+            "name": "mesh",
+            "kind": "mesh",
+            "alias": "game",
+            "state": "work",
+            "services": [
+              "game.Role",
+              "game.Account",
+              "game.Legion",
+              "game.GlobalGameActor",
+              "game.ServerActor"
+            ],
+            "endpoint": "grpc://192.168.50.136:62966?is_secure=false",
+            "weight": 1
+          },
+          {
+            "id": "txgame-test-d2a53155-1d9b-4fad-992d-7420d15bfff4.cHZw",
+            "name": "mesh",
+            "kind": "mesh",
+            "alias": "pvp",
+            "state": "work",
+            "services": [
+              "pvp.Fightroom"
+            ],
+            "endpoint": "grpc://192.168.50.136:62971?is_secure=false",
+            "weight": 1
+          }
+        ],
+        "client": {
+          "a": {
+            "roleID": 100000000001,
+            "sessionID": 18,
+            "accountID": 300000000001,
+            "gate": "txgame-test-b968ba1f-da1e-4f01-a341-5ce03fbde288",
+            "endpoint": "ws://127.0.0.1:62945",
+            "gameOwner": "txgame-test-d2a53155-1d9b-4fad-992d-7420d15bfff4"
+          },
+          "b": {
+            "roleID": 100000000002,
+            "sessionID": 20,
+            "accountID": 300000000002,
+            "gate": "txgame-test-4123d948-dc64-4521-9b8d-a6e620ca2afc",
+            "endpoint": "ws://127.0.0.1:62948",
+            "gameOwner": "txgame-test-d2a53155-1d9b-4fad-992d-7420d15bfff4"
+          },
+          "managedRoles": [
+            {
+              "roleID": 100000000001,
+              "originServerID": 1001,
+              "level": 1,
+              "items": {
+                "2": {
+                  "itemId": 2,
+                  "quantity": 1
+                }
+              }
+            },
+            {
+              "roleID": 100000000002,
+              "originServerID": 1001,
+              "level": 1,
+              "items": {
+                "1": {
+                  "itemId": 1,
+                  "quantity": 1
+                }
+              }
+            }
+          ],
+          "managedRanks": [
+            {
+              "list": [
+                {
+                  "roleId": 100000000001,
+                  "rank": 1,
+                  "score": 1,
+                  "serverId": 1001,
+                  "name": "a",
+                  "headImg": "",
+                  "level": 1,
+                  "legionId": 0,
+                  "legionName": "",
+                  "lordLvl": 0,
+                  "achievedAt": 1797051112874
+                }
+              ],
+              "myRank": {
+                "roleId": 100000000001,
+                "rank": 1,
+                "score": 1,
+                "serverId": 1001,
+                "name": "a",
+                "headImg": "",
+                "level": 1,
+                "legionId": 0,
+                "legionName": "",
+                "lordLvl": 0,
+                "achievedAt": 1797051112874
+              }
+            },
+            {
+              "list": [
+                {
+                  "roleId": 100000000001,
+                  "rank": 1,
+                  "score": 1,
+                  "serverId": 1001,
+                  "name": "a",
+                  "headImg": "",
+                  "level": 1,
+                  "legionId": 0,
+                  "legionName": "",
+                  "lordLvl": 0,
+                  "achievedAt": 1797051112874
+                },
+                {
+                  "roleId": 100000000002,
+                  "rank": 2,
+                  "score": 1,
+                  "serverId": 1001,
+                  "name": "b",
+                  "headImg": "",
+                  "level": 1,
+                  "legionId": 0,
+                  "legionName": "",
+                  "lordLvl": 0,
+                  "achievedAt": 1797051114906
+                }
+              ],
+              "myRank": {
+                "roleId": 100000000002,
+                "rank": 2,
+                "score": 1,
+                "serverId": 1001,
+                "name": "b",
+                "headImg": "",
+                "level": 1,
+                "legionId": 0,
+                "legionName": "",
+                "lordLvl": 0,
+                "achievedAt": 1797051114906
+              }
+            }
+          ],
+          "rooms": [
+            {
+              "roomID": 400000000001,
+              "entered": {
+                "roomId": 400000000001,
+                "expiresAt": 1797051172892,
+                "frame": 0,
+                "actions": 0
+              },
+              "requestSeqs": [
+                10,
+                11
+              ],
+              "first": {
+                "map": {
+                  "mapID": 1001,
+                  "name": "双人训练场",
+                  "playerCount": 2,
+                  "prepareSeconds": 600,
+                  "battleSeconds": 60,
+                  "clientMapResource": "arena_training",
+                  "allowUnderfilledStart": true,
+                  "allowOwnerStart": true
+                },
+                "ownerRoleID": 100000000001,
+                "members": [
+                  {
+                    "roleID": 100000000001,
+                    "team": 1,
+                    "left": false
+                  }
+                ],
+                "stage": "fighting",
+                "createdAt": 1797051112887,
+                "prepareEndsAt": 1797051712887,
+                "battleStartsAt": 1797051112892,
+                "battleEndsAt": 1797051172892,
+                "roomId": 400000000001,
+                "frame": 19,
+                "actions": 1,
+                "ended": false
+              },
+              "second": {
+                "map": {
+                  "mapID": 1001,
+                  "name": "双人训练场",
+                  "playerCount": 2,
+                  "prepareSeconds": 600,
+                  "battleSeconds": 60,
+                  "clientMapResource": "arena_training",
+                  "allowUnderfilledStart": true,
+                  "allowOwnerStart": true
+                },
+                "ownerRoleID": 100000000001,
+                "members": [
+                  {
+                    "roleID": 100000000001,
+                    "team": 1,
+                    "left": false
+                  }
+                ],
+                "stage": "fighting",
+                "createdAt": 1797051112887,
+                "prepareEndsAt": 1797051712887,
+                "battleStartsAt": 1797051112892,
+                "battleEndsAt": 1797051172892,
+                "roomId": 400000000001,
+                "frame": 39,
+                "actions": 2,
+                "ended": false
+              },
+              "left": {
+                "roomId": 400000000001
+              }
+            },
+            {
+              "roomID": 400000000002,
+              "entered": {
+                "roomId": 400000000002,
+                "expiresAt": 1797051174922,
+                "frame": 0,
+                "actions": 0
+              },
+              "requestSeqs": [
+                10,
+                11
+              ],
+              "first": {
+                "map": {
+                  "mapID": 1001,
+                  "name": "双人训练场",
+                  "playerCount": 2,
+                  "prepareSeconds": 600,
+                  "battleSeconds": 60,
+                  "clientMapResource": "arena_training",
+                  "allowUnderfilledStart": true,
+                  "allowOwnerStart": true
+                },
+                "ownerRoleID": 100000000002,
+                "members": [
+                  {
+                    "roleID": 100000000002,
+                    "team": 1,
+                    "left": false
+                  }
+                ],
+                "stage": "fighting",
+                "createdAt": 1797051114918,
+                "prepareEndsAt": 1797051714918,
+                "battleStartsAt": 1797051114922,
+                "battleEndsAt": 1797051174922,
+                "roomId": 400000000002,
+                "frame": 19,
+                "actions": 1,
+                "ended": false
+              },
+              "second": {
+                "map": {
+                  "mapID": 1001,
+                  "name": "双人训练场",
+                  "playerCount": 2,
+                  "prepareSeconds": 600,
+                  "battleSeconds": 60,
+                  "clientMapResource": "arena_training",
+                  "allowUnderfilledStart": true,
+                  "allowOwnerStart": true
+                },
+                "ownerRoleID": 100000000002,
+                "members": [
+                  {
+                    "roleID": 100000000002,
+                    "team": 1,
+                    "left": false
+                  }
+                ],
+                "stage": "fighting",
+                "createdAt": 1797051114918,
+                "prepareEndsAt": 1797051714918,
+                "battleStartsAt": 1797051114922,
+                "battleEndsAt": 1797051174922,
+                "roomId": 400000000002,
+                "frame": 39,
+                "actions": 2,
+                "ended": false
+              },
+              "left": {
+                "roomId": 400000000002
+              }
+            }
+          ],
+          "final": {
+            "a": {
+              "sessions": 0,
+              "messages": 0,
+              "bytes": 0,
+              "charged": 0,
+              "reclaimed": 0
+            },
+            "b": {
+              "sessions": 0,
+              "messages": 0,
+              "bytes": 0,
+              "charged": 0,
+              "reclaimed": 0
+            }
+          }
+        },
+        "fusionWaitSeconds": 608.59,
+        "mongoBeforeStop": [
+          {
+            "roleID": 100000000001,
+            "originServerID": 1001,
+            "level": 1,
+            "items": {
+              "2": {
+                "itemId": 2,
+                "quantity": 1
+              }
+            }
+          },
+          {
+            "roleID": 100000000002,
+            "originServerID": 1001,
+            "level": 1,
+            "items": {
+              "1": {
+                "itemId": 1,
+                "quantity": 1
+              }
+            }
+          }
+        ],
+        "mongoAfterStop": [
+          {
+            "roleID": 100000000001,
+            "originServerID": 1001,
+            "level": 1,
+            "items": {
+              "2": {
+                "itemId": 2,
+                "quantity": 1
+              }
+            }
+          },
+          {
+            "roleID": 100000000002,
+            "originServerID": 1001,
+            "level": 1,
+            "items": {
+              "1": {
+                "itemId": 1,
+                "quantity": 1
+              }
+            }
+          }
+        ],
+        "environmentRunId": "e7da955ade13400ba5507f5c0bf91387"
+      },
+      "roomNotificationWarnings": [
+        {
+          "roleID": 100000000001,
+          "roomID": 400000000001,
+          "error": "not found user's location",
+          "count": 59,
+          "first": "2026-12-12T12:51:55.893+08:00",
+          "last": "2026-12-12T12:52:52.896+08:00"
+        },
+        {
+          "roleID": 100000000002,
+          "roomID": 400000000002,
+          "error": "not found user's location",
+          "count": 59,
+          "first": "2026-12-12T12:51:57.923+08:00",
+          "last": "2026-12-12T12:52:54.927+08:00"
+        }
+      ]
+    },
+    "test_combined_services[pvp-game-order1]": {
+      "durationSeconds": 10.452,
+      "exitedProcesses": 4,
+      "removedContainers": 4,
+      "nodes": [
+        {
+          "node": "host",
+          "instanceId": "txgame-test-01c4995f-9e9d-4aca-9c5b-55d006ae0946",
+          "exitCode": 0
+        },
+        {
+          "node": "gate-a",
+          "instanceId": "txgame-test-ffb83875-7f4b-47bc-9f20-490c326d52ab",
+          "exitCode": 0
+        },
+        {
+          "node": "gate-b",
+          "instanceId": "txgame-test-38b8edda-c46e-4cf8-9093-59814d431d16",
+          "exitCode": 0
+        },
+        {
+          "node": "login",
+          "instanceId": "txgame-test-f5751dad-9d7c-45b2-8c46-5e4daf7c70e0",
+          "exitCode": 0
+        }
+      ],
+      "observations": {
+        "host": {
+          "node": "host",
+          "service": [
+            "pvp",
+            "game"
+          ],
+          "pid": 19284,
+          "endpoint": "127.0.0.1:63745",
+          "log": "0-host.log",
+          "packageSHA256": "5b8470999456874fa6e3e254d7f58745ff42ea05f620ed1889f4f11878807bde",
+          "instanceId": "txgame-test-01c4995f-9e9d-4aca-9c5b-55d006ae0946",
+          "endpoints": {},
+          "registeredServices": [
+            "game",
+            "pvp"
+          ]
+        },
+        "nodes": [
+          {
+            "id": "txgame-test-01c4995f-9e9d-4aca-9c5b-55d006ae0946.Z2FtZQ",
+            "name": "node",
+            "kind": "node",
+            "alias": "game",
+            "state": "work",
+            "routes": [
+              {
+                "i": 1091737542,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -645629916,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -1276399315,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 3571330,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 1840566717,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 1769264459,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -1791838514,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -1809594597,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 1930427190,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -51905638,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 53944300,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -536124321,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 528402825,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 80135381,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -1683602451,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": -211354989,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 1731150196,
+                "s": true,
+                "a": true
+              },
+              {
+                "i": 1002899361,
+                "s": true,
+                "a": true
+              }
+            ],
+            "endpoint": "drpc://192.168.50.136:63766?is_secure=false",
+            "weight": 1
+          },
+          {
+            "id": "txgame-test-01c4995f-9e9d-4aca-9c5b-55d006ae0946.cHZw",
+            "name": "node",
+            "kind": "node",
+            "alias": "pvp",
+            "state": "work",
+            "routes": [
+              {
+                "i": -1276750849,
+                "n": true
+              },
+              {
+                "i": -1210558618,
+                "s": true,
+                "a": true
+              }
+            ],
+            "endpoint": "drpc://192.168.50.136:63771?is_secure=false",
+            "weight": 1
+          }
+        ],
+        "meshes": [
+          {
+            "id": "txgame-test-01c4995f-9e9d-4aca-9c5b-55d006ae0946.Z2FtZQ",
+            "name": "mesh",
+            "kind": "mesh",
+            "alias": "game",
+            "state": "work",
+            "services": [
+              "game.Role",
+              "game.Account",
+              "game.Legion",
+              "game.GlobalGameActor",
+              "game.ServerActor"
+            ],
+            "endpoint": "grpc://192.168.50.136:63767?is_secure=false",
+            "weight": 1
+          },
+          {
+            "id": "txgame-test-01c4995f-9e9d-4aca-9c5b-55d006ae0946.cHZw",
+            "name": "mesh",
+            "kind": "mesh",
+            "alias": "pvp",
+            "state": "work",
+            "services": [
+              "pvp.Fightroom"
+            ],
+            "endpoint": "grpc://192.168.50.136:63772?is_secure=false",
+            "weight": 1
+          }
+        ],
+        "client": {
+          "a": {
+            "roleID": 100000000001,
+            "sessionID": 18,
+            "accountID": 300000000001,
+            "gate": "txgame-test-ffb83875-7f4b-47bc-9f20-490c326d52ab",
+            "endpoint": "ws://127.0.0.1:63747",
+            "gameOwner": "txgame-test-01c4995f-9e9d-4aca-9c5b-55d006ae0946"
+          },
+          "b": {
+            "roleID": 100000000002,
+            "sessionID": 20,
+            "accountID": 300000000002,
+            "gate": "txgame-test-38b8edda-c46e-4cf8-9093-59814d431d16",
+            "endpoint": "ws://127.0.0.1:63750",
+            "gameOwner": "txgame-test-01c4995f-9e9d-4aca-9c5b-55d006ae0946"
+          },
+          "managedRoles": [],
+          "managedRanks": [],
+          "rooms": [
+            {
+              "roomID": 400000000001,
+              "entered": {
+                "roomId": 400000000001,
+                "expiresAt": 1797051792563,
+                "frame": 0,
+                "actions": 0
+              },
+              "requestSeqs": [
+                5,
+                6
+              ],
+              "first": {
+                "map": {
+                  "mapID": 1001,
+                  "name": "双人训练场",
+                  "playerCount": 2,
+                  "prepareSeconds": 600,
+                  "battleSeconds": 60,
+                  "clientMapResource": "arena_training",
+                  "allowUnderfilledStart": true,
+                  "allowOwnerStart": true
+                },
+                "ownerRoleID": 100000000001,
+                "members": [
+                  {
+                    "roleID": 100000000001,
+                    "team": 1,
+                    "left": false
+                  }
+                ],
+                "stage": "fighting",
+                "createdAt": 1797051732557,
+                "prepareEndsAt": 1797052332557,
+                "battleStartsAt": 1797051732563,
+                "battleEndsAt": 1797051792563,
+                "roomId": 400000000001,
+                "frame": 19,
+                "actions": 1,
+                "ended": false
+              },
+              "second": {
+                "map": {
+                  "mapID": 1001,
+                  "name": "双人训练场",
+                  "playerCount": 2,
+                  "prepareSeconds": 600,
+                  "battleSeconds": 60,
+                  "clientMapResource": "arena_training",
+                  "allowUnderfilledStart": true,
+                  "allowOwnerStart": true
+                },
+                "ownerRoleID": 100000000001,
+                "members": [
+                  {
+                    "roleID": 100000000001,
+                    "team": 1,
+                    "left": false
+                  }
+                ],
+                "stage": "fighting",
+                "createdAt": 1797051732557,
+                "prepareEndsAt": 1797052332557,
+                "battleStartsAt": 1797051732563,
+                "battleEndsAt": 1797051792563,
+                "roomId": 400000000001,
+                "frame": 39,
+                "actions": 2,
+                "ended": false
+              },
+              "left": {
+                "roomId": 400000000001
+              }
+            },
+            {
+              "roomID": 400000000002,
+              "entered": {
+                "roomId": 400000000002,
+                "expiresAt": 1797051794584,
+                "frame": 0,
+                "actions": 0
+              },
+              "requestSeqs": [
+                5,
+                6
+              ],
+              "first": {
+                "map": {
+                  "mapID": 1001,
+                  "name": "双人训练场",
+                  "playerCount": 2,
+                  "prepareSeconds": 600,
+                  "battleSeconds": 60,
+                  "clientMapResource": "arena_training",
+                  "allowUnderfilledStart": true,
+                  "allowOwnerStart": true
+                },
+                "ownerRoleID": 100000000002,
+                "members": [
+                  {
+                    "roleID": 100000000002,
+                    "team": 1,
+                    "left": false
+                  }
+                ],
+                "stage": "fighting",
+                "createdAt": 1797051734580,
+                "prepareEndsAt": 1797052334580,
+                "battleStartsAt": 1797051734584,
+                "battleEndsAt": 1797051794584,
+                "roomId": 400000000002,
+                "frame": 19,
+                "actions": 1,
+                "ended": false
+              },
+              "second": {
+                "map": {
+                  "mapID": 1001,
+                  "name": "双人训练场",
+                  "playerCount": 2,
+                  "prepareSeconds": 600,
+                  "battleSeconds": 60,
+                  "clientMapResource": "arena_training",
+                  "allowUnderfilledStart": true,
+                  "allowOwnerStart": true
+                },
+                "ownerRoleID": 100000000002,
+                "members": [
+                  {
+                    "roleID": 100000000002,
+                    "team": 1,
+                    "left": false
+                  }
+                ],
+                "stage": "fighting",
+                "createdAt": 1797051734580,
+                "prepareEndsAt": 1797052334580,
+                "battleStartsAt": 1797051734584,
+                "battleEndsAt": 1797051794584,
+                "roomId": 400000000002,
+                "frame": 39,
+                "actions": 2,
+                "ended": false
+              },
+              "left": {
+                "roomId": 400000000002
+              }
+            }
+          ],
+          "final": {
+            "a": {
+              "sessions": 0,
+              "messages": 0,
+              "bytes": 0,
+              "charged": 0,
+              "reclaimed": 0
+            },
+            "b": {
+              "sessions": 0,
+              "messages": 0,
+              "bytes": 0,
+              "charged": 0,
+              "reclaimed": 0
+            }
+          }
+        },
+        "environmentRunId": "32d21e8ed77e4c6493c8b0c8c289988c"
+      },
+      "roomNotificationWarnings": [
+        {
+          "roleID": 100000000001,
+          "roomID": 400000000001,
+          "error": "not found user's location",
+          "count": 2,
+          "first": "2026-12-12T13:02:15.563+08:00",
+          "last": "2026-12-12T13:02:16.564+08:00"
+        },
+        {
+          "roleID": 100000000002,
+          "roomID": 400000000002,
+          "error": "node is shutdown",
+          "count": 1,
+          "first": "2026-12-12T13:02:16.827+08:00",
+          "last": "2026-12-12T13:02:16.827+08:00"
+        },
+        {
+          "roleID": 100000000001,
+          "roomID": 400000000001,
+          "error": "node is shutdown",
+          "count": 1,
+          "first": "2026-12-12T13:02:16.827+08:00",
+          "last": "2026-12-12T13:02:16.827+08:00"
+        }
+      ]
+    }
+  }
+}

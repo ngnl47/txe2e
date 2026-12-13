@@ -4,11 +4,10 @@ import json
 import platform
 from pathlib import Path
 import shutil
-import subprocess
 import tarfile
 import tempfile
 
-from prepare import digest, output, receive_game, revision
+from prepare import digest, receive_game
 
 
 def write_snapshot(stage, name, snapshot, origin):
@@ -20,7 +19,7 @@ def write_snapshot(stage, name, snapshot, origin):
     return dict(sourceArchiveSHA256=origin, version=version)
 
 
-def prepare_bundle(game, client, base, selected, dest, tools, build, player, entrypoint):
+def prepare_bundle(game, base, selected, dest, tools, build):
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists():
         raise FileExistsError(dest)
@@ -56,15 +55,12 @@ def prepare_bundle(game, client, base, selected, dest, tools, build, player, ent
         with tarfile.open(stage / "program.tar.gz") as archive:
             archive.extractall(work, filter="data")
         build(work, stage, artifacts["program.tar.gz"]["sha256"], game_meta, record)
-        subprocess.run([client / "node_modules/.bin/esbuild", "src/cli/" + entrypoint, "--bundle",
-                        "--platform=node", "--format=esm", "--outfile=" + str(stage / player)], cwd=client, check=True)
-        record(player, dict(revision(client), project="txclient", node=output(["node", "--version"], client)))
         (stage / "manifest.json").write_text(json.dumps(dict(platform=target, artifacts=artifacts), indent=2) + "\n")
         stage.rename(dest)
 
 
 def bundle_parser(description):
     parser = argparse.ArgumentParser(description=description)
-    for name in ("txgame", "txclient", "bundle", "manifest", "output"):
+    for name in ("txgame", "bundle", "manifest", "output"):
         parser.add_argument("--" + name, type=lambda s: Path(s).resolve(), required=True)
     return parser

@@ -39,11 +39,13 @@ def test_lobby_control(cluster, inputs):
         subscribe = send("player.call", "p1", command="System_SubscribeNotify", args={"roleId": p1["roleId"], "topic": topic})
         ping = send("player.call", "p1", command="System_Ping", args={"probeID": 11})
         wait(subscribe)
+        # wait 会缓存先收到的其他响应，依次调用 wait 本身不能证明返回顺序。
+        assert ping not in bot.results, "同一玩家的 Ping 先于订阅返回"
         require(wait(ping)["probeID"] == 11, "请求关联错误")
         published = call("p2", "System_PublishNotify", roleId=p1["roleId"], topic=topic, content="control-online", num=1)
         require(published["delivered"] == 1, "在线通知未接纳")
         call("p1", "System_Ping", probeID=12)
-        require(any(e["player"] == "p1" and e["data"].get("content") == "control-online" for e in events), "主动通知未输出")
+        require(any(e["name"] == "GlobalNotify" and e["data"]["content"] == "control-online" for e in events), "主动通知未输出")
         before = wait(send("player.status", "p1"))
         wait(send("player.disconnect", "p1"))
         for number in range(1, 4):
@@ -51,12 +53,12 @@ def test_lobby_control(cluster, inputs):
         restored = wait(send("player.restore", "p1"))
         require(restored["sessionId"] == before["sessionId"], "恢复更换 SID")
         call("p1", "System_Ping", probeID=13)
-        replay = [e for e in events if e["player"] == "p1" and e["data"].get("content") == "control-offline"]
-        require([e["data"]["num"] for e in replay] == [1, 2, 3], "离线消息缺失或重复")
+        replay = [e for e in events if e["name"] == "GlobalNotify" and e["data"]["content"] == "control-offline"]
         require([e["sequence"] for e in replay] == list(range(before["ack"] + 1, before["ack"] + 4)), "最后 Ack 后的序号不连续")
         ack = wait(send("player.ack", "p1"))
         require(ack["ack"] >= before["ack"] + 4, "恢复后的累计 Ack 未推进")
-        evidence.update(roles=[p1["roleId"], p2["roleId"]], restoredSid=restored["sessionId"], ack=ack["ack"], replay=[e["sequence"] for e in replay])
+        evidence.update(roles=[p1["roleId"], p2["roleId"]], originalSid=before["sessionId"], restoredSid=restored["sessionId"],
+                        beforeAck=before["ack"], ack=ack["ack"], replay=[e["sequence"] for e in replay])
         wait(send("player.release", "p1"))
         require(call("p2", "System_Ping", probeID=14)["probeID"] == 14, "释放玩家影响共享连接")
         bot.request("unknown", error="invalid_command")
@@ -67,4 +69,10 @@ def test_lobby_control(cluster, inputs):
             event = json.loads(line)
             assert event["type"] == "event"
             assert b"recoveryCredential" not in line and b'"ticket"' not in line and b"debug:control" not in line
+            events.append(event)
+        # 计入 EOF 排水期间的事件，错投给 p2 或重复发给 p1 都必须失败。
+        notifications = [e for e in events if e["name"] == "GlobalNotify"]
+        assert all(e["channel"] == "lobby" and e["player"] == "p1" for e in notifications)
+        assert [(e["data"]["content"], e["data"]["num"]) for e in notifications] == [
+            ("control-online", 1), ("control-offline", 1), ("control-offline", 2), ("control-offline", 3)]
     assert "Client" in log.read_text()

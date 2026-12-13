@@ -1,0 +1,535 @@
+{
+  "manifest": "manifests/r2-base-darwin-amd64.json",
+  "manifestSHA256": "da1f80b9dd70cc1237eae30683119e12d20fe9cf8cc93f7509c84d251fb157d7",
+  "dockerServer": "29.6.1",
+  "serverBinarySHA256": {
+    "program.tar.gz": "8adc715bb6e89ba9546c3494573497949840ae50988f3e4074c4e8cf7cf5bfad"
+  },
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15"
+  },
+  "case": "r2-system",
+  "platform": "darwin/amd64",
+  "txe2e": {
+    "commit": "a12adfc387ca9e2c354ec43c9f67db2279a8bf88",
+    "dirty": true
+  },
+  "sha256": {
+    "conftest.py": "2ce2eaf30b764f005ff7accbc4935d8ad88b62e39ee675428fe3128872fac761",
+    "tools/player.py": "1311d5113d3907868e3982821a0df6c3d1fa8710743af9a670e9e99b2895b6b7",
+    "tools/player_checks.py": "a95ba5e6ecf0c9988bc88df9a1d423229c38af13ac3fcbe7e76aa15da63d4f08",
+    "tools/lobby.py": "220c7994f535c160198ee40667d5e1ea3f44784f815fe89672880e2226d0146a",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "topologies/lobby.json": "cb29197ff30cb1b127a708ef4369f3cca51aaef3cf3536b1e78f5c44ab7194d7",
+    "topologies/split-services.json": "30a29a8e46ac4208d17c4373ee6e6f500c8d4c394e2efd54398b6039caa73e72",
+    "topologies/battle.json": "a2b24ddaf6cbfb287657ff12bfe7209111c9be5c24b1177d68715d673ebb06dc",
+    "topologies/battle-hosts.json": "c9879319beb8e6771eb081b3609e7ccec116f89387709230105c6b81f786455d"
+  },
+  "runs": [
+    {
+      "run": "r2-lobby-01",
+      "result": "3 passed",
+      "timestamp": "2026-12-12T21:37:22.326108+08:00",
+      "durationSeconds": 19.705,
+      "junitSHA256": "bf939038b47de95fa83909ed5e3f1e3ebd601ba3ad9fa39f3c40a63446fa0d22",
+      "sha256": {
+        "tests/test_combined_services.py": "c7a6f6b8f6713c5e5dd414de5c1c14e7bd950140ad2c4dd384fb5d9d298946b8",
+        "tests/test_gate_restart.py": "0d21cae32a785286f44bb9cbadd7ed3d64e8b8574ed91eb7673ef7bc14cac4b4",
+        "tests/test_lobby_control.py": "fc7cc1926e0a6c35fcaf4dc80ebd7d83a363dcf85f1a083a3ff6183b613ea884"
+      },
+      "cases": {
+        "test_split_services[split-services]": {
+          "topology": "split-services",
+          "durationSeconds": 6.403,
+          "exitedProcesses": 5,
+          "removedContainers": 4,
+          "environmentSHA256": "3f9651289913049508d854a8e84f2d7475aa84fb6f986206c381b65ffea3015e",
+          "observationsSHA256": "c51290f529165b8e0a0faf584e009ced67977577b0fd7eeaed3e030f7b922f2e",
+          "observed": {
+            "environmentRunId": "620fb23e6e63490882e7d0489465019e",
+            "members": 5,
+            "exits": {
+              "login": 0,
+              "gate-b": 0,
+              "gate-a": 0,
+              "pvp": 0,
+              "game": 0
+            },
+            "businessNodes": [
+              {
+                "service": "game",
+                "nid": "txgame-test-8d98c92d-a20e-4a26-a876-22a198f0e7b3.Z2FtZQ",
+                "routeCount": 18,
+                "nodePort": 62101,
+                "meshPort": 62102,
+                "meshServices": [
+                  "game.Role",
+                  "game.Account",
+                  "game.Legion",
+                  "game.GlobalGameActor",
+                  "game.ServerActor"
+                ]
+              },
+              {
+                "service": "pvp",
+                "nid": "txgame-test-bdce1808-acf7-4af3-bac7-6b290836f0a0.cHZw",
+                "routeCount": 2,
+                "nodePort": 62112,
+                "meshPort": 62113,
+                "meshServices": [
+                  "pvp.Fightroom"
+                ]
+              }
+            ],
+            "disjointRoutes": true
+          }
+        },
+        "test_gate_restart[lobby]": {
+          "topology": "lobby",
+          "durationSeconds": 6.573,
+          "exitedProcesses": 4,
+          "removedContainers": 4,
+          "environmentSHA256": "7ed374b95710f772664112013bb84c5c1f1e7434c28e764436bf13b7b2765898",
+          "observationsSHA256": "ef04d00ffac3783db534104c34a48d12c6ce4ae1c90174e16654c89f581ed341",
+          "observed": {
+            "oldNotifyBeforePong": 3,
+            "afterRestart": "disconnected",
+            "oldRestore": "session_ended",
+            "firstReloginSteps": [
+              "HTTP Login",
+              "AccountReady",
+              "Role Ready",
+              "Bag_Get",
+              "Rank_GetServerRank",
+              "System_SubscribeNotify",
+              "System_PublishNotify",
+              "System_Ping",
+              "Notify→Pong",
+              "Ack sent"
+            ],
+            "roleId": 100000000001,
+            "oldSid": 12,
+            "freshSid": 26,
+            "rolesAfter": [
+              100000000001
+            ],
+            "bag": {
+              "items": {}
+            },
+            "freshNotifyBeforePong": 3,
+            "environmentRunId": "e9e920a140aa4866af9a42f5e7583047"
+          }
+        },
+        "test_lobby_control[lobby]": {
+          "topology": "lobby",
+          "durationSeconds": 6.664,
+          "exitedProcesses": 3,
+          "removedContainers": 4,
+          "environmentSHA256": "ebf7bad0acb9cbae9f0ed4cc6d851f8e05991a91eee57c3740cb06145b01297b",
+          "observationsSHA256": "7113500a996535eab9c6a7e902e4f789d35570e3273023b243a7029cde73eea5",
+          "observed": {
+            "roles": [
+              100000000001,
+              100000000002
+            ],
+            "restoredSid": 13,
+            "ack": 10,
+            "replay": [
+              7,
+              8,
+              9
+            ],
+            "environmentRunId": "d161213f86e54740bc4a05fa4c4b6aa2"
+          }
+        }
+      }
+    },
+    {
+      "run": "r2-hosts-01",
+      "result": "1 passed",
+      "timestamp": "2026-12-12T21:37:50.993707+08:00",
+      "durationSeconds": 86.597,
+      "junitSHA256": "7a73c20ce7004aeb1fc8eaf9c944a4c7a87099790327ac63a7074692efee5974",
+      "sha256": {
+        "tests/test_battle_hosts.py": "9a6de5e218eb4129be46bc9d2f3219a2ff6caf705856e1d812fb5af0a276570c"
+      },
+      "cases": {
+        "test_battle_hosts[battle-hosts]": {
+          "topology": "battle-hosts",
+          "durationSeconds": 86.55,
+          "exitedProcesses": 6,
+          "removedContainers": 4,
+          "environmentSHA256": "09b3a326be71eaa5642299a0258d2ee32f14fbdf56cfc5947ae2fd4b7a2c28a2",
+          "observationsSHA256": "0859fb7e4d5c391dcccb27193bc13312196c3c4c483f386d547e9c5ab0552d90",
+          "observed": {
+            "automaticRoom": {
+              "prepared": {
+                "map": {
+                  "mapID": 1002,
+                  "name": "四人竞技场",
+                  "playerCount": 4,
+                  "prepareSeconds": 2,
+                  "battleSeconds": 3,
+                  "clientMapResource": "arena_square",
+                  "allowUnderfilledStart": true,
+                  "allowOwnerStart": false
+                },
+                "ownerRoleID": 100000000001,
+                "members": [
+                  {
+                    "roleID": 100000000001,
+                    "team": 1,
+                    "left": false
+                  }
+                ],
+                "stage": "preparing",
+                "createdAt": 1797082676065,
+                "prepareEndsAt": 1797082678065,
+                "battleStartsAt": 0,
+                "battleEndsAt": 0,
+                "roomId": 400000000001,
+                "frame": 0,
+                "actions": 0,
+                "ended": false
+              },
+              "started": {
+                "map": {
+                  "mapID": 1002,
+                  "name": "四人竞技场",
+                  "playerCount": 4,
+                  "prepareSeconds": 2,
+                  "battleSeconds": 3,
+                  "clientMapResource": "arena_square",
+                  "allowUnderfilledStart": true,
+                  "allowOwnerStart": false
+                },
+                "ownerRoleID": 100000000001,
+                "members": [
+                  {
+                    "roleID": 100000000001,
+                    "team": 1,
+                    "left": false
+                  }
+                ],
+                "stage": "fighting",
+                "createdAt": 1797082676065,
+                "prepareEndsAt": 1797082678065,
+                "battleStartsAt": 1797082678072,
+                "battleEndsAt": 1797082681072,
+                "roomId": 400000000001,
+                "frame": 0,
+                "actions": 0,
+                "ended": false
+              },
+              "endedObservedAt": 1797082681128
+            },
+            "hostARooms": {
+              "p1": 400000000002,
+              "p2": 400000000003
+            },
+            "retiredHost": "txgame-test-ffe015e6-eda2-4131-af56-fa198dec8ae1",
+            "survivingHost": "txgame-test-98602bc1-f5c1-4b59-8276-7f7d7698e4ec",
+            "hostBRoom": {
+              "map": {
+                "mapID": 1001,
+                "name": "双人训练场",
+                "playerCount": 2,
+                "prepareSeconds": 600,
+                "battleSeconds": 60,
+                "clientMapResource": "arena_training",
+                "allowUnderfilledStart": true,
+                "allowOwnerStart": true
+              },
+              "ownerRoleID": 100000000002,
+              "members": [
+                {
+                  "roleID": 100000000002,
+                  "team": 1,
+                  "left": false
+                }
+              ],
+              "stage": "fighting",
+              "createdAt": 1797082693896,
+              "prepareEndsAt": 1797083293896,
+              "battleStartsAt": 1797082693942,
+              "battleEndsAt": 1797082753942,
+              "roomId": 400000000004,
+              "frame": 0,
+              "actions": 0,
+              "ended": false,
+              "startSentAt": 1797082693940,
+              "startReceivedAt": 1797082693943,
+              "endedObservedAt": 1797082753962
+            },
+            "environmentRunId": "c4d4286104bf4003803654b970ffdbfd"
+          }
+        }
+      }
+    },
+    {
+      "run": "r2-players-01",
+      "result": "5 passed",
+      "timestamp": "2026-12-12T21:39:26.697346+08:00",
+      "durationSeconds": 72.993,
+      "junitSHA256": "35c4f0ecc0e150db905b242f5e0a4cc0b9278df7368d771232380056479d21ae",
+      "sha256": {
+        "tests/test_player_scenarios.py": "e0d5f804c07ea5220dfd760b57bc1ae5901639288c80e0447d1b0175e44c17b9"
+      },
+      "cases": {
+        "test_player_scenario[lobby-lobby-None]": {
+          "topology": "lobby",
+          "durationSeconds": 6.276,
+          "exitedProcesses": 3,
+          "removedContainers": 4,
+          "environmentSHA256": "e5ab8ded32e4163c3bbb2ddd1e6ad419d25992a183fe4a396a6b2079e827bc40",
+          "observationsSHA256": "642f4bf97c2b50569d857e9e65c142e9d7c00dc48fa05dc7045daeca02313ef7",
+          "observed": {
+            "scenario": "lobby",
+            "new": [
+              "HTTP Login",
+              "AccountReady",
+              "CreateRole",
+              "Role Ready",
+              "Bag_Get",
+              "Rank_GetServerRank",
+              "System_SubscribeNotify",
+              "System_PublishNotify",
+              "System_Ping",
+              "Notify→Pong",
+              "Ack sent"
+            ],
+            "existing": [
+              "HTTP Login",
+              "AccountReady",
+              "Role Ready",
+              "Bag_Get",
+              "Rank_GetServerRank",
+              "System_SubscribeNotify",
+              "System_PublishNotify",
+              "System_Ping",
+              "Notify→Pong",
+              "Ack sent"
+            ],
+            "environmentRunId": "809c23e60b0f465d821e0fc7913efe09"
+          }
+        },
+        "test_player_scenario[lobby-replay-None]": {
+          "topology": "lobby",
+          "durationSeconds": 5.949,
+          "exitedProcesses": 3,
+          "removedContainers": 4,
+          "environmentSHA256": "82f205603fe0ec5f22171122100a4060943cccfff61546a42717124ed4132cc0",
+          "observationsSHA256": "a8e3a58e22fb2722e03bbe16035c3d8d2b7061726dc33d6166288dd019c50b33",
+          "observed": {
+            "scenario": "replay",
+            "new": [
+              "HTTP Login",
+              "AccountReady",
+              "CreateRole",
+              "Role Ready",
+              "Bag_Get",
+              "Rank_GetServerRank",
+              "System_SubscribeNotify",
+              "System_PublishNotify",
+              "System_Ping",
+              "Notify→Pong",
+              "Ack sent",
+              "physical disconnect",
+              "3 offline notifications accepted",
+              "same SID replay after last Ack",
+              "post-restore Pong",
+              "replay Ack sent"
+            ],
+            "environmentRunId": "2c15e41c7bff4e609e4a303229989382"
+          }
+        },
+        "test_player_scenario[battle-battle-None]": {
+          "topology": "battle",
+          "durationSeconds": 8.749,
+          "exitedProcesses": 4,
+          "removedContainers": 4,
+          "environmentSHA256": "92f6c511478457c2fb0bd5f498b695d52b36e8fd30ae30fe7cbbedfad1a422a7",
+          "observationsSHA256": "fb0219a5410c4f56186128c7c0ba25a3f067972ce152bf9f110abda9952e25b4",
+          "observed": {
+            "scenario": "battle",
+            "new": [
+              "HTTP Login",
+              "AccountReady",
+              "CreateRole",
+              "Role Ready",
+              "Role actor creates room",
+              "KCP Connect during preparation",
+              "owner starts fight + calibration",
+              "probe networkRTT=18189us serverDwell=24us",
+              "frame lag and live watermark permit input",
+              "input confirmed in PVP_Frames",
+              "cached room credential + KCP Resume + recalibration",
+              "probe networkRTT=21424us serverDwell=28us",
+              "frame lag and live watermark permit input",
+              "input confirmed in PVP_Frames",
+              "Leave response before local close",
+              "lobby SID unchanged + Ack sent"
+            ],
+            "environmentRunId": "f755de451274452aa1a30e12193a4ada"
+          }
+        },
+        "test_player_scenario[battle-battle-pair-map_team3]": {
+          "topology": "battle",
+          "durationSeconds": 25.103,
+          "exitedProcesses": 4,
+          "removedContainers": 4,
+          "environmentSHA256": "bbea4da3865cc9527358f6ea65a24f94c7f854505165068ddafb5f35ae9bf881",
+          "observationsSHA256": "4140c31129df89ceebbf5333c427ec1102f6706085f1fbb45eaa29991e57afbf",
+          "observed": {
+            "scenario": "battle-pair",
+            "mapID": 1001,
+            "peerTeam": 2,
+            "new": [
+              "HTTP Login",
+              "AccountReady",
+              "CreateRole",
+              "Role Ready",
+              "create/list/join: owner red, peer selected team",
+              "owner starts early; both receive identical frame payloads",
+              "peer continues beyond 256 frames; owner resumes with original SID",
+              "new login queries current room; cold catchup from E=0 and recalibration",
+              "owner leaves; peer still sends and consumes; both lobby sessions remain usable"
+            ],
+            "environmentRunId": "0b2951b203c544c7bbd19b03e2d1339e"
+          }
+        },
+        "test_player_scenario[battle-battle-pair-map_team4]": {
+          "topology": "battle",
+          "durationSeconds": 26.847,
+          "exitedProcesses": 4,
+          "removedContainers": 4,
+          "environmentSHA256": "97a8d0943e6bcf086b9b4848c93b196fb31d0678d36e4303cd7b15c64d92a47c",
+          "observationsSHA256": "7e46d3171c16bca2708c8e5e6b642003000e1da01fad2c455ec1b76955c06ab0",
+          "observed": {
+            "scenario": "battle-pair",
+            "mapID": 1002,
+            "peerTeam": 1,
+            "new": [
+              "HTTP Login",
+              "AccountReady",
+              "CreateRole",
+              "Role Ready",
+              "create/list/join: owner red, peer selected team",
+              "owner starts early; both receive identical frame payloads",
+              "peer continues beyond 256 frames; owner resumes with original SID",
+              "new login queries current room; cold catchup from E=0 and recalibration",
+              "owner leaves; peer still sends and consumes; both lobby sessions remain usable"
+            ],
+            "environmentRunId": "896cc27a382041e6976f978dcef2495a"
+          }
+        }
+      }
+    },
+    {
+      "run": "r2-lobby-02",
+      "result": "2 passed",
+      "timestamp": "2026-12-12T21:40:47.403303+08:00",
+      "durationSeconds": 17.231,
+      "junitSHA256": "837fb63fe29e5df7f129f580cf53ef6dce1dfc3fba95ed6b7e176a4bae491792",
+      "sha256": {
+        "tests/test_gate_restart.py": "fa936e51bbe92f511a1c8e962ee273f4253b2b27d96bc7d94aea85206092e173",
+        "tests/test_lobby_control.py": "75298bf4f4b58491c4bb1cedd8fbdbaa5453bee5dd7374512b2955421bde6f14"
+      },
+      "cases": {
+        "test_gate_restart[lobby]": {
+          "topology": "lobby",
+          "durationSeconds": 8.114,
+          "exitedProcesses": 4,
+          "removedContainers": 4,
+          "environmentSHA256": "52995d4338c6c1faf91d771a060c6b4a01f65da658740c037ab948f9a3a7f819",
+          "observationsSHA256": "c9301ec3116b5f54a22a4f8cdfd2817cd5f68c154f6b5965d21b162abd448c22",
+          "observed": {
+            "oldNotifyBeforePong": 3,
+            "afterRestart": "disconnected",
+            "online": {
+              "generation": 1,
+              "connected": true,
+              "transportClosed": false,
+              "readyCount": 1,
+              "restoreAttempts": 0,
+              "endedCount": 0,
+              "restoreAck": 0
+            },
+            "closed": {
+              "generation": 1,
+              "connected": false,
+              "transportClosed": true,
+              "readyCount": 1,
+              "restoreAttempts": 0,
+              "endedCount": 0,
+              "restoreAck": 0
+            },
+            "oldRestore": {
+              "generation": 2,
+              "connected": false,
+              "transportClosed": false,
+              "readyCount": 0,
+              "restoreAttempts": 1,
+              "endedCount": 1,
+              "restoreAck": 5
+            },
+            "firstReloginSteps": [
+              "HTTP Login",
+              "AccountReady",
+              "Role Ready",
+              "Bag_Get",
+              "Rank_GetServerRank",
+              "System_SubscribeNotify",
+              "System_PublishNotify",
+              "System_Ping",
+              "Notify→Pong",
+              "Ack sent"
+            ],
+            "roleId": 100000000001,
+            "oldSid": 12,
+            "freshSid": 26,
+            "rolesAfter": [
+              100000000001
+            ],
+            "bag": {
+              "items": {}
+            },
+            "freshNotifyBeforePong": 3,
+            "environmentRunId": "78a7d3421f564b08831770d455b23cfd"
+          }
+        },
+        "test_lobby_control[lobby]": {
+          "topology": "lobby",
+          "durationSeconds": 9.015,
+          "exitedProcesses": 3,
+          "removedContainers": 4,
+          "environmentSHA256": "4d93e64bc3da0503268f8a46fa36000b9c0542a19b94d776de1127fd915f742a",
+          "observationsSHA256": "c407af9f6682b406d0ed9558dc492ef2f878fb2e8351bbf9a6ee2ff00ba9f096",
+          "observed": {
+            "roles": [
+              100000000001,
+              100000000002
+            ],
+            "originalSid": 14,
+            "restoredSid": 14,
+            "beforeAck": 6,
+            "ack": 10,
+            "replay": [
+              7,
+              8,
+              9
+            ],
+            "environmentRunId": "645a7ffe985b4061a7d9b558a291ab32"
+          }
+        }
+      }
+    }
+  ],
+  "distinctCases": 9,
+  "exitedProcesses": 43,
+  "removedContainers": 44,
+  "originalContainerSetUnchanged": true
+}

@@ -1,0 +1,493 @@
+{
+  "case": "r2-merge",
+  "platform": "darwin/amd64",
+  "baseManifest": "manifests/r2-base-darwin-amd64.json",
+  "manifest": "manifests/r2-merge-darwin-amd64.json",
+  "manifestSHA256": "09096d62f8981d2565ec4a22a39f4b34d2b2b1ea36fcf9d181f7c8f6af9d9a18",
+  "serverBinarySHA256": "8adc715bb6e89ba9546c3494573497949840ae50988f3e4074c4e8cf7cf5bfad",
+  "txe2e": {
+    "commit": "a12adfc387ca9e2c354ec43c9f67db2279a8bf88",
+    "dirty": true
+  },
+  "dockerServer": "29.6.1",
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15"
+  },
+  "sha256": {
+    "conftest.py": "2ce2eaf30b764f005ff7accbc4935d8ad88b62e39ee675428fe3128872fac761",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "tools/player.py": "1311d5113d3907868e3982821a0df6c3d1fa8710743af9a670e9e99b2895b6b7",
+    "topologies/merge.json": "44de4c84199d10ad940979acd8c2e8874dd9c8307c72aba91b2e995f20f10a0d"
+  },
+  "runs": [
+    {
+      "run": "r2-wiring-01",
+      "environmentRunId": "e32692c6c5f541a88aefe73369444c16",
+      "selector": "tests/test_merge_wiring.py::test_merge_wiring[merge]",
+      "sourceSHA256": "3c20ce9f05bbe691600b615568ff4856fe342f8418f62463179f514c4607d03c",
+      "result": "failed",
+      "timestamp": "2026-12-12T21:15:38.292599+08:00",
+      "durationSeconds": 6.682,
+      "junitSHA256": "3deb7f65e406a15992af43f9a47684dc827c45079bca8056ba7e25ef2edfefa4",
+      "environmentSHA256": "741e0d85c2660cabc05756fe28f570e099117983a6b73aedf7c2d9ade2c8d695",
+      "observationsSHA256": "2128537c0536f37608f94969127836394dce732b96b26e676010bfd53f38d924",
+      "normalExits": 5,
+      "stoppedContainers": 4,
+      "failure": "Login 按配置返回 [1001, 1, 2]，断言误要求 [1, 2, 1001] 的顺序。保留返回值，按排序后的完整 ID 逐端核对。"
+    },
+    {
+      "run": "r2-wiring-02",
+      "environmentRunId": "940c876e40e641908386f0cde1267543",
+      "selector": "tests/test_merge_wiring.py::test_merge_wiring[merge]",
+      "sourceSHA256": "e490a3909f172edf8e914cc6cc9c6ab347651dc2b3916a28b01bdeeeefca721f",
+      "result": "passed",
+      "timestamp": "2026-12-12T21:16:33.993596+08:00",
+      "durationSeconds": 6.586,
+      "junitSHA256": "b38341436ae895fb223a0c695078d7c0df334b176fc517add92b6821976050ac",
+      "environmentSHA256": "e1412681838b7c742aaa57f88134f2b2d15c3b3747e012c94c2765596c182f75",
+      "observationsSHA256": "06c0bec5e53f9b6e190e59a5eafbabc5d02fdb70ef2b0d763081005c9a277c52",
+      "normalExits": 5,
+      "stoppedContainers": 4,
+      "observed": {
+        "servers": {
+          "loginChecks": [
+            {
+              "url": "http://127.0.0.1:60884",
+              "serverIDs": [
+                1001,
+                1,
+                2
+              ]
+            },
+            {
+              "url": "http://127.0.0.1:60886",
+              "serverIDs": [
+                1001,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "configSnapshot": {
+          "sha256": "2737c18925a6dda3e3b9d25e46032e0e5fc18250561137915f89fdf053f78156",
+          "sourceArchiveSHA256": "63483ab328e730d02d9ef3d46fed0c59d4488b25a187d4b8816a7e616ff9c35c",
+          "version": "301392f7fbcc099a15dd66324f0db7062856e688243616907acdc6d5e757443e"
+        },
+        "directory": {
+          "id": 1
+        },
+        "wiring": {
+          "locatorDB": 14,
+          "locatorEndpoint": "127.0.0.1:60887",
+          "locatorPrefix": "/clusterctl/940c876e40e641908386f0cde1267543/due",
+          "mongoDatabase": "clusterctl",
+          "mongoDatabases": {
+            "main": "clusterctl",
+            "role": "clusterctl",
+            "user": "clusterctl"
+          },
+          "mongoEndpoints": {
+            "main": "127.0.0.1:60889",
+            "role": "127.0.0.1:60889",
+            "user": "127.0.0.1:60889"
+          },
+          "mongoMergePresent": false,
+          "mongoRolePresent": false,
+          "mongoUserPresent": false,
+          "nid": "",
+          "probeID": 1,
+          "redisDB": 14,
+          "redisEndpoint": "127.0.0.1:60887",
+          "redisRolePresent": false
+        },
+        "exits": {
+          "login-b": 0,
+          "login-a": 0,
+          "gate-b": 0,
+          "gate-a": 0,
+          "game": 0
+        }
+      }
+    },
+    {
+      "run": "r2-merge-01",
+      "environmentRunId": "5ac8b9761b8f4d5f8a74c44a1ccd0f66",
+      "selector": "tests/test_merge_continuity.py::test_merge_continuity[merge]",
+      "sourceSHA256": "26663bfc6f8a6402daf54395c4dc513c4b093fc69982dfd24842204909cd39c5",
+      "result": "passed",
+      "timestamp": "2026-12-12T21:17:36.103198+08:00",
+      "durationSeconds": 658.022,
+      "junitSHA256": "71baac145abed1ca81ec1194fd9b88aeaeff1df29070007d24c7a638e968280e",
+      "environmentSHA256": "cea356a4ead789028ea287d8f36a2d3ebd079156ce30d722787167ca26b1fa34",
+      "observationsSHA256": "d919ad5deb064275057687deddb75062ff7b22f9d58ab895203fc64ba7c5f65e",
+      "normalExits": 6,
+      "stoppedContainers": 4,
+      "observed": {
+        "published": {
+          "id": 1,
+          "revision": 1,
+          "nodes": [
+            {
+              "sourceServerID": 2,
+              "targetServerID": 1,
+              "effectiveAt": 1797081506332
+            }
+          ]
+        },
+        "phases": {
+          "before": {
+            "phase": "before",
+            "at": 1797081460949,
+            "roles": [
+              {
+                "roleID": 100000000001,
+                "sessionID": 17,
+                "accountID": 300000000001,
+                "originServerID": 1,
+                "instanceID": "txgame-test-615ff3c7-8334-4766-beca-e8628403cff5",
+                "level": 2
+              },
+              {
+                "roleID": 100000000002,
+                "sessionID": 19,
+                "accountID": 300000000001,
+                "originServerID": 2,
+                "instanceID": "txgame-test-615ff3c7-8334-4766-beca-e8628403cff5",
+                "level": 2
+              }
+            ],
+            "ranks": [
+              {
+                "originServerID": 1,
+                "serverID": 1,
+                "ids": [
+                  100000000001
+                ]
+              },
+              {
+                "originServerID": 2,
+                "serverID": 2,
+                "ids": [
+                  100000000002
+                ]
+              }
+            ],
+            "loginChecks": [
+              {
+                "url": "http://127.0.0.1:60986",
+                "serverIDs": [
+                  1001,
+                  1,
+                  2
+                ],
+                "crossOriginAllowed": false
+              },
+              {
+                "url": "http://127.0.0.1:60988",
+                "serverIDs": [
+                  1001,
+                  1,
+                  2
+                ],
+                "crossOriginAllowed": false
+              }
+            ],
+            "clientExitCode": 0
+          },
+          "pending": {
+            "phase": "pending",
+            "at": 1797081462488,
+            "roles": [
+              {
+                "roleID": 100000000001,
+                "sessionID": 25,
+                "accountID": 300000000001,
+                "originServerID": 1,
+                "instanceID": "txgame-test-615ff3c7-8334-4766-beca-e8628403cff5",
+                "level": 3
+              },
+              {
+                "roleID": 100000000002,
+                "sessionID": 27,
+                "accountID": 300000000001,
+                "originServerID": 2,
+                "instanceID": "txgame-test-615ff3c7-8334-4766-beca-e8628403cff5",
+                "level": 3
+              }
+            ],
+            "ranks": [
+              {
+                "originServerID": 1,
+                "serverID": 1,
+                "ids": [
+                  100000000001
+                ]
+              },
+              {
+                "originServerID": 2,
+                "serverID": 2,
+                "ids": [
+                  100000000002
+                ]
+              }
+            ],
+            "loginChecks": [
+              {
+                "url": "http://127.0.0.1:60986",
+                "serverIDs": [
+                  1001,
+                  1,
+                  2
+                ],
+                "crossOriginAllowed": false
+              },
+              {
+                "url": "http://127.0.0.1:60988",
+                "serverIDs": [
+                  1001,
+                  1,
+                  2
+                ],
+                "crossOriginAllowed": false
+              }
+            ],
+            "clientExitCode": 0
+          },
+          "online": {
+            "phase": "online",
+            "at": 1797081462664,
+            "roles": [
+              {
+                "roleID": 100000000001,
+                "sessionID": 33,
+                "accountID": 300000000001,
+                "originServerID": 1,
+                "instanceID": "txgame-test-615ff3c7-8334-4766-beca-e8628403cff5",
+                "level": 5
+              },
+              {
+                "roleID": 100000000002,
+                "sessionID": 35,
+                "accountID": 300000000001,
+                "originServerID": 2,
+                "instanceID": "txgame-test-615ff3c7-8334-4766-beca-e8628403cff5",
+                "level": 5
+              }
+            ],
+            "ranks": [
+              {
+                "originServerID": 1,
+                "serverID": 1,
+                "ids": [
+                  100000000001,
+                  100000000002
+                ]
+              },
+              {
+                "originServerID": 2,
+                "serverID": 1,
+                "ids": [
+                  100000000001,
+                  100000000002
+                ]
+              }
+            ],
+            "loginChecks": [
+              {
+                "url": "http://127.0.0.1:60986",
+                "serverIDs": [
+                  1001,
+                  1,
+                  2
+                ],
+                "crossOriginAllowed": true
+              },
+              {
+                "url": "http://127.0.0.1:60988",
+                "serverIDs": [
+                  1001,
+                  1,
+                  2
+                ],
+                "crossOriginAllowed": true
+              }
+            ],
+            "online": {
+              "sameConnections": true,
+              "generations": [
+                1,
+                2
+              ],
+              "effectiveAt": 1797081506332,
+              "requestsBeforeBoundary": 406,
+              "observedAt": 1797081507548
+            },
+            "clientExitCode": 0
+          },
+          "restored": {
+            "phase": "restored",
+            "at": 1797082111949,
+            "roles": [
+              {
+                "roleID": 100000000001,
+                "sessionID": 52,
+                "accountID": 300000000001,
+                "originServerID": 1,
+                "instanceID": "txgame-test-e9f972ec-d6d5-4e7f-82e9-bca3cfddca14",
+                "level": 5
+              },
+              {
+                "roleID": 100000000002,
+                "sessionID": 54,
+                "accountID": 300000000001,
+                "originServerID": 2,
+                "instanceID": "txgame-test-e9f972ec-d6d5-4e7f-82e9-bca3cfddca14",
+                "level": 5
+              }
+            ],
+            "ranks": [
+              {
+                "originServerID": 1,
+                "serverID": 1,
+                "ids": [
+                  100000000001,
+                  100000000002
+                ]
+              },
+              {
+                "originServerID": 2,
+                "serverID": 1,
+                "ids": [
+                  100000000001,
+                  100000000002
+                ]
+              }
+            ],
+            "loginChecks": [
+              {
+                "url": "http://127.0.0.1:60986",
+                "serverIDs": [
+                  1001,
+                  1,
+                  2
+                ],
+                "crossOriginAllowed": true
+              },
+              {
+                "url": "http://127.0.0.1:60988",
+                "serverIDs": [
+                  1001,
+                  1,
+                  2
+                ],
+                "crossOriginAllowed": true
+              }
+            ],
+            "clientExitCode": 0
+          }
+        },
+        "storageProbeSeconds": 604.061,
+        "beforeRestart": {
+          "roles": [
+            {
+              "fusionRedisLevel": 5,
+              "mongoLevel": 5,
+              "mongoOriginServerID": 1,
+              "mongoRolePresent": true,
+              "originServerID": 1,
+              "roleId": 100000000001
+            },
+            {
+              "fusionRedisLevel": 5,
+              "mongoLevel": 5,
+              "mongoOriginServerID": 2,
+              "mongoRolePresent": true,
+              "originServerID": 2,
+              "roleId": 100000000002
+            }
+          ],
+          "merge": {
+            "id": 1,
+            "revision": 1,
+            "nodes": [
+              {
+                "sourceServerID": 2,
+                "targetServerID": 1,
+                "effectiveAt": 1797081506332
+              }
+            ]
+          }
+        },
+        "afterRestart": {
+          "roles": [
+            {
+              "fusionRedisLevel": 5,
+              "mongoLevel": 5,
+              "mongoOriginServerID": 1,
+              "mongoRolePresent": true,
+              "originServerID": 1,
+              "roleId": 100000000001
+            },
+            {
+              "fusionRedisLevel": 5,
+              "mongoLevel": 5,
+              "mongoOriginServerID": 2,
+              "mongoRolePresent": true,
+              "originServerID": 2,
+              "roleId": 100000000002
+            }
+          ],
+          "merge": {
+            "id": 1,
+            "revision": 1,
+            "nodes": [
+              {
+                "sourceServerID": 2,
+                "targetServerID": 1,
+                "effectiveAt": 1797081506332
+              }
+            ]
+          }
+        },
+        "initialOwners": [
+          {
+            "nid": "txgame-test-615ff3c7-8334-4766-beca-e8628403cff5.Z2FtZQ",
+            "roleID": 100000000001
+          },
+          {
+            "nid": "txgame-test-615ff3c7-8334-4766-beca-e8628403cff5.Z2FtZQ",
+            "roleID": 100000000002
+          }
+        ],
+        "restoredOwners": [
+          {
+            "nid": "txgame-test-e9f972ec-d6d5-4e7f-82e9-bca3cfddca14.Z2FtZQ",
+            "roleID": 100000000001
+          },
+          {
+            "nid": "txgame-test-e9f972ec-d6d5-4e7f-82e9-bca3cfddca14.Z2FtZQ",
+            "roleID": 100000000002
+          }
+        ],
+        "gameRestart": {
+          "old": {
+            "nid": "txgame-test-615ff3c7-8334-4766-beca-e8628403cff5.Z2FtZQ",
+            "instanceId": "txgame-test-615ff3c7-8334-4766-beca-e8628403cff5",
+            "endpoint": "127.0.0.1:60978"
+          },
+          "new": {
+            "nid": "txgame-test-e9f972ec-d6d5-4e7f-82e9-bca3cfddca14.Z2FtZQ",
+            "instanceId": "txgame-test-e9f972ec-d6d5-4e7f-82e9-bca3cfddca14",
+            "endpoint": "127.0.0.1:60978"
+          }
+        },
+        "unchangedOtherMembers": 4,
+        "finalMembers": []
+      }
+    }
+  ]
+}

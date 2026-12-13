@@ -1,0 +1,9 @@
+{
+  "identityFile": "/absolute/path/to/ssh-key",
+  "hosts": [
+    {"id": "bot-a", "role": "bot", "ssh": "user@BOT_PUBLIC_IP", "privateIP": "10.0.0.1", "procs": 4, "shards": ["client-a"]},
+    {"id": "gate", "role": "gate", "ssh": "user@GATE_PUBLIC_IP", "privateIP": "10.0.0.2", "procs": 6},
+    {"id": "game", "role": "game", "ssh": "user@GAME_PUBLIC_IP", "privateIP": "10.0.0.3", "procs": 6},
+    {"id": "deps", "role": "deps", "ssh": "user@DEPS_PUBLIC_IP", "privateIP": "10.0.0.4"}
+  ]
+}

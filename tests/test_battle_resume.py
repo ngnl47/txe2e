@@ -2,6 +2,7 @@
 import time
 
 import pytest
+from tools.player_checks import wait_no_current
 
 
 @pytest.mark.parametrize("environment", ["battle"], indirect=True)
@@ -103,11 +104,6 @@ def test_battle_resume(environment):
     rejected = battle("input", args={"moveX": 1, "commands": [11]}, error="operation_failed")
     pong = bot.request("player.call", **who, command="System_Ping", args={"probeID": 32})
     assert pong["probeID"] == 32
-    deadline = time.monotonic() + 5
-    while True:
-        current = bot.request("player.call", **who, command="FightRoom_Current", deadline=deadline)
-        if current["status"] == "none":
-            break
-        time.sleep(0.1)
+    current = wait_no_current(lambda end: bot.request("player.call", **who, command="FightRoom_Current", deadline=end))
     observed.update(originalSid=login["sessionId"], restoredSid=sid, afterLeave=rejected,
                     probeID=pong["probeID"], current=current["status"])

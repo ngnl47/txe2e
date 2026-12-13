@@ -1,6 +1,8 @@
 """对消费进度、阶段时限及最终通知的公开断言。"""
 import time
 
+from tools.player import until
+
 
 def require(condition, message):
     if not condition:
@@ -44,15 +46,8 @@ def check_automatic_start(prepared, started):
 
 
 def wait_no_current(read):
-    # 退出关联由房间低频 Tick 清理；只观察 Current，不重投 Create/Leave。
-    deadline = time.monotonic() + 5
-    while True:
-        require(time.monotonic() < deadline, "房间关联未在有限等待内清理")
-        current = read(deadline)
-        require(time.monotonic() < deadline, "房间关联结果超出清理等待期限")
-        if current["status"] == "none":
-            return
-        time.sleep(min(0.1, deadline - time.monotonic()))
+    # 只观察 Current，不重投 Create/Leave。
+    return until(read, lambda current: current["status"] == "none", deadline=time.monotonic() + 5, interval=.1)
 
 
 def check_failure(result):
@@ -74,3 +69,44 @@ def battle_step(send, wait, deadline, op, player, **fields):
     result = wait(send(op, player, **fields), ok=None, deadline=deadline)
     require(time.monotonic() < deadline, f"整轮追帧超时，已返回 {op}")
     return result
+
+
+def consume_battle_batch(bot, player, deadline, progress, role_id, expected=None):
+    """先读连续帧，遇到缺口才补取。读帧和确认的失败交给场景判断是否正在排水。"""
+    def step(op, **fields):
+        return battle_step(bot.send, bot.wait, deadline, op, player, **fields)
+
+    def check_stream(data):
+        require(all(data[k] == progress[k] for k in ("roomId", "timelineId", "generation")),
+                "房间、时间线或连接代次变化")
+
+    result = step("battle.frames")
+    if not result["ok"] and result["error"]["code"] == "frame_gap":
+        gap = step("battle.catchup")
+        require(gap["ok"], f"补帧失败：{gap.get('error')}")
+        check_stream(gap["data"])
+        result = step("battle.frames")
+    if not result["ok"]:
+        return result, False
+    batch = result["data"]
+    check_stream(batch)
+    last, found = check_frames(batch, progress["roomId"], role_id, progress["executedFrame"], expected)
+    require(last > progress["executedFrame"], "未读到连续帧")
+    confirmed = step("battle.confirm", args={"generation": batch["generation"], "executedFrame": last})
+    if confirmed["ok"]:
+        state = confirmed["data"]
+        check_stream(state)
+        require(state["receivedFrame"] >= state["executedFrame"] == last, "执行确认与本批末帧不符")
+    return confirmed, found
+
+
+def catch_up_entry(bot, player, room_id, role_id, deadline):
+    progress = bot.request("battle.status", player=player, deadline=deadline)
+    require(progress["roomId"] == room_id and progress["timelineId"], "入房时间线不符")
+    target = progress["recoveryFrame"]
+    require(target > 0, "预期在开战后接入")
+    while progress["executedFrame"] < target or progress["receivedFrame"] < progress["sealedFrame"]:
+        result, _ = consume_battle_batch(bot, player, deadline, progress, role_id)
+        require(result["ok"], f"入房追帧失败：{result.get('error')}")
+        progress = result["data"]
+    return progress

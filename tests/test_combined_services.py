@@ -5,7 +5,8 @@ import time
 from urllib.parse import urlsplit
 
 import pytest
-from tools.ws_observer import observer_command
+from tools.lobby import fight, mailbox, pair
+from tools.player import claim
 
 
 def persisted_roles(ready, expected):
@@ -39,19 +40,33 @@ def business_registry(records, owners):
 
 @pytest.mark.parametrize("cluster,order", [("game-pvp", ["game", "pvp"]), ("pvp-game", ["pvp", "game"])],
                          indirect=["cluster"])
-def test_combined_services(cluster, inputs, order):
+def test_combined_services(cluster, bot, order):
     ctl, ready, observed, work = cluster
     host = ready["nodes"]["host"]
     assert host["service"] == order and sorted(host["registeredServices"]) == ["game", "pvp"]
     nodes, meshes = business_registry(ready["dueMembers"], dict(game=host, pvp=host))
     observed.update(host=host, nodes=nodes, meshes=meshes)
-    command, env = observer_command(inputs, ready, work, "package")
     managed = order[0] == "game"
-    env["TXCLIENT_VERIFY_MANAGED_DATA"] = "1" if managed else "0"
-    with (work / "observer.log").open("w") as log:
-        subprocess.run(command, cwd=work, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=90, check=True)
-    client = observed["client"] = json.loads((work / "package-result.json").read_text())
-    assert client["status"] == "passed" and len({r["roomID"] for r in client["rooms"]}) == 2
+    players, ids = pair(bot, ready["nodes"])
+    client = observed["client"] = dict(**ids, managedRoles=[], managedRanks=[], rooms=[], final={})
+    for side, player in players.items():
+        gate = ready["nodes"]["gate-" + side]
+        if managed:
+            before, reply = claim(player)
+            assert not before and len(reply["items"]) == 1
+            level = player.call("Role_AdvanceLevel", expectedLevel=0)["level"]
+            rank = player.call("Rank_GetServerRank")
+            mine = rank["myRank"]
+            assert mine["roleId"] == player.role and mine["score"] == level == 1
+            assert mine["rank"] > 0 and [r for r in rank["list"] if r["roleId"] == player.role] == [mine]
+            client["managedRanks"].append(rank)
+            client["managedRoles"].append(dict(roleID=player.role, originServerID=1001, level=level, items=reply["items"]))
+            player.op("ack")
+            mailbox(gate, 1)
+        client["rooms"].append(fight(player))
+        player.op("logout")
+        client["final"][side] = mailbox(gate, 0)
+    assert len({r["roomID"] for r in client["rooms"]}) == 2
     for side in ("a", "b"):
         gate = ready["nodes"]["gate-" + side]
         assert (client[side]["gate"], client[side]["endpoint"], client[side]["gameOwner"]) == (

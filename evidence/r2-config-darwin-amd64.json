@@ -1,0 +1,254 @@
+{
+  "case": "r2-config",
+  "platform": "darwin/amd64",
+  "baseManifest": "manifests/r2-base-darwin-amd64.json",
+  "manifest": "manifests/r2-config-darwin-amd64.json",
+  "manifestSHA256": "fa00275a340bb287775da5c132fd27fecb041331a3885a03215e2794d39f7153",
+  "serverBinarySHA256": "8adc715bb6e89ba9546c3494573497949840ae50988f3e4074c4e8cf7cf5bfad",
+  "txe2e": {
+    "commit": "a12adfc387ca9e2c354ec43c9f67db2279a8bf88",
+    "dirty": true
+  },
+  "dockerServer": "29.6.1",
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15"
+  },
+  "sha256": {
+    "conftest.py": "2ce2eaf30b764f005ff7accbc4935d8ad88b62e39ee675428fe3128872fac761",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "tools/player.py": "1311d5113d3907868e3982821a0df6c3d1fa8710743af9a670e9e99b2895b6b7",
+    "topologies/config-rollout.json": "e4b114bdb9d34a09c9be632e6eaa18f3a4b44af10037a6f902a03466226e7673"
+  },
+  "runs": [
+    {
+      "run": "r2-config-01",
+      "environmentRunId": "a81946fbb02846e89f48f6394ac0ee1d",
+      "selector": "tests/test_config_rollout.py::test_config_rollout[rollout_environment0]",
+      "sourceSHA256": "9d58c1fdfc4de9a61f7e5ef138a6b3cccc0e95dcc3883c73adfdedcb33fc3f15",
+      "result": "passed",
+      "timestamp": "2026-12-12T21:15:10.843927+08:00",
+      "durationSeconds": 8.473,
+      "junitSHA256": "64d2ec96afd5ce6668aafc2ae43be53e46f33edc4fea13c17fbe3b92666d5b89",
+      "environmentSHA256": "6f3fe803b5300d3c4cf5b6a617ecd296cc949b4936b2d2061491cc906741e892",
+      "observationsSHA256": "c26eaaef36732bf9ea97f2dfe05cee2128ffef3107d60360b7519f9090f31097",
+      "normalExits": 8,
+      "stoppedContainers": 4,
+      "observed": {
+        "initialOwner": "game-a",
+        "accountID": 300000000001,
+        "roleID": 100000000001,
+        "rejectedCandidates": {
+          "missing-file": {
+            "exitCode": 1,
+            "reason": "item_tbbase.json: no such file or directory",
+            "logSHA256": "8908a8883e30478a0509f70df833de63c0ce583cece7589f3315424e75ed3996"
+          },
+          "wrong-schema": {
+            "exitCode": 1,
+            "reason": "config schema version mismatch: data=incompatible-test-schema",
+            "logSHA256": "4ce9c9473babbf556b955fae7a497cb8d20e930e7c6a003663218af79cbe9227"
+          }
+        },
+        "finalBag": {
+          "1": 6,
+          "2": 3
+        },
+        "rewardIDs": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "run": "r2-config-02",
+      "environmentRunId": "5a1442a605d2451b8b286091284d80ad",
+      "selector": "tests/test_config_rollout.py::test_config_rollout[rollout_environment0]",
+      "sourceSHA256": "431de5bd6e831286fb71fae9e8cce7be9f16861d782f0673a1fbe9e70c4dd850",
+      "result": "passed",
+      "timestamp": "2026-12-12T21:20:12.206181+08:00",
+      "durationSeconds": 8.599,
+      "junitSHA256": "39abf02afe7bafd8001bcc0bd5c87cb2a6b4c188318587904cbd3aa2bd03df49",
+      "environmentSHA256": "8dc84b1b222378c73f22e15fda88f647ab2baea25061e3bf7fe4ad3f508cb43d",
+      "observationsSHA256": "b1e977d166aeceaaec6425b38d7085f2db3b255ab9780e0f5ca82fe87d1db4fd",
+      "normalExits": 8,
+      "stoppedContainers": 4,
+      "observed": {
+        "initialOwner": "game-b",
+        "accountID": 300000000001,
+        "roleID": 100000000001,
+        "rejectedCandidates": {
+          "missing-file": {
+            "exitCode": 1,
+            "reason": "item_tbbase.json: no such file or directory",
+            "logSHA256": "aa2bb422ec8eec57a481d1f3a9148cbe01dd63148d7ff7f4c4f0752f32335c7d"
+          },
+          "wrong-schema": {
+            "exitCode": 1,
+            "reason": "config schema version mismatch: data=incompatible-test-schema",
+            "logSHA256": "88bba25fdc521dd6d0f4852a15b1936a397225e898096d6e0d28f6a4dc9bfd27"
+          }
+        },
+        "finalBag": {
+          "1": 6,
+          "2": 3
+        },
+        "publishedSHA256": [
+          "48b26ec2e2c9be1f61e5df9f1869362e08edda27a31dfdf468b53168056c1128",
+          "8865b5ca4d631d05aa15094f053544b223fd31135d097006caea897e61deb352"
+        ],
+        "stages": [
+          {
+            "phase": "initial-a",
+            "gameOwner": "txgame-test-a86b3a5e-86f5-40bc-aea6-b9f9eac7cebb",
+            "liveGames": 2,
+            "sessionID": 16,
+            "rewardID": 1,
+            "after": {
+              "1": 1
+            }
+          },
+          {
+            "phase": "published-b-before-restart",
+            "gameOwner": "txgame-test-a86b3a5e-86f5-40bc-aea6-b9f9eac7cebb",
+            "liveGames": 2,
+            "sessionID": 18,
+            "rewardID": 1,
+            "after": {
+              "1": 2
+            }
+          },
+          {
+            "phase": "b-old-survivor",
+            "gameOwner": "txgame-test-e9ebb296-6fa1-4e78-95b2-c9f104cd96b4",
+            "liveGames": 1,
+            "sessionID": 27,
+            "rewardID": 1,
+            "after": {
+              "1": 3
+            }
+          },
+          {
+            "phase": "b-new-survivor",
+            "gameOwner": "txgame-test-e3cff37e-13cf-4ea0-82b7-8b08926b0c86",
+            "liveGames": 1,
+            "sessionID": 40,
+            "rewardID": 2,
+            "after": {
+              "1": 3,
+              "2": 1
+            }
+          },
+          {
+            "phase": "published-a-before-restart",
+            "gameOwner": "txgame-test-e3cff37e-13cf-4ea0-82b7-8b08926b0c86",
+            "liveGames": 2,
+            "sessionID": 46,
+            "rewardID": 2,
+            "after": {
+              "1": 3,
+              "2": 2
+            }
+          },
+          {
+            "phase": "a-old-survivor",
+            "gameOwner": "txgame-test-0aabd422-93d6-4eee-b003-0283812c648f",
+            "liveGames": 1,
+            "sessionID": 55,
+            "rewardID": 2,
+            "after": {
+              "1": 3,
+              "2": 3
+            }
+          },
+          {
+            "phase": "a-new-survivor",
+            "gameOwner": "txgame-test-9cabedcc-6cb1-47c3-84d9-d9f0fa4094b5",
+            "liveGames": 1,
+            "sessionID": 68,
+            "rewardID": 1,
+            "after": {
+              "1": 4,
+              "2": 3
+            }
+          },
+          {
+            "phase": "missing-file-old-service",
+            "gameOwner": "txgame-test-9cabedcc-6cb1-47c3-84d9-d9f0fa4094b5",
+            "liveGames": 2,
+            "sessionID": 74,
+            "rewardID": 1,
+            "after": {
+              "1": 5,
+              "2": 3
+            }
+          },
+          {
+            "phase": "wrong-schema-old-service",
+            "gameOwner": "txgame-test-9cabedcc-6cb1-47c3-84d9-d9f0fa4094b5",
+            "liveGames": 2,
+            "sessionID": 76,
+            "rewardID": 1,
+            "after": {
+              "1": 6,
+              "2": 3
+            }
+          }
+        ],
+        "gameProcesses": [
+          {
+            "node": "game-a",
+            "instanceId": "txgame-test-e9ebb296-6fa1-4e78-95b2-c9f104cd96b4",
+            "nid": "txgame-test-e9ebb296-6fa1-4e78-95b2-c9f104cd96b4.Z2FtZQ",
+            "endpoint": "127.0.0.1:61164",
+            "exitCode": 0
+          },
+          {
+            "node": "game-b",
+            "instanceId": "txgame-test-a86b3a5e-86f5-40bc-aea6-b9f9eac7cebb",
+            "nid": "txgame-test-a86b3a5e-86f5-40bc-aea6-b9f9eac7cebb.Z2FtZQ",
+            "endpoint": "127.0.0.1:61165",
+            "exitCode": 0
+          },
+          {
+            "node": "game-b",
+            "instanceId": "txgame-test-e3cff37e-13cf-4ea0-82b7-8b08926b0c86",
+            "nid": "txgame-test-e3cff37e-13cf-4ea0-82b7-8b08926b0c86.Z2FtZQ",
+            "endpoint": "127.0.0.1:61165",
+            "exitCode": 0
+          },
+          {
+            "node": "game-a",
+            "instanceId": "txgame-test-0aabd422-93d6-4eee-b003-0283812c648f",
+            "nid": "txgame-test-0aabd422-93d6-4eee-b003-0283812c648f.Z2FtZQ",
+            "endpoint": "127.0.0.1:61164",
+            "exitCode": 0
+          },
+          {
+            "node": "game-b",
+            "instanceId": "txgame-test-9cabedcc-6cb1-47c3-84d9-d9f0fa4094b5",
+            "nid": "txgame-test-9cabedcc-6cb1-47c3-84d9-d9f0fa4094b5.Z2FtZQ",
+            "endpoint": "127.0.0.1:61165",
+            "exitCode": 0
+          },
+          {
+            "node": "game-a",
+            "instanceId": "txgame-test-f8da7753-e1b4-4766-9f36-fa7db6009c08",
+            "nid": "txgame-test-f8da7753-e1b4-4766-9f36-fa7db6009c08.Z2FtZQ",
+            "endpoint": "127.0.0.1:61164",
+            "exitCode": 0
+          }
+        ]
+      }
+    }
+  ]
+}

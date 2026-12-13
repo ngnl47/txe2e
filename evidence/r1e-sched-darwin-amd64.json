@@ -1,0 +1,71 @@
+{
+  "case": "r1e-sched",
+  "result": "1 passed",
+  "timestamp": "2026-12-12T18:25:55.846950+08:00",
+  "durationSeconds": "84.100",
+  "manifest": "manifests/r1e-sched-darwin-amd64.json",
+  "sha256": {
+    "conftest.py": "2ce2eaf30b764f005ff7accbc4935d8ad88b62e39ee675428fe3128872fac761",
+    "manifests/r1e-sched-darwin-amd64.json": "0868880b831076ab258636bcf091d5cb47f7bea58e1d16d28224663179bd8995",
+    "tests/test_sched_release.py": "70c3b948c67c094b8f1b82f1eb62dce4a3dfd3e7a085d584c03970107b05b6ab",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "tools/fixtures/sched-a.go.txt": "a9f03301d1874435f12e457247dd952ac8f1c6312fe615939a25e4afb9da9dea",
+    "tools/fixtures/sched-b.go.txt": "5427bc0c08963ba8574a3e053886803fc0fd6835ea51cce036fec69a21dfda5c",
+    "tools/sched.py": "4ce1bafc9c245a1659ba56103a4af671efebcb548793947f8cd9aac8feaec7e1",
+    "topologies/sched.json": "d9439234660540997a9a5298300e089a47fa8bc5c16b13a0742ffdb4f47abbea"
+  },
+  "junitSHA256": "fc8381152bd6c6657ba359836f8aa03b847427fbfdcfe6445fefae0670114397",
+  "dockerServer": "29.6.1",
+  "serverBinarySHA256": {
+    "program.tar.gz": "bc42197ab877dd84fef44bb783818c10d930e74b96f891667eca41b99198e50f",
+    "program-b.tar.gz": "e544d97369203ab76da3ee69034d475b1afa7c829eb2328661c6441727370009"
+  },
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15"
+  },
+  "cases": {
+    "test_sched_release[sched]": {
+      "durationSeconds": 83.875,
+      "exitedProcesses": 4,
+      "removedContainers": 4,
+      "environmentSHA256": "8d51d6131c9d675516b7b86a74a28a6f61c68cc1cac10e9f5c88baa91c1fc54d",
+      "observationsSHA256": "52c9295bb3ca0386d0e405b21b08a090df3c25b864c197b11efd2777bee69879",
+      "observed": {
+        "owners": {
+          "sched": [
+            "txgame-test-16f1b9f4-eee4-44f2-86c6-a1765f4b3540.c2NoZWQ",
+            "txgame-test-c4b76e87-0f56-46b2-a7d6-b42dc24b119c.c2NoZWQ"
+          ],
+          "game": [
+            "txgame-test-6e5f50c3-f52d-442f-9911-18470e9d38ca.Z2FtZQ",
+            "txgame-test-4e4bebc9-4697-4716-82ce-876aa20435f2.Z2FtZQ"
+          ]
+        },
+        "schedExitConfirmed": true,
+        "recover": "done",
+        "cancelled": "cancelled",
+        "targets": {
+          "global": {
+            "before": 1,
+            "attempts": 1,
+            "pendingExecutionID": "ff179c7d6bcf820e19fb2ca6a7dd67bbdffede72ff4f9972f1e66332c1e3c83a",
+            "restoredExecutionID": "ff179c7d6bcf820e19fb2ca6a7dd67bbdffede72ff4f9972f1e66332c1e3c83a",
+            "replaySkipped": true,
+            "finalCount": 4
+          },
+          "1001": {
+            "before": 0,
+            "attempts": 1,
+            "pendingExecutionID": "46652eefc5e7543e8f1ace29820833a02c6a0094b0e128df677b636d28044677",
+            "restoredExecutionID": "46652eefc5e7543e8f1ace29820833a02c6a0094b0e128df677b636d28044677",
+            "replaySkipped": true,
+            "finalCount": 3
+          }
+        }
+      }
+    }
+  }
+}

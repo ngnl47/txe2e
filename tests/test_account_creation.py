@@ -5,6 +5,7 @@ import subprocess
 from urllib.request import Request, urlopen
 
 import pytest
+from tools.player import Player, until
 
 
 def login(login_url, account):
@@ -15,47 +16,54 @@ def login(login_url, account):
 
 
 @pytest.mark.parametrize("cluster", ["lobby"], indirect=True)
-def test_new_account_allocations(cluster):
+def test_new_account_allocations(cluster, bot):
     _, ready, observed, _ = cluster
-    url = ready["nodes"]["login"]["httpUrl"]
     accounts = []
     tickets = set()
     for credential in ("debug:allocation-a", "debug:allocation-b"):
-        session = login(url, credential)
-        assert type(session["accountID"]) is int and session["accountID"] > 0
-        assert session["serverID"] == 1001 and session["roles"] == []
-        ticket = session["ticket"]
+        session = Player(bot, credential.split(":")[1]).ticket(credential)
+        assert session["roles"] == []
+        ticket = session["ticketId"]
         if not isinstance(ticket, str) or not ticket or ticket in tickets:
             pytest.fail("Login 返回空票据或重复票据")
         tickets.add(ticket)
-        accounts.append(session["accountID"])
+        accounts.append(session["accountId"])
     assert accounts[0] != accounts[1]
     observed.update(accountIDs=accounts, distinctTickets=len(tickets), serverID=1001, initialRoleCounts=[0, 0])
 
 
 @pytest.mark.parametrize("cluster", ["account"], indirect=True)
-def test_cross_game_creation_and_gate_takeover(cluster, inputs):
+def test_cross_game_creation_and_gate_takeover(cluster, inputs, bot):
     _, ready, observed, work = cluster
     bundle, root = inputs
     manifest = json.loads((root / "manifest.json").read_text())["artifacts"]
-    for name in ("account-access.mjs", "account-observe"):
-        with (bundle / name).open("rb") as artifact:
-            assert manifest[name]["path"] == name and hashlib.file_digest(artifact, "sha256").hexdigest() == manifest[name]["sha256"]
+    entry = manifest["account-observe"]
+    with (bundle / "account-observe").open("rb") as artifact:
+        assert entry["path"] == "account-observe" and hashlib.file_digest(artifact, "sha256").hexdigest() == entry["sha256"]
     nodes = ready["nodes"]
     games = {n["nid"] for n in nodes.values() if n["service"] == "game"}
     assert len(games) == 2
     observed.update(gameNIDs=sorted(games), attempts=[])
     for attempt in range(1, 17):
         credential = f"debug:creation-{attempt}"
-        raw = subprocess.check_output(["node", bundle / "account-access.mjs", "create",
-                                       nodes["login"]["httpUrl"], credential], cwd=work, timeout=30)
-        created = json.loads(raw)
-        assert created["createRequests"] == created["roleLoginRequests"] == 1
+        p = Player(bot, f"create-{attempt}")
+        p.enter(credential)
+        p.ping()
+        facts = p.obs()
+        assert facts["readyCount"] == facts["createAttempts"] == facts["selectAttempts"] == 1
+        created = dict(accountID=p.access["accountId"], roleID=p.role, sessionID=p.sid,
+                       createRequests=facts["createAttempts"], roleLoginRequests=facts["selectAttempts"])
+        listed = p.ticket(credential)
+        assert listed["accountId"] == created["accountID"]
+        assert [(r["roleID"], r["serverID"]) for r in listed["roles"]] == [(p.role, 1001)]
+        p.op("logout")
+        p.op("release")
+        raw = json.dumps(created).encode()
         snapshot = json.loads(subprocess.check_output([
             bundle / "account-observe", "--redis", ready["redisUrl"], "--locator-prefix", ready["locatorPrefix"],
             "--mongo", ready["mongoUrl"], "--database", ready["mongoDatabase"],
         ], input=raw, cwd=work, timeout=20))
-        observed["attempts"].append(dict(creation=created, snapshot=snapshot))
+        observed["attempts"].append(dict(creation=created, readyCount=facts["readyCount"], snapshot=snapshot))
         assert snapshot["accountID"] == created["accountID"] and snapshot["roleID"] == created["roleID"]
         assert snapshot["originServerID"] == 1001 and snapshot["pendingCount"] == 0
         owners = {snapshot["accountNode"], snapshot["roleNode"]}
@@ -67,25 +75,63 @@ def test_cross_game_creation_and_gate_takeover(cluster, inputs):
 
     login_url = nodes["login"]["httpUrl"]
 
-    owner = login(login_url, credential)
-    assert owner["accountID"] == created["accountID"]
+    player = Player(bot, "owner")
+    owner = player.ticket(credential)
+    assert owner["accountId"] == created["accountID"]
     for _ in range(4):
         gm = login(login_url, "debug:borrower")
-        if gm["gateTarget"]["instanceID"] != owner["gateTarget"]["instanceID"]:
+        if gm["gateTarget"]["instanceID"] != owner["gateId"]:
             break
     else:
         pytest.fail("借号方未取得另一台存活 Gate 的票据")
-    assert gm["accountID"] != owner["accountID"]
+    assert gm["accountID"] != owner["accountId"]
     ticket_input = dict(ticket=gm["ticket"], gate=gm["gateTarget"]["instanceID"],
-                        accountID=owner["accountID"], roleID=created["roleID"])
+                        accountID=owner["accountId"], roleID=created["roleID"])
     tickets = json.loads(subprocess.check_output([bundle / "account-observe", "borrow-tickets"],
                          input=json.dumps(ticket_input).encode(), cwd=work, timeout=10))
-    payload = dict(owner=owner, nonForce=dict(gm, ticket=tickets["nonForce"]), force=dict(gm, ticket=tickets["force"]),
-                   credential=credential, loginURL=login_url, roleID=created["roleID"])
-    result = json.loads(subprocess.check_output(["node", bundle / "account-access.mjs", "borrow"],
-                        input=json.dumps(payload).encode(), cwd=work, timeout=60))
-    assert set(result["gateInstanceIDs"]) == {n["instanceId"] for n in nodes.values() if n["service"] == "gate"}
-    assert len(set(result["sessionIDs"])) == 3
-    assert all(result[key] is True for key in ("nonForceRejected", "forcedTakeover", "oldRecoveryRejected",
-                                              "oldAccountRejected", "gmRestored", "playerReturned", "logoutRejected"))
-    observed["borrow"] = result
+    role = created["roleID"]
+    player.connect()
+    original = player.op("selectRole", roleId=role)
+    assert original["roleId"] == role and original["sessionId"] > 0
+    endpoint = "ws://" + gm["gateTarget"]["endpoints"]["gate.websocket"]
+    refused = Player(bot, "refused")
+    refused.connect(endpoint=endpoint, ticket=tickets["nonForce"])
+    refused.op("selectRole", roleId=role, error="rejected")
+    refusal = refused.obs()
+    assert refusal["rejections"] == refusal["selectAttempts"] == 1 and refusal["readyCount"] == 0
+    player.ping()
+    assert player.op("status")["sessionId"] == original["sessionId"]
+
+    borrower = Player(bot, "borrower")
+    borrower.connect(endpoint=endpoint, ticket=tickets["force"])
+    taken = borrower.op("selectRole", roleId=role)
+    assert taken["roleId"] == role and taken["sessionId"] > 0
+    generation = borrower.obs()["generation"]
+    until(player.obs, lambda o: not o["connected"])
+    old_recovery = player.ended()
+    stale = Player(bot, "stale")
+    stale.connect(ticketId=owner["ticketId"])
+    stale.op("selectRole", roleId=role, error="session_ended")
+    old_ticket = stale.obs()
+    assert old_ticket["endedCount"] == old_ticket["selectAttempts"] == 1 and old_ticket["readyCount"] == 0
+    borrower.op("disconnect")
+    restored = borrower.op("restore")
+    assert restored["sessionId"] == taken["sessionId"] and restored["roleId"] == role
+    recovery = borrower.obs()
+    assert recovery["generation"] != generation and recovery["restoreAttempts"] == recovery["readyCount"] == 1
+    borrower.ping()
+
+    fresh = Player(bot, "returned")
+    fresh.enter(credential, role=role)
+    assert fresh.access["accountId"] == owner["accountId"] and fresh.obs()["createAttempts"] == 0
+    displaced = until(borrower.obs, lambda o: not o["connected"])
+    fresh.ping()
+    fresh.op("logout")
+    logged_out = fresh.ended()
+    sessions = [original["sessionId"], taken["sessionId"], fresh.sid]
+    gates = [owner["gateId"], gm["gateTarget"]["instanceID"]]
+    assert set(gates) == {n["instanceId"] for n in nodes.values() if n["service"] == "gate"}
+    assert len(set(sessions)) == 3
+    observed["borrow"] = dict(gateInstanceIDs=gates, sessionIDs=sessions, roleID=role, refused=refusal,
+                              oldTicket=old_ticket, oldRecovery=old_recovery, borrowerGeneration=generation,
+                              restored=restored, recovery=recovery, displaced=displaced, loggedOut=logged_out)
