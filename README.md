@@ -2,6 +2,8 @@
 
 独立系统验收工程。pytest 通过 clusterctl 控制后端集群，通过普通 txbot 的 stdin/stdout 操作玩家。txgame 交付服务包、环境工具与服务端探针。
 
+新增用例前先看[系统验收与旁路压测设计](docs/design.md)，了解制品交付、环境控制、玩家操作和结果判定如何配合。
+
 26 个系统用例均有原构建定向通过记录。复验前请核对[各构建的覆盖范围](#system-coverage)与[本批九项验收](#r2-system)。
 
 旁路压测独立于系统用例。[S3-C 编排与取证](bench/README.md#s3-c)沿用两套指标，补齐逐 Gate、逐分片和逐进程核对。仅完成离线回归，[P4](bench/README.md#p4-local)仍对应原制品。
