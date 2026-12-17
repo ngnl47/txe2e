@@ -19,9 +19,9 @@ def plan(target="managed"):
 
 
 def metrics(sessions=3, published=10, pending=0, errors=0, reclaimed=0):
-    return f"""tx_msgq_sessions {sessions}
-tx_msgq_backlog_messages {pending}
-tx_msgq_backlog_bytes {pending}
+    return f"""tx_msgq_mailbox_source_available 1
+tx_msgq_replay_budget_source_available 1
+tx_msgq_sessions {sessions}
 tx_msgq_replay_budget_bytes {pending}
 tx_msgq_downlink_published_total{{kind="session"}} {published}
 tx_msgq_downlink_publish_errors_total{{kind="session"}} {errors}
@@ -126,13 +126,25 @@ def test_normal_and_forced_exit():
         stubborn.stdout.close()
 
 
+@pytest.mark.parametrize("publishing", [False, True])
+def test_empty_mailbox_requires_live_sources(publishing):
+    text = metrics(sessions=0, published=0)
+    sample = c.metrics(text, publishing=publishing)
+    assert sample["sessions"] == sample["charged"] == 0
+    for source in ("mailbox", "replay_budget"):
+        name = f"tx_msgq_{source}_source_available"
+        for replacement in ("", f"{name} 0", f"{name} 2", f"{name} 1\n{name} 1"):
+            with pytest.raises(ValueError):
+                c.metrics(text.replace(f"{name} 1", replacement), publishing=publishing)
+
+
 def test_closed_counts_and_strict_metrics():
     row = dict(AckSubmitted=True, Sent=2, Completed=2, ExpectedDown=5, ReceivedDown=5, Invalid=0, Pending=0)
     assert c.closed_counts([row]) == 5
     for bad in [[], [dict(row, Completed=1)], [dict(row, ReceivedDown=4)], [dict(row, AckSubmitted=False)]]:
         with pytest.raises(ValueError):
             c.closed_counts(bad)
-    for text in ["", metrics().replace("tx_msgq_backlog_bytes 0", ""),
+    for text in ["", metrics().replace("tx_msgq_replay_budget_bytes 0", ""),
                  metrics().replace("sessions 3", "sessions NaN"), metrics() + metrics(),
                  metrics(errors=1), metrics(reclaimed=1), metrics(sessions=0)]:
         with pytest.raises(ValueError):
@@ -167,8 +179,8 @@ def test_failed_barrier_never_issues_late_release_or_close(issue):
 @pytest.mark.parametrize("target,fault", [("external", ""), ("external", "short"),
                                           ("managed", ""), ("managed", "cleanup"), ("managed", "claims"),
                                           ("managed", "offline"), ("managed", "wrong-gate"), ("managed", "wrong-plan"),
-                                          ("managed", "missing-exit")])
-def test_local_entry_uses_only_selected_resources(tmp_path, monkeypatch, target, fault):
+                                          ("managed", "missing-exit"), ("managed", "sampling")])
+def test_local_entry_uses_only_selected_resources(tmp_path, monkeypatch, target, fault, request):
     """用文件替身走正式 CLI 的两种路径，不建立 TCP、SSH 或 Docker 连接。"""
     from contextlib import contextmanager
     from types import SimpleNamespace
@@ -185,11 +197,31 @@ def test_local_entry_uses_only_selected_resources(tmp_path, monkeypatch, target,
     gate = "http://127.0.0.1:9199/metrics"
     nodes = {"game": dict(service="game", pid=11), "gate": dict(service="gate", pid=12, metricsUrl=gate, wsUrl="ws://g"),
              "login": dict(service="login", pid=13, httpUrl=login)}
+    if fault == "sampling":
+        from bench import observation
+        request.getfixturevalue("advance_time")
+
+        @contextmanager
+        def listen(_):
+            trace.append("listen")
+            yield 4318
+            trace.append("drained")
+
+        def unavailable(*_):
+            raise TimeoutError("采集超时")
+
+        nodes["game"]["metricsUrl"] = "http://127.0.0.1:9500/metrics"
+        monkeypatch.setattr(observation.Traces, "listen", listen)
+        monkeypatch.setattr(observation, "read_url", unavailable)
 
     @contextmanager
     def environment(args, root, log):
         assert target == "managed" and root == work and args[1] == "up"
         assert args[args.index("--bench-profile") + 1] == "pong"
+        if fault == "sampling":
+            assert args[-5:] == ["--game-metrics", "--bench-observation", "C", "--otlp-port", "4318"]
+        else:
+            assert "--bench-observation" not in args and "--game-metrics" not in args
         trace.append("up")
         yield SimpleNamespace(returncode=0)
         (work/"environment").mkdir()
@@ -242,11 +274,19 @@ def test_local_entry_uses_only_selected_resources(tmp_path, monkeypatch, target,
             "--sessions", "1", "--duration", "1s"]
     if target == "external":
         argv += ["--login", login]
+    if fault == "sampling":
+        argv += ["--observation", "C"]
     assert run.main(argv) == int(bool(fault))
     result = json.loads((work/"evidence.json").read_text())
     assert result["clientPassed"] and result["loadSatisfied"] == (fault != "short")
     if target == "external":
         assert trace == ["client", "summary"] and result["serverEvidence"]["status"] == "not-collected"
+    elif fault == "sampling":
+        assert trace == ["listen", "up", "client", "metrics", "metrics", "summary", "stop", "drained"]
+        assert result["status"] == result["serverEvidence"]["status"] == "passed"
+        report = json.loads((work/"observation.json").read_text())
+        assert report["status"] == "unavailable" and "costs" not in report
+        assert any("采集超时" in p for p in report["problems"])
     else:
         assert trace == ["up", "client", "metrics", "metrics", "summary", "stop"]
         assert (result["serverEvidence"]["status"] == "passed") == (fault in ("", "cleanup", "missing-exit"))

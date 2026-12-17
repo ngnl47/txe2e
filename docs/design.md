@@ -94,7 +94,7 @@ assert next_seq > event["sequence"] and state["actions"] == 1
 ```text
 held_frames → 同代已收，未消费，累计 Ack 未变
 confirmed   → 恢复消费后，已消费数与客户端已发 Ack 一同推进
-mailbox     → 独立读取 Gate 指标，核对 SID 数和积压消息、正文及记账字节
+mailbox     → 独立读取 Gate 指标，核对稳定阶段的 SID 目录数、预算计费和主动回收
 ```
 
 要求原帧相等的断言必须拿到双方原始字节。战斗凭据响应仅保留脱敏元数据，仍参与顺序和 Ack 校验。见[玩家端验收边界](../README.md#e6)。
@@ -124,7 +124,7 @@ out.DownCompletion = report.Ratio(out.CompletedDown, out.ExpectedDown)
 
 ```text
 managed 全片 Ready → 逐 Gate 取基线 → 统一放行 → 到期停止发起
-  → 各片提交最终 Ack 并保持在线 → 逐 Gate 核对发布增量、实收与邮箱清零
+  → 各片提交最终 Ack 并保持在线 → 逐 Gate 核对发布增量、实收、SID 规模与回放计费归零
   → 发关闭许可（captured）→ 核对许可时在线数、分片结果、进程退出 → 整轮判定
 ```
 

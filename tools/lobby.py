@@ -6,22 +6,41 @@ from tools.player import Player, until
 
 
 def metrics(text, *, publishing=False):
-    fields = dict(sessions="sessions", messages="backlog_messages", bytes="backlog_bytes",
-                  charged="replay_budget_bytes", reclaimed="replay_reclaimed_sessions_total")
+    fields = dict(sessions="sessions", charged="replay_budget_bytes", reclaimed="replay_reclaimed_sessions_total")
     if publishing:
         fields.update(published='downlink_published_total{kind="session"}',
                       errors='downlink_publish_errors_total{kind="session"}')
-    values = {}
-    lines = text.splitlines()
-    for key, suffix in fields.items():
-        samples = [float(line.split()[1]) for line in lines if line.startswith("tx_msgq_" + suffix + " ")]
-        if len(samples) != 1 or not samples[0].is_integer() or samples[0] < 0:
-            raise ValueError(f"邮箱指标缺失、重复或数值无效 {suffix}")
-        values[key] = int(samples[0])
-    return values
+    sources = ("mailbox_source_available", "replay_budget_source_available")
+    required = set(fields.values()).union(sources)
+    samples = {}
+    for line in text.splitlines():
+        if not line.startswith("tx_msgq_"):
+            continue
+        parts = line.split()
+        suffix = parts[0].removeprefix("tx_msgq_")
+        if suffix not in required:
+            continue
+        if suffix in samples or len(parts) < 2:
+            raise ValueError(f"邮箱指标重复或缺值 {suffix}")
+        value = float(parts[1])
+        if not value.is_integer() or value < 0:
+            raise ValueError(f"邮箱指标数值无效 {suffix}")
+        samples[suffix] = int(value)
+    if missing := required - samples.keys():
+        raise ValueError(f"邮箱指标缺失 {sorted(missing)}")
+    for source in sources:
+        if samples[source] != 1:
+            raise ValueError(f"Gate 指标来源不可用 {source}")
+    return {key: samples[suffix] for key, suffix in fields.items()}
 
 
-def mailbox(gate, sessions, messages=0, size=0):
+def replay_charge(frames):
+    """由客户端实收帧独立计算应计费用。去掉外层 SID 序号，每条编码载荷另计 64 字节。"""
+    return sum(frame["rawBytes"] - 8 + 64 for frame in frames)
+
+
+def mailbox(gate, sessions, *, charged=0):
+    """核对稳定阶段的 SID 目录和计费。离线消息尚无实收帧时，传 None 只确认预算非空。"""
     def read(deadline):
         remaining = deadline - time.monotonic()
         assert remaining > 0, "读取 Gate 邮箱指标超出本轮期限"
@@ -29,11 +48,9 @@ def mailbox(gate, sessions, messages=0, size=0):
             return metrics(response.read().decode())
 
     def matches(m):
-        if (m["sessions"], m["messages"]) != (sessions, messages):
+        if m["sessions"] != sessions:
             return False
-        if not messages:
-            return m["bytes"] == m["charged"] == 0
-        return m["bytes"] > 0 and (not size or m["bytes"] == size)
+        return m["charged"] > 0 if charged is None else m["charged"] == charged
 
     return until(read, matches)
 

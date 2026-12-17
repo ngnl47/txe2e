@@ -1,0 +1,139 @@
+{
+  "platform": "darwin/amd64",
+  "artifacts": {
+    "program.tar.gz": {
+      "commit": "6e6a2528cc8328012da63207cdee9908bfc69d6f",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "3af8ce359ded047cd435c8a00e084ebeab5bf2d6",
+          "dirty": true
+        }
+      },
+      "path": "program.tar.gz",
+      "sha256": "d556fc6efc1869aba64be89d83e293764a6af735800f7e12c377f08eb36755a3"
+    },
+    "clusterctl": {
+      "commit": "6e6a2528cc8328012da63207cdee9908bfc69d6f",
+      "dirty": true,
+      "project": "txgame",
+      "runtime": "Python >= 3.12",
+      "path": "clusterctl",
+      "sha256": "eeda472018dba4da4d9778fb79839b618f3aac6ebfe7948619f9e634efc25bc8"
+    },
+    "sched-probe": {
+      "commit": "6e6a2528cc8328012da63207cdee9908bfc69d6f",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "3af8ce359ded047cd435c8a00e084ebeab5bf2d6",
+          "dirty": true
+        }
+      },
+      "path": "sched-probe",
+      "sha256": "702e6c6ee8a84be647f4ee2b018c37c399e41bfb09b09579f6bdac150dbec428"
+    },
+    "account-observe": {
+      "commit": "6e6a2528cc8328012da63207cdee9908bfc69d6f",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "3af8ce359ded047cd435c8a00e084ebeab5bf2d6",
+          "dirty": true
+        }
+      },
+      "path": "account-observe",
+      "sha256": "01d75379fae237319d8d3e33f8ef11a0913da0080d15e55c356047bc2f0e3906"
+    },
+    "packet-config": {
+      "commit": "6e6a2528cc8328012da63207cdee9908bfc69d6f",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "3af8ce359ded047cd435c8a00e084ebeab5bf2d6",
+          "dirty": true
+        }
+      },
+      "path": "packet-config",
+      "sha256": "022790d9abfd79ae579ebbe96dec78a9c8504ac324456e63c53b31b37f480724"
+    },
+    "txctl": {
+      "commit": "3af8ce359ded047cd435c8a00e084ebeab5bf2d6",
+      "dirty": true,
+      "project": "tx",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "3af8ce359ded047cd435c8a00e084ebeab5bf2d6",
+          "dirty": true
+        }
+      },
+      "path": "txctl",
+      "sha256": "0d3394545ec041bfaa18ce2e11ab5abb8c8c733ac6032836cd92b7cc2d61cb11"
+    },
+    "fusion-save": {
+      "commit": "6e6a2528cc8328012da63207cdee9908bfc69d6f",
+      "dirty": true,
+      "project": "txgame",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        },
+        "tx": {
+          "commit": "3af8ce359ded047cd435c8a00e084ebeab5bf2d6",
+          "dirty": true
+        }
+      },
+      "path": "fusion-save",
+      "sha256": "4ce0b33c09bd894da104cdfadf3f049bdee2bc16cfe8450544e9ea43c7585f88"
+    },
+    "txbot": {
+      "commit": "c3078e4df4d6e9b8e90a1fd669afbd467332de30",
+      "dirty": false,
+      "project": "txbot",
+      "path": "txbot",
+      "sha256": "1fa53119de0597b537dc9645315c5b38e0f6126739e5237ae7c932dbdfa489cd",
+      "go": "go1.27.0",
+      "localDependencies": {
+        "tx": {
+          "commit": "3af8ce359ded047cd435c8a00e084ebeab5bf2d6",
+          "dirty": true
+        },
+        "due-for-tx": {
+          "commit": "a55dceb08c5be921b43f598bfcd02172e8217da8",
+          "dirty": false
+        }
+      }
+    }
+  }
+}

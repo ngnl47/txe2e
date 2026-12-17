@@ -1,0 +1,607 @@
+{
+  "case": "m6b-wiring",
+  "result": "passed",
+  "scope": "单机三组各一轮，仅验证接线和证据完整性，不判定正式预算或容量。",
+  "platform": "darwin/amd64",
+  "logicalCPUs": 16,
+  "physicalCores": 8,
+  "hostMemoryGiB": 32,
+  "power": "AC",
+  "docker": {
+    "server": "29.6.1",
+    "cpus": 16,
+    "memoryBytes": 8320471040,
+    "images": {
+      "redis": "sha256:2838d5524559494f6f1cd66e97e76b200d64a633a8614200620755ed395daf32",
+      "mongo": "sha256:ffa440e8d62533e24a67696ae1bbb46e610ebb3167d65abd122b496ae06d28e6",
+      "nats": "sha256:ad7a43eb7e3337c3c38ce5d784d1461791f95f730f252d2b25eee699752a0ca3",
+      "etcd": "sha256:0934690612905554eb61ddefb9faaaecb47c2f6931dbb453e694358092ee8990"
+    },
+    "priorRunning": 7
+  },
+  "localDirectory": "runs/m6b-wiring-20261215-1701",
+  "manifest": "manifests/m6b-wiring-darwin-amd64.json",
+  "runnerSHA256": {
+    "bench/run.py": "729ad4d4968e93136b47f3fb026a3591a3f67392c9bcc3fa47641c680f3345bc",
+    "bench/local.py": "336cda437cb6563a954b61c50974c47959beb15616c7042db7b3dc2a2c38384c",
+    "bench/artifacts.py": "745f328c9182da0aad16696667a9719fc02a8e6dd1fa66cd4321f3a470f8dceb",
+    "bench/observation.py": "319c5676a01441fc80b1eefb783159a793ae8a3bf8b6dd24a0ad7482516b77b8",
+    "bench/coordinator.py": "84cd2ca31d5fe5057042415bed59c8c66d9592a51a2b12a117fce14a96354b4c",
+    "bench/trace_receiver.py": "d44666ef20f694c36978df1380f322178eb741cde19c56eddd70cd27005f769c",
+    "bench/compare.py": "a52a790caf6af6a315f3468a5b27245e73471e176efe21a8f6194f2018aa9f22",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "tools/lobby.py": "191dbb4f3e35b9116be30a8beb18f9d50a60bd33a0222665b8cffbf81a7070d4",
+    "requirements-observation.txt": "51c39d19b290a97fbf5c8b317c3b9f2b8f97efdff063f1ea746d0143440106aa"
+  },
+  "settings": {
+    "plan": {
+      "Version": 1,
+      "Target": "managed",
+      "ServerID": 1001,
+      "Sessions": 20,
+      "Seconds": 30,
+      "UpRate": 20,
+      "DownRate": 20,
+      "MaxPending": 8,
+      "TimeoutMS": 10000,
+      "CleanupMS": 10000,
+      "BufferBytes": 1048576,
+      "Build": {
+        "ClientSHA256": "ac7b5473161630e19fe2d38b1791d99fc181986c346a7e65e4dc717a480524a3",
+        "ServerSHA256": "7fd8b0b09e36f1950275be5eade4fbb232d92d6d32d6d46580a305b029d24235",
+        "Scenario": "txbench-pong-v1"
+      },
+      "Shards": [
+        {
+          "ID": "client-0",
+          "First": 0,
+          "Count": 20
+        }
+      ]
+    },
+    "python": "3.14.7",
+    "runtime": {
+      "game": {
+        "go_sched_gomaxprocs_threads": 16,
+        "go_gc_gogc_percent": 100,
+        "go_gc_gomemlimit_bytes": 9.223372036854776e+18
+      },
+      "gate": {
+        "go_sched_gomaxprocs_threads": 16,
+        "go_gc_gogc_percent": 100,
+        "go_gc_gomemlimit_bytes": 9.223372036854776e+18
+      }
+    },
+    "images": {
+      "redis": "redis:8.8",
+      "mongo": "mongo:8.0",
+      "nats": "nats:2.14.6-alpine",
+      "etcd": "quay.io/coreos/etcd:v3.5.15"
+    },
+    "manifest": "8c4c64b9bbcdd46dac0ee50fd761e11ac139d25691c67b867514cfbb52d2f969",
+    "topology": "fc14a469c827a1ae772ba51fbe9f30a006d04e34eb392d0ab0327eff389c6e36",
+    "ramp": "25ms",
+    "prepareSeconds": 16
+  },
+  "rounds": [
+    {
+      "runID": "txbench-20261215T090258-4f600373",
+      "group": "A",
+      "status": "passed",
+      "problems": [],
+      "plannedUp": 12000,
+      "plannedDown": 12000,
+      "start": "2026-12-15T09:03:21.196728+00:00",
+      "values": {
+        "cpuUS": 414.0640000000001,
+        "allocBytes": 2430.4306666666666,
+        "allocs": 48.27175,
+        "mutexUS": 38.48900199999999,
+        "upPerSecond": 400.0,
+        "downPerSecond": 400.0,
+        "ResponseP99US": 1297,
+        "PlannedResponseP99US": 2675,
+        "ScheduleP99US": 1753,
+        "SendP99US": 126
+      },
+      "counts": {
+        "NetworkStarted": 12000,
+        "PlannedUp": 12000,
+        "CompletedUp": 12000,
+        "ExpectedDown": 12000,
+        "CompletedDown": 12000,
+        "InWindow": 12000,
+        "DownInWindow": 12000,
+        "InCleanup": 0,
+        "DownInCleanup": 0
+      },
+      "trace": {
+        "receiverCPUSeconds": 0.042475225,
+        "exportErrorLines": {
+          "game": 0,
+          "gate": 0
+        },
+        "batches": 0,
+        "spans": 0,
+        "errors": 0,
+        "roots": 0,
+        "paired": 0,
+        "missing": 0,
+        "orphans": 0,
+        "duplicateRoots": 0,
+        "observedRatio": 0.0
+      },
+      "environmentRunId": "49072e2822c7447792a6a150a4a9f2c7",
+      "manifestSHA256": "96faa8f08907df448973a47e5cce6ffceab188fa599706078b1c6a54518a5f74",
+      "gateMailboxFinal": {
+        "sessions": 20,
+        "messages": 0,
+        "bytes": 0,
+        "charged": 0,
+        "reclaimed": 0,
+        "published": 12040,
+        "errors": 0
+      },
+      "published": 12000,
+      "onlineAtPermit": {
+        "client-0": 20
+      },
+      "ackSubmitted": true,
+      "captureOffsetsSeconds": {
+        "before": [
+          -0.491864,
+          -0.485323
+        ],
+        "after": [
+          30.006356,
+          30.038804
+        ]
+      },
+      "delta": {
+        "game": {
+          "process_cpu_seconds_total": 1.392862,
+          "go_memstats_alloc_bytes_total": 18286448.0,
+          "go_memstats_mallocs_total": 276603,
+          "go_gc_duration_seconds_count": 3,
+          "go_gc_duration_seconds_sum": 0.0005982180000000001,
+          "tx_actor_protocol_seconds_count": 0,
+          "mutexWaitSeconds": 0.017991752
+        },
+        "gate": {
+          "process_cpu_seconds_total": 3.5759060000000003,
+          "go_memstats_alloc_bytes_total": 10878720.0,
+          "go_memstats_mallocs_total": 302658,
+          "go_gc_duration_seconds_count": 2,
+          "go_gc_duration_seconds_sum": 0.0003682099999999999,
+          "tx_msgq_downlink_published_total": 12000,
+          "tx_msgq_downlink_publish_seconds_count": 0,
+          "mutexWaitSeconds": 0.44387627199999996
+        }
+      },
+      "hostSnapshot": {
+        "loadAtStart": [
+          6.27685546875,
+          4.6396484375,
+          4.16845703125
+        ],
+        "loadAtExit": [
+          6.4384765625,
+          4.994140625,
+          4.330078125
+        ],
+        "offsetSeconds": 14.222779989242554,
+        "endOffsetSeconds": 16.774106979370117,
+        "processes": {
+          "game": {
+            "pid": 72664,
+            "cpuPct": 3.9,
+            "rssKiB": 49292,
+            "cpuTime": "0:01.27"
+          },
+          "gate": {
+            "pid": 72669,
+            "cpuPct": 11.2,
+            "rssKiB": 40688,
+            "cpuTime": "0:02.11"
+          },
+          "login": {
+            "pid": 72680,
+            "cpuPct": 0.0,
+            "rssKiB": 30264,
+            "cpuTime": "0:00.20"
+          },
+          "txbench": {
+            "pid": 72684,
+            "cpuPct": 10.0,
+            "rssKiB": 29696,
+            "cpuTime": "0:01.74"
+          }
+        },
+        "dockerCPUMemory": {
+          "redis": "0.47% 11.97MiB / 7.749GiB",
+          "mongo": "0.76% 122.6MiB / 7.749GiB",
+          "nats": "0.07% 9.395MiB / 7.749GiB",
+          "etcd": "1.17% 15.76MiB / 7.749GiB"
+        }
+      },
+      "coordinatorCPUSeconds": 0.2210279639999999,
+      "originalContainersUnchanged": true,
+      "stoppedDependencies": 4,
+      "sourceSHA256": {
+        "manifest.json": "8c4c64b9bbcdd46dac0ee50fd761e11ac139d25691c67b867514cfbb52d2f969",
+        "topology.json": "fc14a469c827a1ae772ba51fbe9f30a006d04e34eb392d0ab0327eff389c6e36",
+        "run.json": "39620583bf5c8a7ed055f47ead9e81d9d6cccef9ef864cbf7445f0632e629993",
+        "evidence.json": "3cae6951982ec7f54632eec7ccba6f23560f6fb00add4bde27dd8069dbce73ed",
+        "summary.json": "efdd94d569e6d426f1cf211f5ca39b010b6d6212c1aafae2abe129fb20dca3fb",
+        "environment/environment.json": "c3dceb5e9e35496a7c93c03b4ffb26ed11b08dcc3703d06817ab270288f80081",
+        "observation.json": "9ebc8aaf25ad3443f8d2f778c16912b70513f5d7698cac08e19d3aa9b2af1437",
+        "A-host.json": "63be7df99920923a3c7c026f7f5d15ae4b3ecd92036b6e833965eeb4323dd76f"
+      },
+      "periodicScrapes": {
+        "game": 0,
+        "gate": 0
+      },
+      "timingEnabled": false,
+      "configuredTraceRatio": 0,
+      "averageCores": {
+        "game": 0.045671051310645694,
+        "gate": 0.11715017842550822
+      }
+    },
+    {
+      "runID": "txbench-20261215T090404-0190ba59",
+      "group": "B",
+      "status": "passed",
+      "problems": [],
+      "plannedUp": 12000,
+      "plannedDown": 12000,
+      "start": "2026-12-15T09:04:28.492593+00:00",
+      "values": {
+        "cpuUS": 481.1928333333333,
+        "allocBytes": 2591.2386666666666,
+        "allocs": 49.93683333333333,
+        "mutexUS": 42.37635866666667,
+        "upPerSecond": 400.0,
+        "downPerSecond": 400.0,
+        "ResponseP99US": 1699,
+        "PlannedResponseP99US": 3325,
+        "ScheduleP99US": 2053,
+        "SendP99US": 152
+      },
+      "counts": {
+        "NetworkStarted": 12000,
+        "PlannedUp": 12000,
+        "CompletedUp": 12000,
+        "ExpectedDown": 12000,
+        "CompletedDown": 12000,
+        "InWindow": 12000,
+        "DownInWindow": 12000,
+        "InCleanup": 0,
+        "DownInCleanup": 0
+      },
+      "trace": {
+        "receiverCPUSeconds": 0.046087554,
+        "exportErrorLines": {
+          "game": 0,
+          "gate": 0
+        },
+        "batches": 0,
+        "spans": 0,
+        "errors": 0,
+        "roots": 0,
+        "paired": 0,
+        "missing": 0,
+        "orphans": 0,
+        "duplicateRoots": 0,
+        "observedRatio": 0.0
+      },
+      "environmentRunId": "c5b428225ccf4127af92b3245f34ebe9",
+      "manifestSHA256": "5f3c7461ae136636a6b0e9bd13d0150508b2cb8c6723eae5a6e51f81a6f1616a",
+      "gateMailboxFinal": {
+        "sessions": 20,
+        "messages": 0,
+        "bytes": 0,
+        "charged": 0,
+        "reclaimed": 0,
+        "published": 12040,
+        "errors": 0
+      },
+      "published": 12000,
+      "onlineAtPermit": {
+        "client-0": 20
+      },
+      "ackSubmitted": true,
+      "captureOffsetsSeconds": {
+        "before": [
+          -0.477565,
+          -0.469898
+        ],
+        "scrape-0": [
+          7.501667,
+          7.506657
+        ],
+        "scrape-1": [
+          22.511802,
+          22.516573
+        ],
+        "after": [
+          30.004847,
+          30.03433
+        ]
+      },
+      "delta": {
+        "game": {
+          "process_cpu_seconds_total": 1.651972,
+          "go_memstats_alloc_bytes_total": 19839424.0,
+          "go_memstats_mallocs_total": 293831,
+          "go_gc_duration_seconds_count": 3,
+          "go_gc_duration_seconds_sum": 0.0007638499999999999,
+          "tx_actor_protocol_seconds_count": 12000,
+          "mutexWaitSeconds": 0.022193376
+        },
+        "gate": {
+          "process_cpu_seconds_total": 4.122342,
+          "go_memstats_alloc_bytes_total": 11255440.0,
+          "go_memstats_mallocs_total": 305411,
+          "go_gc_duration_seconds_count": 2,
+          "go_gc_duration_seconds_sum": 0.00029659199999999993,
+          "tx_msgq_downlink_published_total": 12000,
+          "tx_msgq_downlink_publish_seconds_count": 12000,
+          "mutexWaitSeconds": 0.486322928
+        }
+      },
+      "hostSnapshot": {
+        "loadAtStart": [
+          6.24853515625,
+          5.02587890625,
+          4.3525390625
+        ],
+        "loadAtExit": [
+          7.76953125,
+          5.7060546875,
+          4.650390625
+        ],
+        "offsetSeconds": 14.021471738815308,
+        "endOffsetSeconds": 16.625895023345947,
+        "processes": {
+          "game": {
+            "pid": 72813,
+            "cpuPct": 4.7,
+            "rssKiB": 52304,
+            "cpuTime": "0:01.42"
+          },
+          "gate": {
+            "pid": 72817,
+            "cpuPct": 12.8,
+            "rssKiB": 42280,
+            "cpuTime": "0:02.31"
+          },
+          "login": {
+            "pid": 72821,
+            "cpuPct": 0.3,
+            "rssKiB": 29612,
+            "cpuTime": "0:00.19"
+          },
+          "txbench": {
+            "pid": 72825,
+            "cpuPct": 11.3,
+            "rssKiB": 28188,
+            "cpuTime": "0:01.91"
+          }
+        },
+        "dockerCPUMemory": {
+          "redis": "0.54% 11.71MiB / 7.749GiB",
+          "mongo": "1.05% 122.8MiB / 7.749GiB",
+          "nats": "0.14% 9.395MiB / 7.749GiB",
+          "etcd": "1.48% 16MiB / 7.749GiB"
+        }
+      },
+      "coordinatorCPUSeconds": 0.3539700509999999,
+      "originalContainersUnchanged": true,
+      "stoppedDependencies": 4,
+      "sourceSHA256": {
+        "manifest.json": "8c4c64b9bbcdd46dac0ee50fd761e11ac139d25691c67b867514cfbb52d2f969",
+        "topology.json": "fc14a469c827a1ae772ba51fbe9f30a006d04e34eb392d0ab0327eff389c6e36",
+        "run.json": "25a53f5cfe07c9163904de3497447d1056220f0e35801b4f3f3278bf7af47137",
+        "evidence.json": "9e73cc90baa6415a116cd2b65df150dfabd327714fda7225ef26c668f2fc415c",
+        "summary.json": "33d063fc7b10909b89c1322cb0f63f963962adddf317786bb1d291ff2a7e0dbc",
+        "environment/environment.json": "793de95aaab2b807981c1b787b80432ec13587f16492416946fe76a98ac3cb84",
+        "observation.json": "ddc26aa6b5d0897f74fb414b1fd4ebe509820a9d66e90794622fa70371f03c95",
+        "B-host.json": "ff51eaf1a95168b758a01b3db68e2decf6eca20b1da0bdc22f8d242f3fb6dfa9"
+      },
+      "periodicScrapes": {
+        "game": 2,
+        "gate": 2
+      },
+      "timingEnabled": true,
+      "configuredTraceRatio": 0,
+      "averageCores": {
+        "game": 0.054194951120412636,
+        "gate": 0.13513858765585285
+      }
+    },
+    {
+      "runID": "txbench-20261215T090512-ef781e81",
+      "group": "C",
+      "status": "passed",
+      "problems": [],
+      "plannedUp": 12000,
+      "plannedDown": 12000,
+      "start": "2026-12-15T09:05:36.625722+00:00",
+      "values": {
+        "cpuUS": 493.683,
+        "allocBytes": 3090.367333333333,
+        "allocs": 58.842333333333336,
+        "mutexUS": 44.82619666666667,
+        "upPerSecond": 400.0,
+        "downPerSecond": 400.0,
+        "ResponseP99US": 1877,
+        "PlannedResponseP99US": 4099,
+        "ScheduleP99US": 2915,
+        "SendP99US": 150
+      },
+      "counts": {
+        "NetworkStarted": 12000,
+        "PlannedUp": 12000,
+        "CompletedUp": 12000,
+        "ExpectedDown": 12000,
+        "CompletedDown": 12000,
+        "InWindow": 12000,
+        "DownInWindow": 12000,
+        "InCleanup": 0,
+        "DownInCleanup": 0
+      },
+      "trace": {
+        "receiverCPUSeconds": 0.067555543,
+        "exportErrorLines": {
+          "game": 0,
+          "gate": 0
+        },
+        "batches": 34,
+        "spans": 252,
+        "errors": 0,
+        "roots": 123,
+        "paired": 123,
+        "missing": 0,
+        "orphans": 0,
+        "duplicateRoots": 0,
+        "observedRatio": 0.01025
+      },
+      "environmentRunId": "5c7f1c49498e4374a335e911aa80e7ee",
+      "manifestSHA256": "0381fd5acc51439dde9a454110f2d45e49eb49dda7d0977cb342bc65adc95377",
+      "gateMailboxFinal": {
+        "sessions": 20,
+        "messages": 0,
+        "bytes": 0,
+        "charged": 0,
+        "reclaimed": 0,
+        "published": 12040,
+        "errors": 0
+      },
+      "published": 12000,
+      "onlineAtPermit": {
+        "client-0": 20
+      },
+      "ackSubmitted": true,
+      "captureOffsetsSeconds": {
+        "before": [
+          -0.478151,
+          -0.469273
+        ],
+        "scrape-0": [
+          7.519939,
+          7.533621
+        ],
+        "scrape-1": [
+          22.518469,
+          22.523768
+        ],
+        "after": [
+          30.011855,
+          30.030105
+        ]
+      },
+      "delta": {
+        "game": {
+          "process_cpu_seconds_total": 1.774778,
+          "go_memstats_alloc_bytes_total": 25964120.0,
+          "go_memstats_mallocs_total": 401178,
+          "go_gc_duration_seconds_count": 4,
+          "go_gc_duration_seconds_sum": 0.000772205,
+          "tx_actor_protocol_seconds_count": 12000,
+          "mutexWaitSeconds": 0.013291488
+        },
+        "gate": {
+          "process_cpu_seconds_total": 4.149418000000001,
+          "go_memstats_alloc_bytes_total": 11120288.0,
+          "go_memstats_mallocs_total": 304930,
+          "go_gc_duration_seconds_count": 2,
+          "go_gc_duration_seconds_sum": 0.00036055500000000003,
+          "tx_msgq_downlink_published_total": 12000,
+          "tx_msgq_downlink_publish_seconds_count": 12000,
+          "mutexWaitSeconds": 0.524622872
+        }
+      },
+      "hostSnapshot": {
+        "loadAtStart": [
+          7.11572265625,
+          5.6328125,
+          4.63671875
+        ],
+        "loadAtExit": [
+          5.88525390625,
+          5.5302734375,
+          4.6640625
+        ],
+        "offsetSeconds": 14.113858938217163,
+        "endOffsetSeconds": 15.966310977935791,
+        "processes": {
+          "game": {
+            "pid": 72932,
+            "cpuPct": 4.8,
+            "rssKiB": 52252,
+            "cpuTime": "0:01.48"
+          },
+          "gate": {
+            "pid": 72936,
+            "cpuPct": 12.2,
+            "rssKiB": 42368,
+            "cpuTime": "0:02.32"
+          },
+          "login": {
+            "pid": 72941,
+            "cpuPct": 0.3,
+            "rssKiB": 29744,
+            "cpuTime": "0:00.20"
+          },
+          "txbench": {
+            "pid": 72946,
+            "cpuPct": 10.5,
+            "rssKiB": 28216,
+            "cpuTime": "0:01.92"
+          }
+        },
+        "dockerCPUMemory": {
+          "redis": "0.58% 11.73MiB / 7.749GiB",
+          "mongo": "1.12% 123.7MiB / 7.749GiB",
+          "nats": "0.22% 9.586MiB / 7.749GiB",
+          "etcd": "2.80% 16.25MiB / 7.749GiB"
+        }
+      },
+      "coordinatorCPUSeconds": 0.4168411000000001,
+      "originalContainersUnchanged": true,
+      "stoppedDependencies": 4,
+      "sourceSHA256": {
+        "manifest.json": "8c4c64b9bbcdd46dac0ee50fd761e11ac139d25691c67b867514cfbb52d2f969",
+        "topology.json": "fc14a469c827a1ae772ba51fbe9f30a006d04e34eb392d0ab0327eff389c6e36",
+        "run.json": "159f14473c186cef10382d7c212c5351c88bee26a3d7e1dd8549280702e4e927",
+        "evidence.json": "356cc51a4bf4469060b8b0546cd2e05ac76e9b3f18366223915f719b301235aa",
+        "summary.json": "dc5cd10ccc9929c3439808184c46c7ad003e7b165bbc6c04dddfb5da9abb7e3a",
+        "environment/environment.json": "117e5f8d8c5e35c17d2ef1bbe0b37207bb4702229c783e7c6c530342a4da47b2",
+        "observation.json": "61d7c7573c8be6b42e41fed1806debab24a6ffbffb5286c8aba90701e97b8c0a",
+        "C-host.json": "560322ee65a235bd129319997a3571d9120943df868f5cbdbbd5107b72a3b299"
+      },
+      "periodicScrapes": {
+        "game": 2,
+        "gate": 2
+      },
+      "timingEnabled": true,
+      "configuredTraceRatio": 0.01,
+      "averageCores": {
+        "game": 0.05820868324995762,
+        "gate": 0.1360478485917314
+      }
+    }
+  ],
+  "checks": {
+    "summaryByteIdentical": 3,
+    "threeRoundBudgetRejected": true,
+    "processesExited": 12,
+    "temporaryContainersRemoved": 12
+  },
+  "dependencies": {
+    "opentelemetry-proto": "1.46.1",
+    "prometheus-client": "0.26.0",
+    "protobuf": "7.37.0"
+  }
+}

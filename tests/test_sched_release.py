@@ -9,7 +9,8 @@ from urllib.request import Request, urlopen
 import pytest
 
 from conftest import running_cluster
-from tools.sched import Sched, TARGETS, check_execution, verified_artifact
+from tools.sched import Sched, TARGETS, check_execution
+from tools.verify import verified_artifact
 
 
 @pytest.fixture

@@ -10,6 +10,17 @@ import subprocess
 import time
 
 
+def log_events(text, message):
+    """按顶层正文选择服务日志，保留完整事件供验收取证。"""
+    events = []
+    for line in text.splitlines():
+        if line.startswith("{") and message in line:
+            event = json.loads(line)
+            if event.get("message") == message:
+                events.append(event)
+    return events
+
+
 def check(value, message):
     if not value:
         raise RuntimeError(message)

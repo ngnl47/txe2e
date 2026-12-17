@@ -1,0 +1,1932 @@
+{
+  "case": "m6g-stability",
+  "scope": "两批既有九轮分开复算。同配置三次极差仅描述重复性，预算沿用各批原判定。未新增运行。",
+  "method": {
+    "latency": "summary.json 的四个 HDR 直方图，沿用 hdrhistogram-go v1.1.2 的 ValueAtQuantile，单位微秒。每个直方图 240000 个样本，P99 与最大值均回核。",
+    "cpuUs": "Gate、Game 的首尾进程 CPU 增量按实发上行数归一。",
+    "estimatedCoresBeforeAfterBySplit": "仅 A。ps 累计 CPU 与首尾指标估算前、后段合计用核。两行分别假定在主机取证起点、终点分割。时钟与采集接口不同，仅作方向参考。",
+    "interior": "仅 B、C。在 8 次周期采集之间逐段计算 Gate CPU 增量除以发布增量、Game CPU 增量除以 Ping 计时增量，再求和。相邻 7 段不作独立轮次。",
+    "host": "主机起止一分钟负载、中点发生器 ps 百分比与四个本轮 Docker 依赖 CPU 百分比之和。测量口径不同，不与服务端 CPU 相加。",
+    "byGroup": "按批次和组别各取三轮，spreadPctMedian 为极差除以中位数再乘 100。使用舍入前数值，以原始证据为准。"
+  },
+  "batches": [
+    {
+      "source": "evidence/m6b-formal-darwin-amd64.json",
+      "sha256": "95305ffd21d8e5ef9488a47a97c2fb8bd04058886e903c0dbcbcc91a4345e8b0",
+      "rounds": [
+        {
+          "label": "1A",
+          "runID": "txbench-20261215T091121-7e377c57",
+          "cpuUs": 311.511217,
+          "allocBytes": 2246.785067,
+          "mutexUs": 31.968253,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 4331,
+              "P95Us": 5923,
+              "P99Us": 6543,
+              "P999Us": 24079
+            },
+            "Response": {
+              "P50Us": 1209,
+              "P95Us": 2107,
+              "P99Us": 2671,
+              "P999Us": 4727
+            },
+            "Schedule": {
+              "P50Us": 2997,
+              "P95Us": 5091,
+              "P99Us": 5331,
+              "P999Us": 19503
+            },
+            "Send": {
+              "P50Us": 25,
+              "P95Us": 125,
+              "P99Us": 257,
+              "P999Us": 1310
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.068374,
+              61.4415
+            ],
+            "txbenchPsCpuPct": 40.1,
+            "dockerFourCpuPctSum": 3.81,
+            "load1mStartExit": [
+              1.883789,
+              5.709473
+            ]
+          },
+          "gate": {
+            "cpuUs": 216.504067,
+            "snapshotSeconds": 120.510726,
+            "gcCycles": 22,
+            "gcPauseMs": 8.957546
+          },
+          "game": {
+            "cpuUs": 95.00715,
+            "snapshotSeconds": 120.486377,
+            "gcCycles": 28,
+            "gcPauseMs": 11.008257
+          },
+          "estimatedCoresBeforeAfterBySplit": [
+            [
+              0.623734,
+              0.617182
+            ],
+            [
+              0.59983,
+              0.642185
+            ]
+          ]
+        },
+        {
+          "label": "1B",
+          "runID": "txbench-20261215T091347-ba16b5fe",
+          "cpuUs": 241.996658,
+          "allocBytes": 2329.495933,
+          "mutexUs": 27.343965,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 4351,
+              "P95Us": 5911,
+              "P99Us": 6783,
+              "P999Us": 11831
+            },
+            "Response": {
+              "P50Us": 1832,
+              "P95Us": 2653,
+              "P99Us": 3193,
+              "P999Us": 4587
+            },
+            "Schedule": {
+              "P50Us": 2471,
+              "P95Us": 3717,
+              "P99Us": 4415,
+              "P999Us": 10335
+            },
+            "Send": {
+              "P50Us": 37,
+              "P95Us": 201,
+              "P99Us": 426,
+              "P999Us": 1561
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.10114,
+              61.436975
+            ],
+            "txbenchPsCpuPct": 33.7,
+            "dockerFourCpuPctSum": 3.03,
+            "load1mStartExit": [
+              5.709473,
+              4.067871
+            ]
+          },
+          "gate": {
+            "cpuUs": 168.707658,
+            "snapshotSeconds": 120.513077,
+            "gcCycles": 22,
+            "gcPauseMs": 9.742854
+          },
+          "game": {
+            "cpuUs": 73.289,
+            "snapshotSeconds": 120.511727,
+            "gcCycles": 30,
+            "gcPauseMs": 19.921591
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.9856,
+              "gameCount": 30000,
+              "gameSeconds": 14.98575,
+              "cpuUs": 248.181
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.001829,
+              "gameCount": 30000,
+              "gameSeconds": 15.001684,
+              "cpuUs": 244.461167
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.005853,
+              "gameCount": 30000,
+              "gameSeconds": 15.006079,
+              "cpuUs": 239.746
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.993283,
+              "gameCount": 30000,
+              "gameSeconds": 14.993538,
+              "cpuUs": 243.364433
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.003216,
+              "gameCount": 30000,
+              "gameSeconds": 15.002831,
+              "cpuUs": 237.618167
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.994578,
+              "gameCount": 30000,
+              "gameSeconds": 14.994612,
+              "cpuUs": 241.7438
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.011902,
+              "gameCount": 30000,
+              "gameSeconds": 15.011416,
+              "cpuUs": 236.852733
+            }
+          ]
+        },
+        {
+          "label": "1C",
+          "runID": "txbench-20261215T091612-d22879a4",
+          "cpuUs": 234.897779,
+          "allocBytes": 2796.894567,
+          "mutexUs": 27.325769,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 4017,
+              "P95Us": 5711,
+              "P99Us": 6387,
+              "P999Us": 8171
+            },
+            "Response": {
+              "P50Us": 1832,
+              "P95Us": 2619,
+              "P99Us": 3255,
+              "P999Us": 4791
+            },
+            "Schedule": {
+              "P50Us": 2115,
+              "P95Us": 3601,
+              "P99Us": 4059,
+              "P999Us": 6495
+            },
+            "Send": {
+              "P50Us": 43,
+              "P95Us": 213,
+              "P99Us": 429,
+              "P999Us": 1559
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.249827,
+              61.619264
+            ],
+            "txbenchPsCpuPct": 33.2,
+            "dockerFourCpuPctSum": 3.44,
+            "load1mStartExit": [
+              4.067871,
+              6.383789
+            ]
+          },
+          "gate": {
+            "cpuUs": 161.636988,
+            "snapshotSeconds": 120.494597,
+            "gcCycles": 23,
+            "gcPauseMs": 10.25801
+          },
+          "game": {
+            "cpuUs": 73.260792,
+            "snapshotSeconds": 120.472911,
+            "gcCycles": 39,
+            "gcPauseMs": 21.571529
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.998709,
+              "gameCount": 30000,
+              "gameSeconds": 14.999046,
+              "cpuUs": 238.5669
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.00372,
+              "gameCount": 30000,
+              "gameSeconds": 15.004315,
+              "cpuUs": 240.046233
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.987304,
+              "gameCount": 30000,
+              "gameSeconds": 14.986657,
+              "cpuUs": 238.648767
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.012813,
+              "gameCount": 30000,
+              "gameSeconds": 15.013247,
+              "cpuUs": 232.5544
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.991195,
+              "gameCount": 30000,
+              "gameSeconds": 14.990848,
+              "cpuUs": 237.497467
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.995359,
+              "gameCount": 30000,
+              "gameSeconds": 14.995872,
+              "cpuUs": 233.0396
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.995432,
+              "gameCount": 30000,
+              "gameSeconds": 14.994515,
+              "cpuUs": 225.026633
+            }
+          ]
+        },
+        {
+          "label": "2B",
+          "runID": "txbench-20261215T091838-82050666",
+          "cpuUs": 220.511942,
+          "allocBytes": 2330.781367,
+          "mutexUs": 25.076512,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 3683,
+              "P95Us": 5335,
+              "P99Us": 5943,
+              "P999Us": 7443
+            },
+            "Response": {
+              "P50Us": 1577,
+              "P95Us": 2487,
+              "P99Us": 2977,
+              "P999Us": 4107
+            },
+            "Schedule": {
+              "P50Us": 2036,
+              "P95Us": 3345,
+              "P99Us": 3909,
+              "P999Us": 6007
+            },
+            "Send": {
+              "P50Us": 31,
+              "P95Us": 176,
+              "P99Us": 403,
+              "P999Us": 1462
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.195719,
+              61.243607
+            ],
+            "txbenchPsCpuPct": 31.4,
+            "dockerFourCpuPctSum": 2.98,
+            "load1mStartExit": [
+              6.383789,
+              6.395996
+            ]
+          },
+          "gate": {
+            "cpuUs": 154.098179,
+            "snapshotSeconds": 120.518968,
+            "gcCycles": 23,
+            "gcPauseMs": 8.521064
+          },
+          "game": {
+            "cpuUs": 66.413763,
+            "snapshotSeconds": 120.508285,
+            "gcCycles": 30,
+            "gcPauseMs": 15.554678
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.000427,
+              "gameCount": 30000,
+              "gameSeconds": 14.999913,
+              "cpuUs": 183.659733
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.00833,
+              "gameCount": 30000,
+              "gameSeconds": 15.008104,
+              "cpuUs": 220.034467
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.984508,
+              "gameCount": 29900,
+              "gameSeconds": 14.983481,
+              "cpuUs": 230.677314
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.002044,
+              "gameCount": 30100,
+              "gameSeconds": 15.003665,
+              "cpuUs": 232.139416
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.016714,
+              "gameCount": 30000,
+              "gameSeconds": 15.016375,
+              "cpuUs": 233.8243
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.994617,
+              "gameCount": 30000,
+              "gameSeconds": 14.994413,
+              "cpuUs": 226.645633
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.011514,
+              "gameCount": 30000,
+              "gameSeconds": 15.01205,
+              "cpuUs": 229.4686
+            }
+          ]
+        },
+        {
+          "label": "2C",
+          "runID": "txbench-20261215T092104-d7d5b7da",
+          "cpuUs": 252.645179,
+          "allocBytes": 2793.6018,
+          "mutexUs": 28.801683,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 2985,
+              "P95Us": 4427,
+              "P99Us": 5195,
+              "P999Us": 31183
+            },
+            "Response": {
+              "P50Us": 1441,
+              "P95Us": 2307,
+              "P99Us": 2913,
+              "P999Us": 4615
+            },
+            "Schedule": {
+              "P50Us": 1447,
+              "P95Us": 2723,
+              "P99Us": 3115,
+              "P999Us": 13991
+            },
+            "Send": {
+              "P50Us": 29,
+              "P95Us": 159,
+              "P99Us": 328,
+              "P999Us": 1622
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.077739,
+              61.451199
+            ],
+            "txbenchPsCpuPct": 39.6,
+            "dockerFourCpuPctSum": 2.66,
+            "load1mStartExit": [
+              6.395996,
+              6.813477
+            ]
+          },
+          "gate": {
+            "cpuUs": 171.633696,
+            "snapshotSeconds": 120.510883,
+            "gcCycles": 22,
+            "gcPauseMs": 9.658187
+          },
+          "game": {
+            "cpuUs": 81.011483,
+            "snapshotSeconds": 120.499188,
+            "gcCycles": 39,
+            "gcPauseMs": 18.771087
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.994779,
+              "gameCount": 30000,
+              "gameSeconds": 14.99553,
+              "cpuUs": 250.254367
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.998478,
+              "gameCount": 29984,
+              "gameSeconds": 14.998289,
+              "cpuUs": 255.595986
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.007842,
+              "gameCount": 30016,
+              "gameSeconds": 15.00792,
+              "cpuUs": 251.476388
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.003367,
+              "gameCount": 30000,
+              "gameSeconds": 15.003201,
+              "cpuUs": 250.708567
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.990785,
+              "gameCount": 30000,
+              "gameSeconds": 14.990734,
+              "cpuUs": 254.4722
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.019793,
+              "gameCount": 30000,
+              "gameSeconds": 15.019787,
+              "cpuUs": 255.582733
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.981386,
+              "gameCount": 30000,
+              "gameSeconds": 14.981266,
+              "cpuUs": 256.993167
+            }
+          ]
+        },
+        {
+          "label": "2A",
+          "runID": "txbench-20261215T092330-4732951b",
+          "cpuUs": 242.065592,
+          "allocBytes": 2252.7933,
+          "mutexUs": 31.869527,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 3759,
+              "P95Us": 5651,
+              "P99Us": 6347,
+              "P999Us": 19807
+            },
+            "Response": {
+              "P50Us": 1808,
+              "P95Us": 2687,
+              "P99Us": 3265,
+              "P999Us": 4619
+            },
+            "Schedule": {
+              "P50Us": 1909,
+              "P95Us": 3411,
+              "P99Us": 4027,
+              "P999Us": 17727
+            },
+            "Send": {
+              "P50Us": 32,
+              "P95Us": 182,
+              "P99Us": 428,
+              "P999Us": 1771
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.006385,
+              61.395355
+            ],
+            "txbenchPsCpuPct": 30.3,
+            "dockerFourCpuPctSum": 3.21,
+            "load1mStartExit": [
+              6.813477,
+              4.001465
+            ]
+          },
+          "gate": {
+            "cpuUs": 170.943725,
+            "snapshotSeconds": 120.513213,
+            "gcCycles": 22,
+            "gcPauseMs": 11.732467
+          },
+          "game": {
+            "cpuUs": 71.121867,
+            "snapshotSeconds": 120.502705,
+            "gcCycles": 28,
+            "gcPauseMs": 16.782357
+          },
+          "estimatedCoresBeforeAfterBySplit": [
+            [
+              0.483986,
+              0.480225
+            ],
+            [
+              0.465302,
+              0.499792
+            ]
+          ]
+        },
+        {
+          "label": "3C",
+          "runID": "txbench-20261215T092555-e3029fe6",
+          "cpuUs": 229.021437,
+          "allocBytes": 2791.107333,
+          "mutexUs": 24.741574,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 4303,
+              "P95Us": 6043,
+              "P99Us": 6683,
+              "P999Us": 8091
+            },
+            "Response": {
+              "P50Us": 1739,
+              "P95Us": 2549,
+              "P99Us": 3161,
+              "P999Us": 4287
+            },
+            "Schedule": {
+              "P50Us": 2459,
+              "P95Us": 3977,
+              "P99Us": 4499,
+              "P999Us": 6479
+            },
+            "Send": {
+              "P50Us": 38,
+              "P95Us": 203,
+              "P99Us": 412,
+              "P999Us": 1535
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.066948,
+              61.451023
+            ],
+            "txbenchPsCpuPct": 31.7,
+            "dockerFourCpuPctSum": 3.02,
+            "load1mStartExit": [
+              4.001465,
+              6.657715
+            ]
+          },
+          "gate": {
+            "cpuUs": 157.344808,
+            "snapshotSeconds": 120.503465,
+            "gcCycles": 22,
+            "gcPauseMs": 8.680516
+          },
+          "game": {
+            "cpuUs": 71.676629,
+            "snapshotSeconds": 120.504264,
+            "gcCycles": 39,
+            "gcPauseMs": 22.942024
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.998959,
+              "gameCount": 29999,
+              "gameSeconds": 14.998691,
+              "cpuUs": 234.409907
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.014981,
+              "gameCount": 30001,
+              "gameSeconds": 15.015008,
+              "cpuUs": 235.756568
+            },
+            {
+              "gateCount": 30100,
+              "gateSeconds": 15.034559,
+              "gameCount": 30000,
+              "gameSeconds": 15.000588,
+              "cpuUs": 229.425912
+            },
+            {
+              "gateCount": 29900,
+              "gateSeconds": 14.966045,
+              "gameCount": 30000,
+              "gameSeconds": 15.000048,
+              "cpuUs": 224.626346
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.000357,
+              "gameCount": 30000,
+              "gameSeconds": 15.000216,
+              "cpuUs": 221.562667
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.996168,
+              "gameCount": 30000,
+              "gameSeconds": 14.996273,
+              "cpuUs": 227.535333
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.987108,
+              "gameCount": 29973,
+              "gameSeconds": 14.986964,
+              "cpuUs": 233.568571
+            }
+          ]
+        },
+        {
+          "label": "3A",
+          "runID": "txbench-20261215T092821-566b62df",
+          "cpuUs": 298.685754,
+          "allocBytes": 2246.989367,
+          "mutexUs": 24.541025,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 5523,
+              "P95Us": 8083,
+              "P99Us": 8983,
+              "P999Us": 10447
+            },
+            "Response": {
+              "P50Us": 3521,
+              "P95Us": 5347,
+              "P99Us": 5811,
+              "P999Us": 6439
+            },
+            "Schedule": {
+              "P50Us": 1923,
+              "P95Us": 3495,
+              "P99Us": 4139,
+              "P999Us": 8063
+            },
+            "Send": {
+              "P50Us": 39,
+              "P95Us": 226,
+              "P99Us": 474,
+              "P999Us": 1650
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.131233,
+              61.510209
+            ],
+            "txbenchPsCpuPct": 38.7,
+            "dockerFourCpuPctSum": 2.63,
+            "load1mStartExit": [
+              6.657715,
+              6.046387
+            ]
+          },
+          "gate": {
+            "cpuUs": 202.210492,
+            "snapshotSeconds": 120.502222,
+            "gcCycles": 22,
+            "gcPauseMs": 6.940024
+          },
+          "game": {
+            "cpuUs": 96.475262,
+            "snapshotSeconds": 120.485092,
+            "gcCycles": 28,
+            "gcPauseMs": 9.078279
+          },
+          "estimatedCoresBeforeAfterBySplit": [
+            [
+              0.506834,
+              0.681131
+            ],
+            [
+              0.487382,
+              0.708825
+            ]
+          ]
+        },
+        {
+          "label": "3B",
+          "runID": "txbench-20261215T093046-ba2f5570",
+          "cpuUs": 246.286454,
+          "allocBytes": 2328.392733,
+          "mutexUs": 30.701733,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 3315,
+              "P95Us": 5171,
+              "P99Us": 5703,
+              "P999Us": 6799
+            },
+            "Response": {
+              "P50Us": 1753,
+              "P95Us": 2595,
+              "P99Us": 3187,
+              "P999Us": 4511
+            },
+            "Schedule": {
+              "P50Us": 1535,
+              "P95Us": 2985,
+              "P99Us": 3377,
+              "P999Us": 4275
+            },
+            "Send": {
+              "P50Us": 35,
+              "P95Us": 185,
+              "P99Us": 376,
+              "P999Us": 1436
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.128055,
+              61.50324
+            ],
+            "txbenchPsCpuPct": 33.4,
+            "dockerFourCpuPctSum": 2.91,
+            "load1mStartExit": [
+              6.442871,
+              6.833008
+            ]
+          },
+          "gate": {
+            "cpuUs": 171.159233,
+            "snapshotSeconds": 120.501815,
+            "gcCycles": 22,
+            "gcPauseMs": 11.343312
+          },
+          "game": {
+            "cpuUs": 75.127221,
+            "snapshotSeconds": 120.477549,
+            "gcCycles": 30,
+            "gcPauseMs": 16.432093
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.00125,
+              "gameCount": 30000,
+              "gameSeconds": 15.00024,
+              "cpuUs": 236.327467
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.982038,
+              "gameCount": 30000,
+              "gameSeconds": 14.982619,
+              "cpuUs": 246.514267
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.001219,
+              "gameCount": 30000,
+              "gameSeconds": 15.001649,
+              "cpuUs": 242.624467
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.002251,
+              "gameCount": 30000,
+              "gameSeconds": 15.001462,
+              "cpuUs": 245.494833
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.994848,
+              "gameCount": 30000,
+              "gameSeconds": 14.995141,
+              "cpuUs": 243.7242
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.008461,
+              "gameCount": 30000,
+              "gameSeconds": 15.008665,
+              "cpuUs": 255.8617
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.005032,
+              "gameCount": 30000,
+              "gameSeconds": 15.004897,
+              "cpuUs": 250.6001
+            }
+          ]
+        }
+      ],
+      "byGroup": {
+        "A": {
+          "cpuUS": {
+            "min": 242.065592,
+            "median": 298.685754,
+            "max": 311.511217,
+            "spread": 69.445625,
+            "spreadPctMedian": 23.250397
+          },
+          "allocBytes": {
+            "min": 2246.785067,
+            "median": 2246.989367,
+            "max": 2252.7933,
+            "spread": 6.008233,
+            "spreadPctMedian": 0.26739
+          },
+          "ResponseP99US": {
+            "min": 2671,
+            "median": 3265,
+            "max": 5811,
+            "spread": 3140,
+            "spreadPctMedian": 96.171516
+          },
+          "ScheduleP99US": {
+            "min": 4027,
+            "median": 4139,
+            "max": 5331,
+            "spread": 1304,
+            "spreadPctMedian": 31.505194
+          }
+        },
+        "B": {
+          "cpuUS": {
+            "min": 220.511942,
+            "median": 241.996658,
+            "max": 246.286454,
+            "spread": 25.774513,
+            "spreadPctMedian": 10.650772
+          },
+          "allocBytes": {
+            "min": 2328.392733,
+            "median": 2329.495933,
+            "max": 2330.781367,
+            "spread": 2.388633,
+            "spreadPctMedian": 0.102539
+          },
+          "ResponseP99US": {
+            "min": 2977,
+            "median": 3187,
+            "max": 3193,
+            "spread": 216,
+            "spreadPctMedian": 6.777534
+          },
+          "ScheduleP99US": {
+            "min": 3377,
+            "median": 3909,
+            "max": 4415,
+            "spread": 1038,
+            "spreadPctMedian": 26.554106
+          }
+        },
+        "C": {
+          "cpuUS": {
+            "min": 229.021437,
+            "median": 234.897779,
+            "max": 252.645179,
+            "spread": 23.623742,
+            "spreadPctMedian": 10.057031
+          },
+          "allocBytes": {
+            "min": 2791.107333,
+            "median": 2793.6018,
+            "max": 2796.894567,
+            "spread": 5.787233,
+            "spreadPctMedian": 0.20716
+          },
+          "ResponseP99US": {
+            "min": 2913,
+            "median": 3161,
+            "max": 3255,
+            "spread": 342,
+            "spreadPctMedian": 10.819361
+          },
+          "ScheduleP99US": {
+            "min": 3115,
+            "median": 4059,
+            "max": 4499,
+            "spread": 1384,
+            "spreadPctMedian": 34.097068
+          }
+        }
+      }
+    },
+    {
+      "source": "evidence/m6f-formal-darwin-amd64.json",
+      "sha256": "0461ef8a727e538c4f567fd185c4f0e78babb51683d504ad57ce87efb53d36a9",
+      "rounds": [
+        {
+          "label": "1A",
+          "runID": "txbench-20261215T132859-2b28154e",
+          "cpuUs": 320.975604,
+          "allocBytes": 2252.1925,
+          "mutexUs": 23.457755,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 6211,
+              "P95Us": 8319,
+              "P99Us": 9039,
+              "P999Us": 50047
+            },
+            "Response": {
+              "P50Us": 3975,
+              "P95Us": 5427,
+              "P99Us": 5911,
+              "P999Us": 6703
+            },
+            "Schedule": {
+              "P50Us": 2257,
+              "P95Us": 3229,
+              "P99Us": 3753,
+              "P999Us": 46751
+            },
+            "Send": {
+              "P50Us": 36,
+              "P95Us": 202,
+              "P99Us": 427,
+              "P999Us": 1419
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.067137,
+              60.668041
+            ],
+            "txbenchPsCpuPct": 36.5,
+            "dockerFourCpuPctSum": 3.44,
+            "load1mStartExit": [
+              4.049805,
+              3.601074
+            ]
+          },
+          "gate": {
+            "cpuUs": 214.576687,
+            "snapshotSeconds": 120.524695,
+            "gcCycles": 23,
+            "gcPauseMs": 4.830927
+          },
+          "game": {
+            "cpuUs": 106.398917,
+            "snapshotSeconds": 120.498666,
+            "gcCycles": 28,
+            "gcPauseMs": 6.070051
+          },
+          "estimatedCoresBeforeAfterBySplit": [
+            [
+              0.590776,
+              0.686521
+            ],
+            [
+              0.575313,
+              0.705037
+            ]
+          ]
+        },
+        {
+          "label": "1B",
+          "runID": "txbench-20261215T133124-b1d45a7b",
+          "cpuUs": 237.251762,
+          "allocBytes": 2323.333967,
+          "mutexUs": 27.054523,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 3455,
+              "P95Us": 4731,
+              "P99Us": 6099,
+              "P999Us": 28479
+            },
+            "Response": {
+              "P50Us": 1431,
+              "P95Us": 2409,
+              "P99Us": 3229,
+              "P999Us": 7831
+            },
+            "Schedule": {
+              "P50Us": 1924,
+              "P95Us": 2859,
+              "P99Us": 3421,
+              "P999Us": 21359
+            },
+            "Send": {
+              "P50Us": 25,
+              "P95Us": 139,
+              "P99Us": 301,
+              "P999Us": 1466
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.062802,
+              61.44063
+            ],
+            "txbenchPsCpuPct": 34.7,
+            "dockerFourCpuPctSum": 2.54,
+            "load1mStartExit": [
+              3.873047,
+              4.041016
+            ]
+          },
+          "gate": {
+            "cpuUs": 164.087421,
+            "snapshotSeconds": 120.507679,
+            "gcCycles": 21,
+            "gcPauseMs": 9.450266
+          },
+          "game": {
+            "cpuUs": 73.164342,
+            "snapshotSeconds": 120.499826,
+            "gcCycles": 29,
+            "gcPauseMs": 15.035993
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.985757,
+              "gameCount": 30000,
+              "gameSeconds": 14.985603,
+              "cpuUs": 244.475733
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.014464,
+              "gameCount": 30000,
+              "gameSeconds": 15.014267,
+              "cpuUs": 245.3953
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.984926,
+              "gameCount": 29981,
+              "gameSeconds": 14.985242,
+              "cpuUs": 211.416244
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.012396,
+              "gameCount": 30019,
+              "gameSeconds": 15.012175,
+              "cpuUs": 233.868122
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.00011,
+              "gameCount": 30000,
+              "gameSeconds": 14.999986,
+              "cpuUs": 238.5583
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.000309,
+              "gameCount": 30000,
+              "gameSeconds": 15.000385,
+              "cpuUs": 246.047667
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.987684,
+              "gameCount": 29939,
+              "gameSeconds": 14.987595,
+              "cpuUs": 249.299233
+            }
+          ]
+        },
+        {
+          "label": "1C",
+          "runID": "txbench-20261215T133350-c6147144",
+          "cpuUs": 212.639554,
+          "allocBytes": 2448.327667,
+          "mutexUs": 25.223017,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 2601,
+              "P95Us": 3671,
+              "P99Us": 4403,
+              "P999Us": 6079
+            },
+            "Response": {
+              "P50Us": 1588,
+              "P95Us": 2275,
+              "P99Us": 2813,
+              "P999Us": 3917
+            },
+            "Schedule": {
+              "P50Us": 958,
+              "P95Us": 1752,
+              "P99Us": 2207,
+              "P999Us": 4707
+            },
+            "Send": {
+              "P50Us": 32,
+              "P95Us": 179,
+              "P99Us": 377,
+              "P999Us": 1673
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.106479,
+              61.189962
+            ],
+            "txbenchPsCpuPct": 28.7,
+            "dockerFourCpuPctSum": 3.31,
+            "load1mStartExit": [
+              4.041016,
+              3.817383
+            ]
+          },
+          "gate": {
+            "cpuUs": 147.759688,
+            "snapshotSeconds": 120.523202,
+            "gcCycles": 22,
+            "gcPauseMs": 10.370104
+          },
+          "game": {
+            "cpuUs": 64.879867,
+            "snapshotSeconds": 120.518036,
+            "gcCycles": 32,
+            "gcPauseMs": 15.827777
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.020556,
+              "gameCount": 30000,
+              "gameSeconds": 15.019176,
+              "cpuUs": 213.159467
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.978991,
+              "gameCount": 30000,
+              "gameSeconds": 14.980482,
+              "cpuUs": 211.325567
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.018692,
+              "gameCount": 30000,
+              "gameSeconds": 15.018796,
+              "cpuUs": 218.582433
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.992864,
+              "gameCount": 30000,
+              "gameSeconds": 14.991031,
+              "cpuUs": 214.233033
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.989964,
+              "gameCount": 30000,
+              "gameSeconds": 14.991719,
+              "cpuUs": 216.4107
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.01725,
+              "gameCount": 30000,
+              "gameSeconds": 15.017261,
+              "cpuUs": 208.977967
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.980003,
+              "gameCount": 30000,
+              "gameSeconds": 14.980083,
+              "cpuUs": 208.828267
+            }
+          ]
+        },
+        {
+          "label": "2B",
+          "runID": "txbench-20261215T133616-76039586",
+          "cpuUs": 200.564621,
+          "allocBytes": 2331.843367,
+          "mutexUs": 21.275579,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 3017,
+              "P95Us": 4039,
+              "P99Us": 4991,
+              "P999Us": 10535
+            },
+            "Response": {
+              "P50Us": 1806,
+              "P95Us": 2645,
+              "P99Us": 3279,
+              "P999Us": 8027
+            },
+            "Schedule": {
+              "P50Us": 1142,
+              "P95Us": 1968,
+              "P99Us": 2497,
+              "P999Us": 5851
+            },
+            "Send": {
+              "P50Us": 37,
+              "P95Us": 224,
+              "P99Us": 452,
+              "P999Us": 1417
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.129631,
+              61.526808
+            ],
+            "txbenchPsCpuPct": 26.6,
+            "dockerFourCpuPctSum": 2.51,
+            "load1mStartExit": [
+              3.817383,
+              2.455566
+            ]
+          },
+          "gate": {
+            "cpuUs": 141.669096,
+            "snapshotSeconds": 120.509229,
+            "gcCycles": 22,
+            "gcPauseMs": 10.497938
+          },
+          "game": {
+            "cpuUs": 58.895525,
+            "snapshotSeconds": 120.486197,
+            "gcCycles": 30,
+            "gcPauseMs": 18.683254
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.014536,
+              "gameCount": 30000,
+              "gameSeconds": 15.01429,
+              "cpuUs": 196.542767
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.987905,
+              "gameCount": 30000,
+              "gameSeconds": 14.988304,
+              "cpuUs": 196.0646
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.012405,
+              "gameCount": 30000,
+              "gameSeconds": 15.012351,
+              "cpuUs": 201.7017
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.995259,
+              "gameCount": 30000,
+              "gameSeconds": 14.994996,
+              "cpuUs": 194.5556
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.003909,
+              "gameCount": 30000,
+              "gameSeconds": 15.003819,
+              "cpuUs": 202.2765
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.994461,
+              "gameCount": 30000,
+              "gameSeconds": 14.99467,
+              "cpuUs": 204.5703
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.989771,
+              "gameCount": 29970,
+              "gameSeconds": 14.989709,
+              "cpuUs": 205.874303
+            }
+          ]
+        },
+        {
+          "label": "2C",
+          "runID": "txbench-20261215T133842-e9caf114",
+          "cpuUs": 205.121096,
+          "allocBytes": 2447.045667,
+          "mutexUs": 22.850208,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 2649,
+              "P95Us": 4065,
+              "P99Us": 5067,
+              "P999Us": 10767
+            },
+            "Response": {
+              "P50Us": 1622,
+              "P95Us": 2319,
+              "P99Us": 3005,
+              "P999Us": 5223
+            },
+            "Schedule": {
+              "P50Us": 938,
+              "P95Us": 2313,
+              "P99Us": 3009,
+              "P999Us": 6459
+            },
+            "Send": {
+              "P50Us": 40,
+              "P95Us": 205,
+              "P99Us": 408,
+              "P999Us": 1350
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.208003,
+              61.62211
+            ],
+            "txbenchPsCpuPct": 29.3,
+            "dockerFourCpuPctSum": 3.24,
+            "load1mStartExit": [
+              2.455566,
+              3.294434
+            ]
+          },
+          "gate": {
+            "cpuUs": 142.841512,
+            "snapshotSeconds": 120.503174,
+            "gcCycles": 22,
+            "gcPauseMs": 9.965068
+          },
+          "game": {
+            "cpuUs": 62.279583,
+            "snapshotSeconds": 120.48024,
+            "gcCycles": 33,
+            "gcPauseMs": 14.002393
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.011068,
+              "gameCount": 30000,
+              "gameSeconds": 15.011786,
+              "cpuUs": 201.548333
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.000223,
+              "gameCount": 30000,
+              "gameSeconds": 15.000277,
+              "cpuUs": 207.032267
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.985635,
+              "gameCount": 29981,
+              "gameSeconds": 14.985018,
+              "cpuUs": 207.074327
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.003805,
+              "gameCount": 30019,
+              "gameSeconds": 15.004707,
+              "cpuUs": 204.600451
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.005517,
+              "gameCount": 30000,
+              "gameSeconds": 15.005133,
+              "cpuUs": 209.5388
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.993346,
+              "gameCount": 30000,
+              "gameSeconds": 14.992836,
+              "cpuUs": 204.510567
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.001016,
+              "gameCount": 30000,
+              "gameSeconds": 15.002026,
+              "cpuUs": 202.846233
+            }
+          ]
+        },
+        {
+          "label": "2A",
+          "runID": "txbench-20261215T134108-cc6d16f2",
+          "cpuUs": 219.6431,
+          "allocBytes": 2250.5363,
+          "mutexUs": 25.422566,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 2849,
+              "P95Us": 4175,
+              "P99Us": 5551,
+              "P999Us": 39263
+            },
+            "Response": {
+              "P50Us": 1574,
+              "P95Us": 2387,
+              "P99Us": 3359,
+              "P999Us": 7671
+            },
+            "Schedule": {
+              "P50Us": 1216,
+              "P95Us": 2305,
+              "P99Us": 3373,
+              "P999Us": 37695
+            },
+            "Send": {
+              "P50Us": 30,
+              "P95Us": 175,
+              "P99Us": 369,
+              "P999Us": 1636
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.127531,
+              61.137289
+            ],
+            "txbenchPsCpuPct": 28.6,
+            "dockerFourCpuPctSum": 3.42,
+            "load1mStartExit": [
+              3.294434,
+              3.538086
+            ]
+          },
+          "gate": {
+            "cpuUs": 154.142046,
+            "snapshotSeconds": 120.516165,
+            "gcCycles": 22,
+            "gcPauseMs": 10.774031
+          },
+          "game": {
+            "cpuUs": 65.501054,
+            "snapshotSeconds": 120.498597,
+            "gcCycles": 28,
+            "gcPauseMs": 13.747856
+          },
+          "estimatedCoresBeforeAfterBySplit": [
+            [
+              0.422635,
+              0.451903
+            ],
+            [
+              0.408852,
+              0.467326
+            ]
+          ]
+        },
+        {
+          "label": "3C",
+          "runID": "txbench-20261215T134334-3cb2fa8e",
+          "cpuUs": 235.856267,
+          "allocBytes": 2441.7709,
+          "mutexUs": 27.126012,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 4067,
+              "P95Us": 5355,
+              "P99Us": 6903,
+              "P999Us": 39935
+            },
+            "Response": {
+              "P50Us": 1704,
+              "P95Us": 2671,
+              "P99Us": 3627,
+              "P999Us": 13543
+            },
+            "Schedule": {
+              "P50Us": 2273,
+              "P95Us": 3343,
+              "P99Us": 4093,
+              "P999Us": 34879
+            },
+            "Send": {
+              "P50Us": 34,
+              "P95Us": 200,
+              "P99Us": 445,
+              "P999Us": 1626
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.158201,
+              61.51905
+            ],
+            "txbenchPsCpuPct": 37.0,
+            "dockerFourCpuPctSum": 3.84,
+            "load1mStartExit": [
+              3.538086,
+              6.633789
+            ]
+          },
+          "gate": {
+            "cpuUs": 163.081529,
+            "snapshotSeconds": 120.519395,
+            "gcCycles": 22,
+            "gcPauseMs": 11.340414
+          },
+          "game": {
+            "cpuUs": 72.774738,
+            "snapshotSeconds": 120.499638,
+            "gcCycles": 32,
+            "gcPauseMs": 18.089151
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.987919,
+              "gameCount": 30000,
+              "gameSeconds": 14.987985,
+              "cpuUs": 217.524067
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.997426,
+              "gameCount": 30000,
+              "gameSeconds": 14.997584,
+              "cpuUs": 233.045167
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.006278,
+              "gameCount": 30000,
+              "gameSeconds": 15.006117,
+              "cpuUs": 230.367833
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.992811,
+              "gameCount": 29999,
+              "gameSeconds": 14.992782,
+              "cpuUs": 239.411964
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.015839,
+              "gameCount": 30001,
+              "gameSeconds": 15.015933,
+              "cpuUs": 241.329936
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.98794,
+              "gameCount": 30000,
+              "gameSeconds": 14.987879,
+              "cpuUs": 250.9374
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.006352,
+              "gameCount": 30000,
+              "gameSeconds": 15.006481,
+              "cpuUs": 237.570833
+            }
+          ]
+        },
+        {
+          "label": "3A",
+          "runID": "txbench-20261215T134601-373a0ac4",
+          "cpuUs": 230.264054,
+          "allocBytes": 2248.1766,
+          "mutexUs": 26.895758,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 3721,
+              "P95Us": 5063,
+              "P99Us": 6359,
+              "P999Us": 39263
+            },
+            "Response": {
+              "P50Us": 1728,
+              "P95Us": 2623,
+              "P99Us": 3389,
+              "P999Us": 7683
+            },
+            "Schedule": {
+              "P50Us": 1939,
+              "P95Us": 2917,
+              "P99Us": 3495,
+              "P999Us": 37535
+            },
+            "Send": {
+              "P50Us": 34,
+              "P95Us": 202,
+              "P99Us": 431,
+              "P999Us": 1604
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.097137,
+              60.726448
+            ],
+            "txbenchPsCpuPct": 26.4,
+            "dockerFourCpuPctSum": 2.93,
+            "load1mStartExit": [
+              6.633789,
+              7.307129
+            ]
+          },
+          "gate": {
+            "cpuUs": 162.048338,
+            "snapshotSeconds": 120.514675,
+            "gcCycles": 22,
+            "gcPauseMs": 11.409763
+          },
+          "game": {
+            "cpuUs": 68.215717,
+            "snapshotSeconds": 120.491155,
+            "gcCycles": 28,
+            "gcPauseMs": 16.950915
+          },
+          "estimatedCoresBeforeAfterBySplit": [
+            [
+              0.462341,
+              0.454918
+            ],
+            [
+              0.450035,
+              0.467417
+            ]
+          ]
+        },
+        {
+          "label": "3B",
+          "runID": "txbench-20261215T134826-90e70635",
+          "cpuUs": 275.800662,
+          "allocBytes": 2329.1882,
+          "mutexUs": 26.142012,
+          "latency": {
+            "PlannedResponse": {
+              "P50Us": 3111,
+              "P95Us": 4915,
+              "P99Us": 5851,
+              "P999Us": 28015
+            },
+            "Response": {
+              "P50Us": 1335,
+              "P95Us": 2311,
+              "P99Us": 3097,
+              "P999Us": 5299
+            },
+            "Schedule": {
+              "P50Us": 1543,
+              "P95Us": 4239,
+              "P99Us": 4435,
+              "P999Us": 26959
+            },
+            "Send": {
+              "P50Us": 27,
+              "P95Us": 156,
+              "P99Us": 330,
+              "P999Us": 1389
+            }
+          },
+          "capacityWaits": 0,
+          "host": {
+            "nearMidpointSeconds": [
+              59.246029,
+              61.666555
+            ],
+            "txbenchPsCpuPct": 37.4,
+            "dockerFourCpuPctSum": 2.98,
+            "load1mStartExit": [
+              7.307129,
+              8.239746
+            ]
+          },
+          "gate": {
+            "cpuUs": 189.407637,
+            "snapshotSeconds": 120.521058,
+            "gcCycles": 22,
+            "gcPauseMs": 9.772092
+          },
+          "game": {
+            "cpuUs": 86.393025,
+            "snapshotSeconds": 120.497214,
+            "gcCycles": 29,
+            "gcPauseMs": 12.635842
+          },
+          "interior": [
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.003897,
+              "gameCount": 30000,
+              "gameSeconds": 15.002958,
+              "cpuUs": 267.395333
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.002024,
+              "gameCount": 30000,
+              "gameSeconds": 15.002965,
+              "cpuUs": 284.907933
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 14.994737,
+              "gameCount": 30000,
+              "gameSeconds": 14.994195,
+              "cpuUs": 286.353933
+            },
+            {
+              "gateCount": 29989,
+              "gateSeconds": 14.990908,
+              "gameCount": 29961,
+              "gameSeconds": 14.990598,
+              "cpuUs": 268.508
+            },
+            {
+              "gateCount": 30011,
+              "gateSeconds": 15.00142,
+              "gameCount": 30014,
+              "gameSeconds": 15.0017,
+              "cpuUs": 261.503344
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.007703,
+              "gameCount": 30025,
+              "gameSeconds": 15.007983,
+              "cpuUs": 294.683426
+            },
+            {
+              "gateCount": 30000,
+              "gateSeconds": 15.003207,
+              "gameCount": 30000,
+              "gameSeconds": 15.003376,
+              "cpuUs": 270.562067
+            }
+          ]
+        }
+      ],
+      "byGroup": {
+        "A": {
+          "cpuUS": {
+            "min": 219.6431,
+            "median": 230.264054,
+            "max": 320.975604,
+            "spread": 101.332504,
+            "spreadPctMedian": 44.007088
+          },
+          "allocBytes": {
+            "min": 2248.1766,
+            "median": 2250.5363,
+            "max": 2252.1925,
+            "spread": 4.0159,
+            "spreadPctMedian": 0.178442
+          },
+          "ResponseP99US": {
+            "min": 3359,
+            "median": 3389,
+            "max": 5911,
+            "spread": 2552,
+            "spreadPctMedian": 75.302449
+          },
+          "ScheduleP99US": {
+            "min": 3373,
+            "median": 3495,
+            "max": 3753,
+            "spread": 380,
+            "spreadPctMedian": 10.872675
+          }
+        },
+        "B": {
+          "cpuUS": {
+            "min": 200.564621,
+            "median": 237.251762,
+            "max": 275.800662,
+            "spread": 75.236042,
+            "spreadPctMedian": 31.711479
+          },
+          "allocBytes": {
+            "min": 2323.333967,
+            "median": 2329.1882,
+            "max": 2331.843367,
+            "spread": 8.5094,
+            "spreadPctMedian": 0.365338
+          },
+          "ResponseP99US": {
+            "min": 3097,
+            "median": 3229,
+            "max": 3279,
+            "spread": 182,
+            "spreadPctMedian": 5.63642
+          },
+          "ScheduleP99US": {
+            "min": 2497,
+            "median": 3421,
+            "max": 4435,
+            "spread": 1938,
+            "spreadPctMedian": 56.650102
+          }
+        },
+        "C": {
+          "cpuUS": {
+            "min": 205.121096,
+            "median": 212.639554,
+            "max": 235.856267,
+            "spread": 30.735171,
+            "spreadPctMedian": 14.454117
+          },
+          "allocBytes": {
+            "min": 2441.7709,
+            "median": 2447.045667,
+            "max": 2448.327667,
+            "spread": 6.556767,
+            "spreadPctMedian": 0.267946
+          },
+          "ResponseP99US": {
+            "min": 2813,
+            "median": 3005,
+            "max": 3627,
+            "spread": 814,
+            "spreadPctMedian": 27.088186
+          },
+          "ScheduleP99US": {
+            "min": 2207,
+            "median": 3009,
+            "max": 4093,
+            "spread": 1886,
+            "spreadPctMedian": 62.678631
+          }
+        }
+      }
+    }
+  ],
+  "checks": {
+    "clientHistograms": 72,
+    "sources": 198,
+    "captures": 336,
+    "interiorIntervals": 84
+  }
+}

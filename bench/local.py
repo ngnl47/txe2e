@@ -14,7 +14,7 @@ from tools.check_environment import check, command, process, read
 
 
 @contextmanager
-def managed(bundle, work, topology, profile, sessions, evidence):
+def managed(bundle, work, topology, profile, sessions, evidence, observation):
     topology = Path(topology)
     declaration = json.loads(topology.read_bytes())
     roles = list(declaration["instances"].values())
@@ -26,6 +26,10 @@ def managed(bundle, work, topology, profile, sessions, evidence):
     args = [bundle / "clusterctl", "up", "--bench-profile", profile, "--archive",
             bundle / "program-bench.tar.gz", "--topology-file", work / "topology.json",
             "--run-dir", work / "environment"]
+    if observation:
+        args.extend(["--game-metrics", "--bench-observation", observation.group])
+        if observation.group == "C":
+            args.extend(["--otlp-port", str(observation.port)])
     with process(args, work, work / "environment.log") as owner:
         ready = read(owner, 180)
         check(ready["type"] == "ready", "环境未就绪")
@@ -35,6 +39,8 @@ def managed(bundle, work, topology, profile, sessions, evidence):
         gates = {k: n for k, n in nodes.items() if n["service"] == "gate"}
         evidence["environmentRunId"] = ready["runId"]
         try:
+            if observation:
+                observation.bind(nodes)
             yield login, gates
         finally:
             command(owner, "stop")
@@ -64,16 +70,22 @@ def stop_all(processes, grace=5):
     return forced
 
 
-def run_shards(binary, work, plan, gates, ramp, evidence):
+def run_shards(binary, work, plan, gates, ramp, evidence, observation):
     processes = {}
     start = datetime.fromisoformat(plan["Start"]).timestamp()
     start_mono = time.monotonic() + start - time.time()
+    if observation:
+        observation.arm(plan, start_mono)
 
     def wait_row(sid, filename, deadline):
         path = work / filename
         while time.monotonic() < deadline:
             if any(p.poll() is not None for p in processes.values()):
                 raise RuntimeError(f"等待 {sid} 时已有分片提前退出")
+            # 只在放行后借用原有等待循环。窗口结束的快照必须早于关闭许可。
+            if observation and "releasedAt" in evidence and not observation.poll():
+                time.sleep(.02)
+                continue
             if path.exists():
                 return json.loads(path.read_bytes())
             time.sleep(.02)
@@ -125,20 +137,27 @@ def run(args):
     shutil.copyfile(bundle / "manifest.json", work / "manifest.json")
     evidence = new_evidence(args.target, args.run_id, args.sessions, args.duration, args.down_rate)
     evidence["clockScope"] = "same-host"
+    observation = None
+    if args.observation:
+        from bench.observation import Observation
+        observation = Observation(args.observation, work)
     if args.target == "managed":
         environment = managed(bundle, work, args.topology, "pong" if args.down_rate == 20 else "alternate",
-                              args.sessions, evidence)
+                              args.sessions, evidence, observation)
     else:
         environment = nullcontext((args.login, {}))
     try:
-        with environment as (login, gates):
+        with ExitStack() as stack:
+            if observation:
+                observation.port = stack.enter_context(observation.traces.listen())
+            login, gates = stack.enter_context(environment)
             plan = make_manifest(args.target, args.run_id, login, args.server, args.sessions, args.duration,
                                  args.down_rate, [f"client-{i}" for i in range(args.shards)], build)
             plan["Start"] = (datetime.now(timezone.utc) + timedelta(seconds=args.prepare_seconds)).isoformat()
             write(work / "run.json", plan)
-            run_shards(bundle / "txbench", work, plan, gates, args.ramp, evidence)
+            run_shards(bundle / "txbench", work, plan, gates, args.ramp, evidence, observation)
     except (Exception, KeyboardInterrupt) as exc:
         evidence["problems"].append(str(exc) or "运行中断")
         evidence["status"] = "failed"
     write(work / "evidence.json", evidence)
-    return evidence
+    return evidence, observation.finish(args, evidence) if observation else None

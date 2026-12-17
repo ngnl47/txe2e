@@ -1,0 +1,2 @@
+opentelemetry-proto==1.46.1
+prometheus-client==0.26.0

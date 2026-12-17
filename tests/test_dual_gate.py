@@ -6,8 +6,9 @@ import subprocess
 import time
 import pytest
 
+from tools.check_environment import log_events
 from tools.player import Player, until
-from tools.lobby import confirmed, direct, fight, held_frames, mailbox, pair
+from tools.lobby import confirmed, direct, fight, held_frames, mailbox, pair, replay_charge
 
 
 def bindings(ready, side, player, attached):
@@ -91,7 +92,7 @@ def test_dual_gate(cluster, bot):
             assert direct(peer, p, text) == ids[other]["gameOwner"]
         peer.op("ack")
         paused = held_frames(p, before, 2)
-        slow_gate = mailbox(gate, 1, 2)
+        slow_gate = mailbox(gate, 1, charged=replay_charge(p.frames(paused, before["frameCount"])))
         p.op("resume", args=dict(generation=before["generation"]))
         assert [p.take("GlobalNotify")["data"]["content"] for _ in slow] == slow
         consumed = confirmed(p, paused)
@@ -111,14 +112,14 @@ def test_dual_gate(cluster, bot):
         peer_ack = peer.op("ack")["ack"]
         assert peer.obs()["lastSentAck"] == peer_ack >= ack + 3
         mailbox(nodes["gate-" + other], 1)
-        pending = mailbox(gate, 1, 3)
+        pending = mailbox(gate, 1, charged=None)
         assert p.obs()["frameCount"] == held["frameCount"]
         assert p.op("restore")["sessionId"] == p.sid
         restored = until(p.obs, lambda o: o["held"] == 3)
         assert restored["generation"] != held["generation"] and restored["consumed"] == 0
         replay = p.frames(restored, require_raw=True)
         check_replay(dict(original, index=0), replay, ack, restored)
-        assert mailbox(gate, 1, 3) == pending
+        assert mailbox(gate, 1, charged=replay_charge(replay)) == pending
         p.op("resume", args=dict(generation=restored["generation"]))
         assert [p.take("GlobalNotify")["data"]["content"] for _ in texts] == texts
         replay_done = confirmed(p, restored)
@@ -247,12 +248,10 @@ def test_sid_capacity(cluster, inputs, bot):
         gate = ready["nodes"]["gate-" + side]
         logfile = environment / gate["log"]
 
-        def events(message):
-            return [json.loads(line) for line in logfile.read_text().splitlines() if f'"message":"{message}"' in line]
-
-        limits, = events("msgq service initialized")
+        initialized, = log_events(logfile.read_text(), "msgq service initialized")
+        limits = initialized["attrs"]
         assert (limits["maxBacklogMessages"], limits["maxBacklogBytes"]) == (1024, 1 << 20)
-        stages = observed[limit] = {"limits": limits, "samples": []}
+        stages = observed[limit] = {"limits": initialized, "samples": []}
         victim, healthy = Player(bot, side), Player(bot, side + "-healthy")
         credential = "debug:capacity-" + side
         victim.enter(credential, gate)
@@ -298,11 +297,11 @@ def test_sid_capacity(cluster, inputs, bot):
                 sample("half")
         held = stages["held"] = held_frames(victim, o, count)
         sample("full")
-        full = stages["budget"] = mailbox(gate, 2, count, count * size)
-        assert full["charged"] < min(limits["maxTotalBacklogBytes"], limits["replayReclaimWatermark"])
-        assert full["reclaimed"] == baseline["reclaimed"]
         frames = victim.frames(held, o["frameCount"])
         assert len(frames) == count
+        full = stages["budget"] = mailbox(gate, 2, charged=replay_charge(frames))
+        assert full["charged"] < min(limits["maxTotalBacklogBytes"], limits["replayReclaimWatermark"])
+        assert full["reclaimed"] == baseline["reclaimed"]
         for i, f in enumerate(frames, 1):
             assert f["sequence"] == ack + i and f["commandHash"] == frame["commandHash"]
             assert f["payloadBytes"] + 13 == f["rawBytes"] - 8 == size
@@ -325,10 +324,11 @@ def test_sid_capacity(cluster, inputs, bot):
         key = "txgame:msgq:session:v2:{%s}" % old["sid"]
         assert subprocess.check_output(["docker", "exec", ready["redisContainer"], "redis-cli",
                                         "-n", str(ready["redisDB"]), "EXISTS", key], timeout=5).strip() == b"0"
-        eviction, = [e for e in events("msgq session evicted") if
-                     (e["instanceID"], e["roleID"], e["sessionID"], e["connectionID"]) ==
-                     (gate["instanceId"], old["role"], old["sid"], old["cid"])]
-        assert eviction["reason"] == "backlog_overflow"
+        evictions = log_events(logfile.read_text(), "msgq session evicted")
+        identity = (gate["instanceId"], old["role"], old["sid"], old["cid"])
+        eviction, = [e for e in evictions if tuple(e["attrs"][k] for k in
+                     ("instanceID", "roleID", "sessionID", "connectionID")) == identity]
+        assert eviction["attrs"]["reason"] == "backlog_overflow"
         stages["eviction"] = eviction
         fresh.op("logout")
         healthy.op("logout")
@@ -341,11 +341,11 @@ def test_instance_budget(cluster, bot):
     observed["limits"] = {}
     for name in ("gate-a", "gate-b"):
         log = work / "environment" / ready["nodes"][name]["log"]
-        limits, = [json.loads(line) for line in log.read_text().splitlines()
-                   if '"message":"msgq service initialized"' in line]
+        initialized, = log_events(log.read_text(), "msgq service initialized")
+        limits = initialized["attrs"]
         assert (limits["maxTotalBacklogBytes"], limits["replayReclaimWatermark"]) == (8192, 4096)
         assert (limits["maxBacklogMessages"], limits["maxBacklogBytes"]) == (1024, 1 << 20)
-        observed["limits"][name] = limits
+        observed["limits"][name] = initialized
 
     redis = ["docker", "exec", ready["redisContainer"], "redis-cli", "-n", str(ready["redisDB"])]
     gate_a, gate_b = (ready["nodes"]["gate-" + s] for s in ("a", "b"))
@@ -403,8 +403,9 @@ def test_instance_budget(cluster, bot):
     for prefix in ("a", "b"):
         direct(healthy, victim, prefix * 1500)
     healthy.op("ack")
-    pending = observed["pending"] = mailbox(gate_a, 2, 2)
-    assert pending["bytes"] >= 3000 and pending["charged"] == pending["bytes"] + 128
+    pending = observed["pending"] = mailbox(gate_a, 2, charged=None)
+    # 目标已离线，只有两次投递的内容长度能给出计费下界。
+    assert pending["charged"] >= 2 * (1500 + 64)
     assert pending["reclaimed"] == empty["reclaimed"] and pending["charged"] < 4096 < pending["charged"] + 1500
 
     healthy.op("pause")
@@ -417,8 +418,7 @@ def test_instance_budget(cluster, bot):
         frames = healthy.frames(held, before["frameCount"])
         assert [f["sequence"] for f in frames] == [before["ack"] + 1, before["ack"] + 2]
         assert frames[-1]["requestSeq"] == held["lastRequestSeq"]
-        size = sum(f["rawBytes"] - 8 for f in frames)
-        reclaimed = observed["reclaimed"] = mailbox(gate_a, 1, 2, size)
+        reclaimed = observed["reclaimed"] = mailbox(gate_a, 1, charged=replay_charge(frames))
         assert reclaimed["reclaimed"] == empty["reclaimed"] + 1 and reclaimed["charged"] > 0
         observed["rejection"] = victim.ended()
         assert healthy.obs()["ack"] == held["lastSentAck"] == before["ack"]
@@ -458,6 +458,13 @@ def test_instance_budget(cluster, bot):
     healthy.check_contiguous()
     fresh.check_contiguous()
     checkpoint(False, identity)
+
+
+def test_gate_event_uses_top_level_message():
+    text = ('{"message":"other","attrs":{"message":"msgq session evicted"}}\n'
+            '{"message":"msgq session evicted","attrs":{"reason":"backlog_overflow"}}\n')
+    eviction, = log_events(text, "msgq session evicted")
+    assert eviction["attrs"]["reason"] == "backlog_overflow"
 
 
 def test_replay_requires_original_bytes_and_no_early_ack_or_resend():

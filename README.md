@@ -4,7 +4,7 @@
 
 新增用例前先看[系统验收与旁路压测设计](docs/design.md)，了解制品交付、环境控制、玩家操作和结果判定如何配合。
 
-26 个系统用例均有原构建定向通过记录。复验前请核对[各构建的覆盖范围](#system-coverage)与[本批九项验收](#r2-system)。
+当前可收集 27 个系统用例。原 26 项的定向记录见[各构建的覆盖范围](#system-coverage)与[本批九项验收](#r2-system)，[跨 Game 存储交接](#st11)单列。ST11-E 新增断言已通过离线验证。
 
 旁路压测独立于系统用例。[S3-C 编排与取证](bench/README.md#s3-c)沿用两套指标，补齐逐 Gate、逐分片和逐进程核对。仅完成离线回归，[P4](bench/README.md#p4-local)仍对应原制品。
 
@@ -21,7 +21,7 @@ Go 普通及 `-race` 各通过 5 项。包含 [txgame 的选角与 Gate 超时�
 
 ## 旁路压测
 
-[独立编排入口与命令](bench/README.md)使用 txbench。external 仅指定一个 Login 地址，适合 IDE 已启动的进程。managed 由 txgame 环境工具装配专用诊断包，支持本机和 Linux 跨机。普通 pytest 和 26 项系统验收不启动发生器。
+[独立编排入口与命令](bench/README.md)使用 txbench。external 仅指定一个 Login 地址，适合 IDE 已启动的进程。managed 由 txgame 环境工具装配专用诊断包，支持本机和 Linux 跨机。普通 pytest 和系统验收不启动发生器。
 
 [P4 本机验收](bench/README.md#p4-local)已通过外部单进程接入、CPU 与堆快照导入 GoLand、托管单 Gate 和双 Gate 的最终 Ack 与邮箱裁剪检查。跨机运行尚未实测。
 
@@ -209,6 +209,8 @@ prepare 通过 txgame 的公开入口 `cmd/package-acceptance.py` 按名称请�
 
 ## E2 txgame 环境工具
 
+[本机托管](../txgame/cmd/README.md#启停用于调试或验收的本机拓扑)的服务进程不继承宿主的 `TX_METRICS_*`、`OTEL_*`。Gate 启动及重启时使用本轮分配的监听地址。[跨 Game 验收](#st11)通过 `--game-metrics` 额外启用 Game 指标。[邮箱取证](tools/lobby.py)直接访问对应实例的 `metricsUrl`，无需云服务。更新环境工具后按新清单交付，已打包的 clusterctl 不随源码变化。
+
 人工和自动化共用一个入口。txgame 环境工具负责环境操作，txbot 只持有玩家连接，测试侧读取两个进程各自的 stdout。将制品、清单及 topologies/ 复制到运行机后即可执行，示例在制品目录下运行：
 
 ```text
@@ -268,7 +270,9 @@ python3 -m venv /tmp/txe2e-venv
 
 ## 双 Gate 会话验收
 
-[玩家驱动](tools/player.py) 显式开启单玩家观测。暂停消费期间分批读取原始帧，在内存逐字节比较回放，只归档序号和摘要。实际裁剪另查 Gate 邮箱指标，缺少指标直接失败。
+[玩家驱动](tools/player.py) 显式开启单玩家观测。暂停消费期间分批读取原始帧，在内存逐字节比较回放，只归档序号和摘要。实际裁剪另查 Gate 邮箱指标。[直接取证](tools/lobby.py)要求同次抓取中 `tx_msgq_mailbox_source_available` 和 `tx_msgq_replay_budget_source_available` 各有一个值且均为 1，缺失、重复或来源不可用时失败。新运行须使用开启实例预算、预算关闭会撤销来源的服务包，历史证据仍对应原制品。
+
+稳定阶段用 SID 目录条目数核对规模，初始化期可能包括尚未激活的 SID。Gate 直接提供预算计费，不再提供积压条数或正文总量。暂停时按实收帧数、序号和载荷独立核对。每帧从 `rawBytes` 去掉 8 字节外层序号，再加 64 字节计费。离线期间先查计费非空，恢复后按实收帧交叉核对。离线后直接被回收的消息只验证已知投递内容给出的下界、水位、回收计数和旧 SID 拒绝。最终在同一会话仍存续时核对累计 Ack 与计费归零。
 
 ```sh
 python3 tools/prepare.py --txgame ../txgame --txbot ../txbot --output artifacts/dual-gate
@@ -354,6 +358,50 @@ python3 -m pytest -q tests/test_account_creation.py::test_new_account_allocation
 ```
 
 五进程装配、双玩家各自建房和受管数据现由本仓库的分进程与合进程用例覆盖。双 Gate 五阶段回放由 `test_dual_gate` 驱动。[原定向结果与适用构建](evidence/package-login-darwin-amd64.json)
+
+<a id="st11"></a>
+### ST11-B/C 跨 Game 存储连续性与 Fusion 监控
+
+[用例](tests/test_combined_services.py)复用[账号拓扑](topologies/account.json)。只使用本轮隔离库。构建机按[准备与核对](#准备与核对)重新交付普通包、clusterctl、txbot 和 `fusion-save`。联合验收还需复制 [monitoring/docker](../txgame/monitoring/docker) 整个部署目录到运行机，预备其中指定的两个镜像。下面的命令在 txe2e 目录运行，使用新目录保留每次结果。
+
+```sh
+python3 -m pytest -q -s tests/test_combined_services.py::test_fusion_handoff \
+  --bundle artifacts/my-build --manifest artifacts/my-build/manifest.json \
+  --fusion-monitoring /tmp/st11/docker \
+  --run-dir runs/st11-new --junitxml=runs/st11-new/junit.xml
+```
+
+```text
+停 Game B → Gate A 登录建角 → 领奖、升到 1 → 首次 Dirty + Save 排期
+停 Game A → Mongo 仍为空背包、等级 0 → 启 Game B
+Gate B 登录原角色 → 读回同一背包 → 升到 2，修订加一，原排期不变
+到期前最后 10 秒 → Mongo 仍为建角基线
+到期后重新查询 → Mongo 精确读回 → 确认修订、清脏和租约结算 → 核对 TTL → 停机再读
+```
+
+- **ST11-B** [存储观察](tools/fusion.py)核对 `role:{ID}`、`:items` 和 `@v` 的内容及三者同一过期时刻。脏记录保留 720 小时，清脏后保留 24 小时。仅测试通过 `redis-cli --scan` 定位 Dirty 和 Save 的到期集合，生产按槽与桶推进。Dirty 与角色同槽，Save 的 64 桶按各自区间起点定位，检查同一任务标识、Unix 毫秒载荷和排期。
+- **自然时间** 从首次变脏算 600 秒。第二台 Game 在线等候，Mongo 轮询另有 650 秒上限。交接和抓取也占用原排期。[跨 Game 用例](tests/test_combined_services.py)按原 `dueAtMs` 检查每次到期前完成的读数都与交接基线相同，至少一次查询须完整落在到期前最后 10 秒内。跨越到期点的查询不能充当任何一侧的证据。停服前核对最终角色、主键修订、Dirty 和桶内六键，停服后再核对 Mongo 与 Dirty。这里只覆盖主动交接。
+- **ST11-C** Game 直接取证随用例运行。指定 `--fusion-monitoring` 后另由[监控编排](tools/fusion_monitor.py)核对工具摘要，使用环境工具渲染的同一份配置。在部署副本中换用本轮地址和 test 标签，随机主机端口、独立项目与数据卷。保持 15 秒抓取和 60 秒共享快照周期，通过 Grafana 数据源查询 Prometheus。跳过该参数时不能据此认定仪表盘和共享队列已联验。
+- **结果** `observations.json` 记录两个 Game 的业务与存储证据，含 `mongoBeforeDue` 的起止时间与基线，以及到期后最终查询的 `mongoReadStartedAtMs` 和 `mongoReadAtMs`。联验的 `fusion-monitor.json` 区分发布后、换机后、结算后、依赖回收后四个阶段。Game A 停机要看到 `up=0`，队列归零要有新鲜完整快照。
+- **回收后** 两台 Game 都应有新近的 `up=0`。工具继续运行，从最近 4 分钟的范围向量按真实抓取时刻恢复 `redisStopped.queueHistory`。以队列读数撤下前最后一份完整快照为准，随后至少 90 秒内采集器仍在线、三项队列值持续缺失、最后成功时间不变。90 秒覆盖一个采集周期和一次最长 30 秒的 Redis 检查。相邻抓取间隔超过 30 秒不能通过。该阶段最多等 220 秒，完成后关闭工具和本轮监控环境。
+
+**ST11-E 离线收口（2026-12-15）。** 正常发布和消费进程的 `tx_fusion_save_publish_expired_total` 都须为零。再次联验须使用包含该指标的新普通制品。本轮[离线测试](tests/test_fusion_monitor.py)使用模拟时钟和抓取样本，14 项定向通过。全量离线通过 144 项及 19 个子测试，27 项系统用例仅检查收集。未重新运行集群，以下原制品记录不包含新增断言。
+
+2026-12-15，[ST11 普通制品清单](manifests/st11-base-darwin-amd64.json)与[联验记录](evidence/st11-fusion-handoff-darwin-amd64.json)。首轮脚本将目标地址和实例名混作聚合键，22.249 秒失败。修正后同一批制品通过，JUnit 684.804 秒。两轮均已清理临时项目，原 ST6 证据保持不变。
+
+| 实测阶段 | 存储与监控 |
+| --- | --- |
+| 首次变脏、交接 | Save 3 号桶、毫秒载荷与 Dirty 首次排期一致。Game A 停止后 `up=0`，B 在线并完成第二次升级，修订加一。队列待办 1 |
+| 到期前后 | 同轮独立 Mongo 抽查在到期前 7.345 秒读到等级 0，在到期后 12.639 秒读到等级 2。主用例从交接后等待 557.22 秒，距首次变脏 613.315 秒读回最终值。停服前后均为等级 2、道具 1 共 1 件 |
+| 结算 | Game B 领取、修订确认、完成各 1 次。重试与失租为 0。Dirty 和任务已清理，三键过期时刻一致。Grafana 查询待办降至 0，未捕获短暂逾期积压 |
+| 正常退出 | 五实例六次启动退出码均为 0，四个依赖已移除。采集器 `up=1`，Redis 不可达后保留最后成功时间，撤下队列三项读数，再退出并清理监控容器、卷和网络 |
+
+<a id="st6"></a>
+### ST6 同步 Fusion 跨 Game 读回
+
+以下为原构建和当时用例的验收记录。新版用例使用 [ST11 制品契约](#st11)，旧版环境工具不含 Game 指标开关。
+
+2026-12-14，[最终制品](manifests/st6-base-darwin-amd64.json)定向验收通过。JUnit 总耗时 617.163 秒，其中等待 Mongo 601.24 秒，停机前后为等级 2、道具 1 共 1 件，Dirty 归零。五个实例、六次启动全部正常退出，四个隔离依赖已回收。[结果与各次构建摘要](evidence/st6-fusion-handoff-darwin-amd64.json)同时保留早期零值解析失败、初版包通过和最终包首次观测进程超时。初版包未包含存储探针修复。最终包复验只调整只读轮询节奏和单次期限，未放宽整轮期限。
 
 ### Game/Pvp 合进程与受管写回
 

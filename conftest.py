@@ -24,6 +24,7 @@ def pytest_addoption(parser):
     parser.addoption("--bundle", help="包含本轮制品的目录")
     parser.addoption("--manifest", help="独立选定的版本清单")
     parser.addoption("--run-dir", help="本轮新的结果目录")
+    parser.addoption("--fusion-monitoring", help="为跨 Game 验收启用独立监控，传入已交付的 monitoring/docker 目录")
 
 
 @pytest.fixture

@@ -116,7 +116,7 @@ def coordinate(plan, evidence, start_mono, wait_row, release, gates, capture, pe
         evidence["gateMailboxFinal"] = after
         if time.monotonic() >= deadline:
             raise TimeoutError("最后 Ack 取证超时")
-        if all(r["messages"] == r["bytes"] == r["charged"] == 0 for r in after.values()):
+        if all(r["charged"] == 0 for r in after.values()):
             break
         index += 1
         time.sleep(.2)
@@ -126,7 +126,7 @@ def coordinate(plan, evidence, start_mono, wait_row, release, gates, capture, pe
         raise ValueError("逐 Gate 发布增量与客户端实收不符")
     for sid in ids:
         permit(sid, token)
-    proof.update(status="captured", published=expected, scope="已发请求闭合与 SID 邮箱裁剪")
+    proof.update(status="captured", published=expected, scope="已发请求闭合与会话存续期间回放计费归零")
 
 
 def verify_settlement(proof, summary):

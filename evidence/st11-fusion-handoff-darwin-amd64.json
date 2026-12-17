@@ -1,0 +1,477 @@
+{
+  "case": "st11-fusion-handoff",
+  "result": "passed",
+  "timestamp": "2026-12-15T11:26:04.324254+08:00",
+  "durationSeconds": 684.804,
+  "junitSHA256": "91fc406b6933356e4e0b2704e5bf4a43449b89d68979571f292cecf3cf11118e",
+  "environmentRunId": "5ab0963303f549a7b5ec69c5b187f7e2",
+  "archiveSHA256": "d556fc6efc1869aba64be89d83e293764a6af735800f7e12c377f08eb36755a3",
+  "serverBinarySHA256": "38c5dcf53e3d1c1c62137a498151cf79d75c09272fa43a30ae5431e301145e19",
+  "manifest": "manifests/st11-base-darwin-amd64.json",
+  "sha256": {
+    "conftest.py": "968907dff71ed3750a13543af1fc12c230db79018aefdb67e88441e891315c19",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "tools/player.py": "97c8ddc288bf8d1c9c04aa8cde384d0c1dc7818707c3dd5f3d4d6b22f9948249",
+    "tools/lobby.py": "191dbb4f3e35b9116be30a8beb18f9d50a60bd33a0222665b8cffbf81a7070d4",
+    "tools/verify.py": "00f7c7ca2f1d9ffc91ecbc5f3afb769b7002d1d1709de0e9ac401dea7e834d1d",
+    "tools/fusion.py": "498ffbd53c700a24074c2553c806da24a0e6e9ac75ef413aa0f46d28e4ccbad0",
+    "tools/fusion_monitor.py": "b0be201c8adf418daa3d13a704525aaee3c9f5d4b262367bac38e27bcd2c7370",
+    "tests/test_combined_services.py": "25a3d11a70bc717ed45eda5624317f091b17a4af1efebc86c951a5f09b2e5fe0",
+    "topologies/account.json": "a174eea95dd2d9795a9337e50a0ffbafd156ab9ed9bdce252dd5b513034b28a8",
+    "manifests/st11-base-darwin-amd64.json": "b332eec851a79ba12060b734a56c8b39e334fa423286ef3111290fa3917527d6"
+  },
+  "rawSHA256": {
+    "observations.json": "282f25d2b51e052b0bfe8967b4314e143c56d7caa40bb89322be5ff93c6981a4",
+    "fusion-monitor.json": "a657dc85c77de94db9c1d9f37c41fd4a6444e8945dadc1947770a245178ed2f6",
+    "environment/environment.json": "09d221fd5dd3e2b9f3616a5fcfdd0318b89abbb01cc3aac3eed135f80349c998",
+    "fusion-save.log": "3af8ddcca9f634d9bfc8fe76eac5df797e7a5232463d1174aa481a18e9a8031b"
+  },
+  "dockerServer": "29.6.1",
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15",
+    "prometheus": "prom/prometheus:v3.5.0",
+    "grafana": "grafana/grafana:11.6.0"
+  },
+  "deploymentSource": {
+    "compose.yml": "55e65a9e54a4ace3c0e31571a80c4504744fb35b963d0fa56145077131c76556",
+    "grafana/datasource.yml": "da2849810440572a04836ab83ce1a5e5a3961148019d10aa16b6d1a120ed568c",
+    "grafana/application.json": "b4e92f3bd8e07c4593a2044aef70d72f59600de65a18113d81777f2dc041bf34",
+    "grafana/dashboard.yml": "d56bad487f229e59c17241cabe3e2da51c48e4a1500c102eb711dda197c796b1",
+    "prometheus/alerts.yml": "fc2bf34cb149dc0b84f7e7d0ff140f99d7ce9019b65f2f41f83c62c7105930ab",
+    "prometheus/policy.example.yml": "8873dc2d26034232b6fc0efbd04827e66fad3bbb9dfbf064a496ac4d7c49dbad",
+    "prometheus/fusion-save.yml": "e10867c686bc9980be2a69b01e7ef47a1d69a92faa77e3f912301690beb07595",
+    "prometheus/prometheus.yml": "89c645007a30c276be93edae208d61481f393545e013e72e65af0c651c40560b"
+  },
+  "cases": [
+    {
+      "name": "test_fusion_handoff[account]",
+      "observations": {
+        "original": {
+          "roleID": 100000000001,
+          "sessionID": 27,
+          "accountID": 300000000001,
+          "gate": "txgame-test-9c941f07-ebcf-46c8-aae7-0c2b5b26cfa6",
+          "endpoint": "ws://127.0.0.1:54698",
+          "gameOwner": "txgame-test-81d689b3-0cc3-46ee-acea-d0c3a88dd098"
+        },
+        "first": {
+          "level": 1,
+          "items": {
+            "1": {
+              "itemId": 1,
+              "quantity": 1
+            }
+          },
+          "revision": "4359950743827282538",
+          "expiresAtMs": [
+            1799897175065,
+            1799897175065,
+            1799897175065
+          ],
+          "ttlMs": 2591998897
+        },
+        "schedule": {
+          "index": "txgame:task:dirty:v1:{s8279}",
+          "dirty": {
+            "type": "data.GDRole",
+            "id": {
+              "kind": "int64",
+              "value": "100000000001"
+            }
+          },
+          "bucket": "txgame:task:3:{s25279}",
+          "task": "11:data.GDRole18:int64:1000000000013:nil4:save",
+          "dueAtMs": 1797305775046,
+          "payload": "1797305775046"
+        },
+        "publisher": {
+          "dirty_candidates_total{age=\"20m_to_24h\"}": 0.0,
+          "dirty_candidates_total{age=\"ge_24h\"}": 0.0,
+          "dirty_expired_total": 0.0,
+          "dirty_pages_total{result=\"error\"}": 0.0,
+          "dirty_pages_total{result=\"ok\"}": 192.0,
+          "dirty_repair_total{result=\"error\"}": 0.0,
+          "dirty_repair_total{result=\"payload_restored\"}": 0.0,
+          "dirty_repair_total{result=\"scheduled\"}": 0.0,
+          "dirty_repair_total{result=\"unchanged\"}": 0.0,
+          "dirty_slots_completed_total": 192.0,
+          "save_claimed_total": 0.0,
+          "save_confirm_total{result=\"confirmed\"}": 0.0,
+          "save_confirm_total{result=\"revision_changed\"}": 0.0,
+          "save_inflight": 0.0,
+          "save_missing_payload_total": 0.0,
+          "save_poll_errors_total": 0.0,
+          "save_poll_last_success_timestamp_seconds": 1797305216.0,
+          "save_publish_deferred_total": 0.0,
+          "save_publish_errors_total": 0.0,
+          "save_publish_pending": 0.0,
+          "save_settlements_total{result=\"complete\"}": 0.0,
+          "save_settlements_total{result=\"error\"}": 0.0,
+          "save_settlements_total{result=\"lease_lost\"}": 0.0,
+          "save_settlements_total{result=\"retry\"}": 0.0,
+          "source_available": 1.0
+        },
+        "mongoAtHandoff": [
+          {
+            "roleID": 100000000001,
+            "originServerID": 1001,
+            "level": 0,
+            "items": {}
+          }
+        ],
+        "restored": {
+          "roleID": 100000000001,
+          "sessionID": 40,
+          "accountID": 300000000001,
+          "gate": "txgame-test-3785f0e0-6d06-4339-8b93-5f4b6b440913",
+          "endpoint": "ws://127.0.0.1:54701",
+          "gameOwner": "txgame-test-d01cb10b-ebc3-4fda-8da7-cfb0b8a6a37a"
+        },
+        "second": {
+          "level": 2,
+          "items": {
+            "1": {
+              "itemId": 1,
+              "quantity": 1
+            }
+          },
+          "revision": "4359950743827282539",
+          "expiresAtMs": [
+            1799897221397,
+            1799897221397,
+            1799897221397
+          ],
+          "ttlMs": 2591998360
+        },
+        "fusionWaitSeconds": 557.22,
+        "mongoBeforeStop": [
+          {
+            "roleID": 100000000001,
+            "originServerID": 1001,
+            "level": 2,
+            "items": {
+              "1": {
+                "itemId": 1,
+                "quantity": 1
+              }
+            }
+          }
+        ],
+        "mongoReadAtMs": 1797305788361,
+        "consumer": {
+          "dirty_candidates_total{age=\"20m_to_24h\"}": 0.0,
+          "dirty_candidates_total{age=\"ge_24h\"}": 0.0,
+          "dirty_expired_total": 0.0,
+          "dirty_pages_total{result=\"error\"}": 0.0,
+          "dirty_pages_total{result=\"ok\"}": 2550.0,
+          "dirty_repair_total{result=\"error\"}": 0.0,
+          "dirty_repair_total{result=\"payload_restored\"}": 0.0,
+          "dirty_repair_total{result=\"scheduled\"}": 0.0,
+          "dirty_repair_total{result=\"unchanged\"}": 0.0,
+          "dirty_slots_completed_total": 2550.0,
+          "save_claimed_total": 1.0,
+          "save_confirm_total{result=\"confirmed\"}": 1.0,
+          "save_confirm_total{result=\"revision_changed\"}": 0.0,
+          "save_inflight": 0.0,
+          "save_missing_payload_total": 0.0,
+          "save_poll_errors_total": 0.0,
+          "save_poll_last_success_timestamp_seconds": 1797305787.0,
+          "save_publish_deferred_total": 0.0,
+          "save_publish_errors_total": 0.0,
+          "save_publish_pending": 0.0,
+          "save_settlements_total{result=\"complete\"}": 1.0,
+          "save_settlements_total{result=\"error\"}": 0.0,
+          "save_settlements_total{result=\"lease_lost\"}": 0.0,
+          "save_settlements_total{result=\"retry\"}": 0.0,
+          "source_available": 1.0
+        },
+        "clean": {
+          "level": 2,
+          "items": {
+            "1": {
+              "itemId": 1,
+              "quantity": 1
+            }
+          },
+          "revision": "4359950743827282539",
+          "expiresAtMs": [
+            1797392175784,
+            1797392175784,
+            1797392175784
+          ],
+          "ttlMs": 86386849
+        },
+        "dirtyAfterStop": 0,
+        "mongoAfterStop": [
+          {
+            "roleID": 100000000001,
+            "originServerID": 1001,
+            "level": 2,
+            "items": {
+              "1": {
+                "itemId": 1,
+                "quantity": 1
+              }
+            }
+          }
+        ],
+        "environmentRunId": "5ab0963303f549a7b5ec69c5b187f7e2",
+        "commitToMongoReadMs": 613315
+      },
+      "monitoring": {
+        "project": "txgame-st11-481d6b1022974807906979cc4a418be0",
+        "exporterSHA256": "4ce0b33c09bd894da104cdfadf3f049bdee2bc16cfe8450544e9ea43c7585f88",
+        "deployment": {
+          "compose.yml": "a0de159f6b91f019a9bb7f42f7f7fef11aa935bddc72cd31fd5c395ad602a48a",
+          "grafana/datasource.yml": "da2849810440572a04836ab83ce1a5e5a3961148019d10aa16b6d1a120ed568c",
+          "grafana/application.json": "b4e92f3bd8e07c4593a2044aef70d72f59600de65a18113d81777f2dc041bf34",
+          "grafana/dashboard.yml": "d56bad487f229e59c17241cabe3e2da51c48e4a1500c102eb711dda197c796b1",
+          "prometheus/alerts.yml": "fc2bf34cb149dc0b84f7e7d0ff140f99d7ce9019b65f2f41f83c62c7105930ab",
+          "prometheus/policy.example.yml": "8873dc2d26034232b6fc0efbd04827e66fad3bbb9dfbf064a496ac4d7c49dbad",
+          "prometheus/fusion-save.yml": "b85e1821c1239b7b45762b3dc9be78fa36dab7baaa2e783663567fe92b910874",
+          "prometheus/prometheus.yml": "c368ff37ae0902366855a99f025569e580d28e5e8c85a7708ca5c097fa6a2f94"
+        },
+        "dashboard": "txgame-application",
+        "scheduled": {
+          "first-game": {
+            "save_claimed_total": 0.0,
+            "save_confirm_total.confirmed": 0.0,
+            "save_confirm_total.revision_changed": 0.0,
+            "save_inflight": 0.0,
+            "save_missing_payload_total": 0.0,
+            "save_poll_errors_total": 0.0,
+            "save_poll_last_success_timestamp_seconds": 1797305215.0,
+            "save_publish_deferred_total": 0.0,
+            "save_publish_errors_total": 0.0,
+            "save_publish_pending": 0.0,
+            "save_settlements_total.complete": 0.0,
+            "save_settlements_total.error": 0.0,
+            "save_settlements_total.lease_lost": 0.0,
+            "save_settlements_total.retry": 0.0,
+            "source_available": 1.0,
+            "up": 1.0
+          },
+          "second-game": {
+            "up": 0.0
+          },
+          "queue": {
+            "save_queue_last_success_timestamp_seconds": 1797305178.0,
+            "save_queue_oldest_overdue_seconds": 0.0,
+            "save_queue_overdue": 0.0,
+            "save_queue_pending": 1.0,
+            "up": 1.0
+          }
+        },
+        "handoff": {
+          "first-game": {
+            "up": 0.0
+          },
+          "second-game": {
+            "up": 1.0,
+            "save_claimed_total": 0.0,
+            "save_confirm_total.confirmed": 0.0,
+            "save_confirm_total.revision_changed": 0.0,
+            "save_inflight": 0.0,
+            "save_missing_payload_total": 0.0,
+            "save_poll_errors_total": 0.0,
+            "save_poll_last_success_timestamp_seconds": 1797305229.0,
+            "save_publish_deferred_total": 0.0,
+            "save_publish_errors_total": 0.0,
+            "save_publish_pending": 0.0,
+            "save_settlements_total.complete": 0.0,
+            "save_settlements_total.error": 0.0,
+            "save_settlements_total.lease_lost": 0.0,
+            "save_settlements_total.retry": 0.0,
+            "source_available": 1.0
+          },
+          "queue": {
+            "save_queue_last_success_timestamp_seconds": 1797305178.0,
+            "save_queue_oldest_overdue_seconds": 0.0,
+            "save_queue_overdue": 0.0,
+            "save_queue_pending": 1.0,
+            "up": 1.0
+          }
+        },
+        "settled": {
+          "first-game": {
+            "up": 0.0
+          },
+          "second-game": {
+            "up": 1.0,
+            "save_claimed_total": 1.0,
+            "save_confirm_total.confirmed": 1.0,
+            "save_confirm_total.revision_changed": 0.0,
+            "save_inflight": 0.0,
+            "save_missing_payload_total": 0.0,
+            "save_poll_errors_total": 0.0,
+            "save_poll_last_success_timestamp_seconds": 1797305784.0,
+            "save_publish_deferred_total": 0.0,
+            "save_publish_errors_total": 0.0,
+            "save_publish_pending": 0.0,
+            "save_settlements_total.complete": 1.0,
+            "save_settlements_total.error": 0.0,
+            "save_settlements_total.lease_lost": 0.0,
+            "save_settlements_total.retry": 0.0,
+            "source_available": 1.0
+          },
+          "queue": {
+            "save_queue_last_success_timestamp_seconds": 1797305778.0,
+            "save_queue_oldest_overdue_seconds": 0.0,
+            "save_queue_overdue": 0.0,
+            "save_queue_pending": 0.0,
+            "up": 1.0
+          }
+        },
+        "redisStopped": {
+          "first-game": {
+            "up": 0.0
+          },
+          "second-game": {
+            "up": 0.0
+          },
+          "queue": {
+            "save_queue_last_success_timestamp_seconds": 1797305778.0,
+            "up": 1.0
+          }
+        },
+        "exitCode": 0
+      },
+      "nodes": [
+        {
+          "node": "first-game",
+          "metricsUrl": "http://127.0.0.1:54694/metrics",
+          "instanceId": "txgame-test-81d689b3-0cc3-46ee-acea-d0c3a88dd098",
+          "exitCode": 0
+        },
+        {
+          "node": "second-game",
+          "metricsUrl": "http://127.0.0.1:54696/metrics",
+          "instanceId": "txgame-test-b0dca542-5999-4d84-bbed-4af5efec1cbf",
+          "exitCode": 0
+        },
+        {
+          "node": "gate-a",
+          "metricsUrl": "http://127.0.0.1:54699/metrics",
+          "instanceId": "txgame-test-9c941f07-ebcf-46c8-aae7-0c2b5b26cfa6",
+          "exitCode": 0
+        },
+        {
+          "node": "gate-b",
+          "metricsUrl": "http://127.0.0.1:54702/metrics",
+          "instanceId": "txgame-test-3785f0e0-6d06-4339-8b93-5f4b6b440913",
+          "exitCode": 0
+        },
+        {
+          "node": "login",
+          "instanceId": "txgame-test-71d87cc2-c2f6-4ddf-82cf-8f57e6a1ac0c",
+          "exitCode": 0
+        },
+        {
+          "node": "second-game",
+          "metricsUrl": "http://127.0.0.1:54696/metrics",
+          "instanceId": "txgame-test-d01cb10b-ebc3-4fda-8da7-cfb0b8a6a37a",
+          "exitCode": 0
+        }
+      ],
+      "containersStopped": true
+    }
+  ],
+  "supplemental": {
+    "note": "同轮独立只读抽查。面板使用部署版 PromQL 经 Grafana 数据源查询，编号为面板与查询 ID。Mongo 采用容器内读时刻。读回时间不等于精确落盘时间。",
+    "samples": [
+      {
+        "stage": "pending",
+        "ms": 1797305322087,
+        "80A": [
+          1.0
+        ],
+        "81A": [
+          0.0
+        ],
+        "83A": [
+          0.0
+        ],
+        "85A": [
+          0.0
+        ],
+        "86A": [
+          1.0
+        ],
+        "86B": [
+          0.0
+        ],
+        "87A": [
+          0.0
+        ],
+        "88A": [
+          1.0
+        ],
+        "89A": [
+          0.0
+        ]
+      },
+      {
+        "stage": "beforeDue",
+        "ms": 1797305767728,
+        "atMs": 1797305767701,
+        "level": 0,
+        "items": []
+      },
+      {
+        "stage": "afterDue",
+        "ms": 1797305787715,
+        "atMs": 1797305787685,
+        "level": 2,
+        "items": [
+          "1"
+        ]
+      },
+      {
+        "stage": "settled",
+        "ms": 1797305787779,
+        "80A": [
+          1.0
+        ],
+        "81A": [
+          0.0
+        ],
+        "83A": [
+          0.0
+        ],
+        "85A": [
+          0.0
+        ],
+        "86A": [
+          0.0
+        ],
+        "86B": [
+          0.0
+        ],
+        "87A": [
+          0.0
+        ],
+        "88A": [
+          1.0
+        ],
+        "89A": [
+          0.0033667570674591057
+        ]
+      }
+    ]
+  },
+  "earlierRuns": [
+    {
+      "timestamp": "2026-12-15T11:25:34.240271+08:00",
+      "durationSeconds": 22.249,
+      "junitSHA256": "d7f8336e510110d3b5a761e94f3505757203a1afe6c979b1f4448f7eb2006cec",
+      "environmentRunId": "5b74104614684f2c98ace9c6c3e65f27",
+      "result": "failed",
+      "stage": "scheduled",
+      "archiveSHA256": "d556fc6efc1869aba64be89d83e293764a6af735800f7e12c377f08eb36755a3",
+      "reason": "Grafana 查询结果按地址初始化、按实例名写入，触发 KeyError。修正验收侧聚合后复用全部八份制品。该轮未等待回写。"
+    }
+  ]
+}

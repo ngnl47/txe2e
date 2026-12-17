@@ -114,7 +114,8 @@ def supervise(root, spec, collect=True):
     # 只映射一次单调期限，SSH 消失后仍按本地期限回收。
     remaining = datetime.fromisoformat(spec['deadline']).timestamp() - time.time()
     end = time.monotonic() + max(0, remaining)
-    inherited = {k: v for k, v in os.environ.items() if not k.startswith(("TXGAME_", "TXBENCH_", "TX_METRICS_"))}
+    inherited = {k: v for k, v in os.environ.items()
+                 if not k.startswith(("TXGAME_", "TXBENCH_", "TX_METRICS_", "OTEL_"))}
 
     def spawn(argv, env, filename):
         if stopped() or time.monotonic() >= end:

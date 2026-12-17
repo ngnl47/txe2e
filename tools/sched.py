@@ -1,20 +1,11 @@
 """通过本轮制品、Due 与独立 Redis 读取调度验收数据。"""
-import hashlib
 import json
 import subprocess
 import time
 
+from tools.verify import verified_artifact
 
 TARGETS = {"global": {"type": "global-game", "iD": 900000000001}, "1001": {"type": "server", "iD": 1001}}
-
-
-def verified_artifact(inputs, name):
-    bundle, run = inputs
-    path = bundle / name
-    entry = json.loads((run / "manifest.json").read_text())["artifacts"][name]
-    with path.open("rb") as stream:
-        assert entry["path"] == name and entry["sha256"] == hashlib.file_digest(stream, "sha256").hexdigest(), name
-    return path, entry["sha256"]
 
 
 class Sched:

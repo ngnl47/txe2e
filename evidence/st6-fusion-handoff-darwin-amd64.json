@@ -1,0 +1,156 @@
+{
+  "case": "st6-fusion-handoff",
+  "result": "passed",
+  "timestamp": "2026-12-14T17:31:59.455483+08:00",
+  "durationSeconds": 617.163,
+  "archiveSHA256": "04032db433ba0c2741b686cbe12e7d4f8c7a4a40b20d02de6c3d54121fe18fea",
+  "serverBinarySHA256": "c2701f1c6e9de736993232f373dcc722f23adb2f877c30c64c89d3e39ef5a116",
+  "junitSHA256": "62e0fb48e1f2f5f00538fc1f221832d9799fc2bd215bfadd350f75cd5404ec0a",
+  "manifest": "manifests/st6-base-darwin-amd64.json",
+  "sha256": {
+    "manifests/st6-base-darwin-amd64.json": "f1686fe32177800e5d2a086c8d06b71b6ebd605def9179632585e232a38e2efd",
+    "conftest.py": "02687e8b92042ee5a4fe8047b60b2eefc452709645bcc2426f6845fd9590b998",
+    "tools/check_environment.py": "ac376f3af46c4df615ed9e62b7505474215aa6b2ac8824bb7256aa21971a06b2",
+    "tools/player.py": "97c8ddc288bf8d1c9c04aa8cde384d0c1dc7818707c3dd5f3d4d6b22f9948249",
+    "tools/lobby.py": "191dbb4f3e35b9116be30a8beb18f9d50a60bd33a0222665b8cffbf81a7070d4",
+    "tests/test_combined_services.py": "7e45ccc8f4e2e011fc798e42553aebe8b81502b4925985fb72cb1783d30860ac",
+    "topologies/account.json": "a174eea95dd2d9795a9337e50a0ffbafd156ab9ed9bdce252dd5b513034b28a8"
+  },
+  "dockerServer": "29.6.1",
+  "images": {
+    "redis": "redis:8.8",
+    "mongo": "mongo:8.0",
+    "nats": "nats:2.14.6-alpine",
+    "etcd": "quay.io/coreos/etcd:v3.5.15"
+  },
+  "cases": [
+    {
+      "name": "test_fusion_handoff[account]",
+      "observations": {
+        "original": {
+          "roleID": 100000000001,
+          "sessionID": 27,
+          "accountID": 300000000001,
+          "gate": "txgame-test-e0c0a145-011e-4745-ba94-ff470c8bde1d",
+          "gameOwner": "txgame-test-d353279c-7ca1-4d39-90a7-595d5f054983"
+        },
+        "revision": "4211211444978308009",
+        "dirty": {
+          "type": "data.GDRole",
+          "id": {
+            "kind": "int64",
+            "value": "100000000001"
+          }
+        },
+        "mongoAtHandoff": [
+          {
+            "roleID": 100000000001,
+            "originServerID": 1001,
+            "level": 0,
+            "items": {}
+          }
+        ],
+        "restored": {
+          "roleID": 100000000001,
+          "sessionID": 40,
+          "accountID": 300000000001,
+          "gate": "txgame-test-9e0df9d0-c484-42f5-a171-e90ace30e563",
+          "gameOwner": "txgame-test-c21ce4f8-6d68-48fa-834c-412bfacb543a"
+        },
+        "restoredRevision": "4211211444978308010",
+        "fusionWaitSeconds": 601.24,
+        "mongoBeforeStop": [
+          {
+            "roleID": 100000000001,
+            "originServerID": 1001,
+            "level": 2,
+            "items": {
+              "1": {
+                "itemId": 1,
+                "quantity": 1
+              }
+            }
+          }
+        ],
+        "dirtyAfterStop": 0,
+        "mongoAfterStop": [
+          {
+            "roleID": 100000000001,
+            "originServerID": 1001,
+            "level": 2,
+            "items": {
+              "1": {
+                "itemId": 1,
+                "quantity": 1
+              }
+            }
+          }
+        ],
+        "environmentRunId": "f79ef3bf8ab447ebaf502d1f1faae5dd"
+      },
+      "exits": [
+        {
+          "node": "first-game",
+          "exitCode": 0,
+          "instanceId": "txgame-test-d353279c-7ca1-4d39-90a7-595d5f054983"
+        },
+        {
+          "node": "second-game",
+          "exitCode": 0,
+          "instanceId": "txgame-test-fd0531dd-8ec4-4a4d-b98a-182b9b152f21"
+        },
+        {
+          "node": "gate-a",
+          "exitCode": 0,
+          "instanceId": "txgame-test-e0c0a145-011e-4745-ba94-ff470c8bde1d"
+        },
+        {
+          "node": "gate-b",
+          "exitCode": 0,
+          "instanceId": "txgame-test-9e0df9d0-c484-42f5-a171-e90ace30e563"
+        },
+        {
+          "node": "login",
+          "exitCode": 0,
+          "instanceId": "txgame-test-1653412f-1925-4c94-b031-19c3add9a5d2"
+        },
+        {
+          "node": "second-game",
+          "exitCode": 0,
+          "instanceId": "txgame-test-c21ce4f8-6d68-48fa-834c-412bfacb543a"
+        }
+      ],
+      "containersStopped": true
+    }
+  ],
+  "earlierRuns": [
+    {
+      "result": "failed",
+      "timestamp": "2026-12-14T17:07:09.424635+08:00",
+      "durationSeconds": 10.946,
+      "archiveSHA256": "6a15ec74639668f610ef9a7a2a8f9d659eac0173b4eb812618fd8653e2403ced",
+      "serverBinarySHA256": "5fc7b0b05c7018ae4341de8d12fc60757c7a047d038827ccf427129a8897d6a0",
+      "junitSHA256": "cae5f5fcb5cf8bbc42be694a2f3fbc78791e36086f29fed8fd8a29e4115680e5",
+      "description": "建角时零值等级省略，观察器误读为 null。"
+    },
+    {
+      "result": "passed",
+      "timestamp": "2026-12-14T17:07:50.223088+08:00",
+      "durationSeconds": 635.236,
+      "archiveSHA256": "6a15ec74639668f610ef9a7a2a8f9d659eac0173b4eb812618fd8653e2403ced",
+      "serverBinarySHA256": "5fc7b0b05c7018ae4341de8d12fc60757c7a047d038827ccf427129a8897d6a0",
+      "junitSHA256": "02d5e52f36e91da0cce9e0351db97fecd640e10e344d79d0e9c2d4b037fb3e2e",
+      "description": "初版普通包换 Game 通过，尚未包含存储探针修复。",
+      "fusionWaitSeconds": 598.42
+    },
+    {
+      "result": "failed",
+      "timestamp": "2026-12-14T17:25:54.966159+08:00",
+      "durationSeconds": 327.802,
+      "archiveSHA256": "04032db433ba0c2741b686cbe12e7d4f8c7a4a40b20d02de6c3d54121fe18fea",
+      "serverBinarySHA256": "c2701f1c6e9de736993232f373dcc722f23adb2f877c30c64c89d3e39ef5a116",
+      "junitSHA256": "f1b3096ecef81ed7fda937d0e4f656930377c2f48f3764bfbadceeed45a4492a",
+      "description": "最终包第一次运行已换 Game 且修订加一，轮询期间 mongosh 超过 10 秒，未验证最终回写。"
+    }
+  ]
+}

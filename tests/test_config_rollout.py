@@ -2,6 +2,7 @@
 import hashlib
 import json
 import shutil
+from tools.check_environment import log_events
 from tools.player import Player, claim as claim_reward
 
 import pytest
@@ -146,7 +147,7 @@ def test_config_rollout(rollout_environment, inputs):
         candidate = rejected[fault] = ctl.request("candidate", config=str(directory))["candidate"]
         log = (work / "environment" / candidate["log"]).read_text()
         assert candidate["exitCode"] > 0 and reason in log
-        assert '"message":"server started successfully"' not in log
+        assert not log_events(log, "server started successfully")
         assert candidate["endpoint"] not in baseline.values()
         assert {r["id"]: r["endpoint"] for r in members()} == baseline
         claim(fault + "-old-service", 1)

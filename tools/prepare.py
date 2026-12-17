@@ -68,7 +68,7 @@ def prepare(game, bot, dest, sched_release=False, *, bench=False):
     go = os.environ.get("GO_BIN", "go")
     goenv = json.loads(output([go, "env", "-json", "GOOS", "GOARCH", "GOVERSION"], bot))
     platform = goenv["GOOS"] + "/" + goenv["GOARCH"]
-    names = ["program.tar.gz", "clusterctl", "sched-probe", "account-observe", "packet-config", "txctl"]
+    names = ["program.tar.gz", "clusterctl", "sched-probe", "account-observe", "packet-config", "txctl", "fusion-save"]
     if bench:
         names = ["program-bench.tar.gz", "clusterctl"]
     elif sched_release:

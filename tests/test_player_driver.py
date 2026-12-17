@@ -36,7 +36,7 @@ def test_until_caps_last_sleep_and_stops_before_another_read(advance_time):
 def test_mailbox_caps_http_timeout_to_remaining_budget(monkeypatch, advance_time):
     def empty(_):
         advance_time(9.75)
-        return dict(sessions=0, messages=0)
+        return dict(sessions=0, charged=0)
 
     fetch = Mock(side_effect=[MagicMock(), TimeoutError])
     monkeypatch.setattr("tools.lobby.urlopen", fetch)

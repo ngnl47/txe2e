@@ -21,6 +21,14 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def verified_artifact(inputs, name):
+    bundle, run = inputs
+    path = bundle / name
+    entry = json.loads((run / "manifest.json").read_text())["artifacts"][name]
+    assert entry["path"] == name and sha(path) == entry["sha256"], name
+    return path, entry["sha256"]
+
+
 def check_program(archive, work):
     with tarfile.open(archive, "r:gz") as tar:
         tar.extractall(work, filter="data")

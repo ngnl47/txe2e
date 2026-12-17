@@ -34,7 +34,10 @@ def parse(argv):
     placement.add_argument("--topology", type=Path, help="托管本机拓扑，默认 topologies/lobby.json")
     placement.add_argument("--inventory", type=Path, help="托管 Linux 跨机部署声明")
     parser.add_argument("--prepare-only", action="store_true", help="只生成跨机部署目录，不建立 SSH 连接")
+    parser.add_argument("--observation", choices=("A", "B", "C"), help="本机托管观测开销对照组")
     args = parser.parse_args(argv)
+    if args.observation and (args.target != "managed" or args.inventory):
+        parser.error("--observation 仅支持本机 managed")
     if args.target == "external":
         if args.topology or args.inventory or len(args.login or []) != 1:
             parser.error("external 只接受一个 --login，不能托管集群")
@@ -72,6 +75,7 @@ def parse(argv):
 
 
 def main(argv):
+    report = None
     if argv[:1] == ["--remote-run"]:
         if len(argv) != 2:
             raise SystemExit("--remote-run 只能指定一个已准备的跨机目录")
@@ -89,8 +93,12 @@ def main(argv):
                 return 0
             result = remote.run(output)
         else:
-            result = local.run(args)
+            result, report = local.run(args)
     print(result["status"], output / "evidence.json", *result["problems"], sep="\n")
+    if report:
+        print(report["status"], output / "observation.json", *report["problems"], sep="\n")
+        if report["status"] != "passed":
+            return 1
     return 0 if result["status"] == "passed" else 1
 
 

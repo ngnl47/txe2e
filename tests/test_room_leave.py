@@ -4,7 +4,7 @@ import time
 
 import pytest
 
-from tools.lobby import action, confirmed, current_state, direct, held_frames, mailbox
+from tools.lobby import action, confirmed, current_state, direct, held_frames, mailbox, replay_charge
 from tools.player import Player, until
 from tools.player_checks import wait_no_current
 
@@ -71,16 +71,17 @@ def test_room_leave(cluster, bot):
     _, offline = action(guest, room, 4, "FightRoom_Act")
     direct(guest, owner, texts[1])
     guest.op("ack")
-    pending = mailbox(gate, 2, 2)
+    pending = mailbox(gate, 2, charged=None)
     status = owner.op("restore")
     assert status["sessionId"] == owner.sid and status["roleId"] == owner.role
-    restored = until(owner.obs, lambda o: o["held"] >= pending["messages"])
+    restored = until(owner.obs, lambda o: o["held"] >= len(texts))
     assert restored["generation"] != held["generation"] and restored["readyCount"] == 1
     assert restored["paused"] and restored["consumed"] == 0 and restored["upAttempts"] == 0
     assert restored["ack"] == restored["restoreAck"] == ack
     replay = owner.frames(restored, require_raw=True)
     assert [f["sequence"] for f in replay] == [ack + 1, ack + 2]
     assert original["raw"] == replay[0]["raw"]
+    mailbox(gate, 2, charged=replay_charge(replay))
     owner.op("resume", args={"generation": restored["generation"]})
     events = [owner.take("GlobalNotify") for _ in replay]
     assert [e["sequence"] for e in events] == [f["sequence"] for f in replay]

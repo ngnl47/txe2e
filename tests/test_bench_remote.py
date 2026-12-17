@@ -134,6 +134,22 @@ def worker_spec(root, commands, seconds=5, role="bot"):
                           for i, code in enumerate(commands)])
 
 
+def test_worker_uses_only_declared_observability(tmp_path, monkeypatch):
+    monkeypatch.setenv("TX_METRICS_LISTEN", "127.0.0.1:19200")
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "http://localhost:4318/v1/traces")
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_HEADERS", "example=local")
+    code = """import os
+print(os.getenv('TX_METRICS_LISTEN'))
+print(any(k.startswith('OTEL_') for k in os.environ))
+"""
+    spec = worker_spec(tmp_path, [code, code])
+    spec["commands"][0]["env"] = {"TX_METRICS_LISTEN": "127.0.0.1:9300"}
+    result = worker.supervise(tmp_path, spec, collect=False)
+    assert result["status"] == "passed"
+    assert (tmp_path / "0.log").read_text().splitlines() == ["127.0.0.1:9300", "False"]
+    assert (tmp_path / "1.log").read_text().splitlines() == ["None", "False"]
+
+
 @pytest.mark.parametrize("commands,seconds,passed,forced", [
     (["pass", "import time;time.sleep(.3)"], 3, True, False),
     (["raise SystemExit(7)"], 3, False, False),
