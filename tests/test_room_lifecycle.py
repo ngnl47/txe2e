@@ -7,6 +7,7 @@ import time
 from unittest.mock import Mock
 
 import pytest
+from tools.check_environment import actor_states
 from tools.lobby import action, current_state, send_action
 from tools.player import Player, claim, until
 from tools.player_checks import catch_up_entry, wait_no_current
@@ -172,7 +173,8 @@ def test_room_lifecycle(cluster, inputs, bot):
 
     def transitions(node, kind, uid):
         log = (env_dir / nodes[node]["log"]).read_text()
-        return [log.count(f"actor activation kind={kind} uid={uid} state={state}") for state in ("ready", "unloaded")]
+        states = actor_states(log, kind, uid)
+        return [states.count("ready"), states.count("unloaded")]
 
     observed["roomAtEnd"] = until(lambda _: transitions("arena", "fightroom", room),
                                   lambda counts: counts != [1, 0], interval=.1)

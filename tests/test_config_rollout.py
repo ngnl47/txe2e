@@ -2,7 +2,7 @@
 import hashlib
 import json
 import shutil
-from tools.check_environment import log_events
+from tools.check_environment import actor_states, log_events
 from tools.player import Player, claim as claim_reward
 
 import pytest
@@ -102,8 +102,8 @@ def test_config_rollout(rollout_environment, inputs):
                                          after={k: v["quantity"] for k, v in reply["items"].items()},
                                          rewardID=reply["reward"]["itemId"])
         # 每次启动都有独立日志，只在当前存活的 Game 中查找该角色的驻留实例。
-        marker = f"actor activation kind=role uid={p.role} state=ready"
-        owners = [n for n in games if n in nodes and marker in (work / "environment" / nodes[n]["log"]).read_text()]
+        owners = [n for n in games if n in nodes and
+                  "ready" in actor_states((work / "environment" / nodes[n]["log"]).read_text(), "role", p.role)]
         assert len(owners) == 1, owners
         stage["gameOwner"] = nodes[owners[0]]["instanceId"]
         p.op("logout")

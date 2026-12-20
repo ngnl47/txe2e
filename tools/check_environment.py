@@ -21,6 +21,16 @@ def log_events(text, message):
     return events
 
 
+def actor_states(text, kind, uid):
+    """按实体和日志顺序提取实例状态，避免把同进程的其他实例计入。"""
+    states = []
+    for event in log_events(text, "Actor 实例状态"):
+        attrs = event["attrs"]
+        if attrs["kind"] == kind and attrs["id"] == uid:
+            states.append(attrs["state"])
+    return states
+
+
 def check(value, message):
     if not value:
         raise RuntimeError(message)

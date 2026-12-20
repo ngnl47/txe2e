@@ -75,4 +75,6 @@ def test_lobby_control(cluster, inputs):
         assert all(e["channel"] == "lobby" and e["player"] == "p1" for e in notifications)
         assert [(e["data"]["content"], e["data"]["num"]) for e in notifications] == [
             ("control-online", 1), ("control-offline", 1), ("control-offline", 2), ("control-offline", 3)]
-    assert "Client" in log.read_text()
+    # 成功接入允许静默。标准输出已逐行核对，另查标准错误不泄露登录凭据。
+    stderr = log.read_text()
+    assert "recoveryCredential" not in stderr and '"ticket"' not in stderr and "debug:control" not in stderr

@@ -6,6 +6,7 @@ import subprocess
 import time
 
 import pytest
+from tools.check_environment import actor_states
 from tools.player import Player
 
 
@@ -102,6 +103,16 @@ def test_invalid_recovery_evidence():
             check_owner(before, bad_stop, bad_after, candidates)
 
 
+def test_actor_states_distinguish_kind_and_id():
+    def event(kind, uid, state):
+        return json.dumps({"message": "Actor 实例状态", "attrs": {"kind": kind, "id": uid, "state": state}},
+                          ensure_ascii=False)
+
+    text = "\n".join([event("role", 10, "ready"), event("fightroom", 10, "ready"),
+                      event("role", 101, "ready"), event("role", 10, "unloaded"), event("role", 10, "ready")])
+    assert actor_states(text, "role", 10) == ["ready", "unloaded", "ready"]
+
+
 def test_takeover_requires_matching_disconnect_and_ready():
     def record(sid, cid, order, attached):
         return dict(event="admission", role=10 if sid else 0, sid=sid, headerSID=sid,
@@ -196,7 +207,7 @@ def test_owner_recovery(cluster, inputs, bot):
     counts = {}
     for node in live.values():
         log = (work / "environment" / node["log"]).read_text()
-        counts[node["nid"]] = log.count(f"actor activation kind=role uid={role} state=ready")
+        counts[node["nid"]] = actor_states(log, "role", role).count("ready")
         if node["nid"] == after["nid"]:
             assert recovered["gameOwner"] == node["instanceId"]
     observed["activations"] = counts

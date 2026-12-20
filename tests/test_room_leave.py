@@ -4,6 +4,7 @@ import time
 
 import pytest
 
+from tools.check_environment import actor_states, log_events
 from tools.lobby import action, confirmed, current_state, direct, held_frames, mailbox, replay_charge
 from tools.player import Player, until
 from tools.player_checks import wait_no_current
@@ -110,10 +111,9 @@ def test_room_leave(cluster, bot):
     mailbox(gate, 1)
     assert not bot.events
     log = work / "environment" / nodes["pvp"]["log"]
-    marker = f"actor activation kind=fightroom uid={room} state="
-    text = until(lambda _: log.read_text(), lambda text: marker + "unloaded" in text)
-    assert text.count(marker + "ready") == text.count(marker + "unloaded") == 1
-    warnings = [line for line in text.splitlines() if "发送房间通知失败" in line or "not found user's location" in line]
+    states = until(lambda _: actor_states(log.read_text(), "fightroom", room), lambda states: "unloaded" in states)
+    assert states == ["ready", "unloaded"]
+    warnings = [event for event in log_events(log.read_text(), "房间下行发送失败") if event["attrs"]["room"] == room]
     observed["afterLeaveLogout"] = dict(lastActionFrame=last["frame"], gate=remaining, guestFrame=state["frame"],
                                         roomUnloaded=True, notificationWarnings=len(warnings))
     assert not warnings, warnings[:3]
