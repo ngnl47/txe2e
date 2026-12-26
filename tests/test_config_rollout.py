@@ -2,7 +2,7 @@
 import hashlib
 import json
 import shutil
-from tools.check_environment import actor_states, log_events
+from tools.check_environment import actor_states, check_replacement, check_split_members, log_events
 from tools.player import Player, claim as claim_reward
 
 import pytest
@@ -77,8 +77,7 @@ def test_config_rollout(rollout_environment, inputs):
 
     def members():
         rows = ctl.request("members")["members"]
-        assert sorted(r["id"] for r in rows) == sorted(n["instanceId"] for n in nodes.values())
-        assert all(r["status"] == "running" for r in rows)
+        check_split_members(rows, nodes)
         return rows
 
     def stop(name):
@@ -126,8 +125,7 @@ def test_config_rollout(rollout_environment, inputs):
             claim(f"{label}-{phase}", reward)
             new = ctl.request("start", node=name)["new"]
             nodes[name] = new
-            assert new["instanceId"] != old["instanceId"] and new["nid"] != old["nid"]
-            assert old["endpoint"] == new["endpoint"]
+            check_replacement(old, new)
             changes.append(dict(started=new, members=members()))
 
     rejected = observed["rejectedCandidates"] = {}

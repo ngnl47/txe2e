@@ -6,7 +6,7 @@ import subprocess
 import time
 import pytest
 
-from tools.check_environment import log_events
+from tools.check_environment import check_replacement, log_events
 from tools.player import Player, until
 from tools.lobby import confirmed, direct, fight, held_frames, mailbox, pair, replay_charge
 
@@ -66,7 +66,8 @@ def test_dual_gate(cluster, bot):
     nodes = ready["nodes"]
     assert set(nodes) == {"login", "game", "gate-a", "gate-b"}
     assert nodes["gate-a"]["instanceId"] != nodes["gate-b"]["instanceId"]
-    assert nodes["game"]["nid"] and nodes["game"]["dueEndpoint"]
+    game, = [row for row in ready["members"] if row["services"] == ["game"]]
+    assert game["id"] == nodes["game"]["instanceId"] and game["oneway"]
     assert nodes["gate-a"]["wsUrl"] != nodes["gate-b"]["wsUrl"]
     clients, ids = pair(bot, nodes)
     previous = {}
@@ -155,7 +156,7 @@ def test_dual_gate(cluster, bot):
     survivor.ping()
     observed["survivor"] = survivor.sid
     survivor.op("logout")
-    assert new["instanceId"] != old["instanceId"] and new["wsUrl"] == old["wsUrl"]
+    check_replacement(old, new)
     observed["restartedGate"] = {"old": old["instanceId"], "new": new["instanceId"]}
 
 
@@ -174,8 +175,7 @@ def test_login_replacement_and_gate_restart(cluster, bot):
     def start(node):
         new = ctl.request("start", node=node)["new"]
         old = nodes[node]
-        assert new["instanceId"] != old["instanceId"] and new["pid"] != old["pid"]
-        assert new["endpoint"] == old["endpoint"]
+        check_replacement(old, new)
         observed[node] = dict(old=old, new=new)
         return new
 

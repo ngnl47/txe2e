@@ -93,7 +93,7 @@ python3 -m bench.compare runs/1A runs/1B runs/1C runs/2B runs/2C runs/2A \
     → 结算与最终 Ack 核对 → 许可关闭 → 停服 → 停止接收 → 清点
 ```
 
-- [本机编排](local.py)只在放行后用原轮询采集。A 关闭三项计时和 Trace，只取 Gate、Game 的起止指标与锁等待。B 开启发布计时、Mesh 和 Actor，Start 后 7.5 秒开始每 15 秒额外抓取指标。C 在 B 上追加 1% Trace。三组均启动同一个[接收端](trace_receiver.py)实现，仅 C 为服务配置回环导出。
+- [本机编排](local.py)只在放行后用原轮询采集。A 关闭三项计时和 Trace，只取 Gate、Game 的起止指标与锁等待。B 开启发布计时、业务 Unary 和 Actor，Start 后 7.5 秒开始每 15 秒额外抓取指标。C 在 B 上追加 1% Trace。三组均启动同一个[接收端](trace_receiver.py)实现，仅 C 为服务配置回环导出。
 - [观测报告](observation.py)在回收后写入 `observation.json`。请求时间以 Start 为零点，原件为 `<实例>.<阶段>.metrics` 和 `.mutex`。逐进程列出首尾值、增量及实际间隔，合计 CPU 微秒、分配字节、分配次数和锁等待微秒均除以实发上行数。接收线程与编排主线程 CPU 另列。核查原始启动参数和退出状态用 `environment/environment.json`。
 - `evidence.json` 保留原有客户端与逐 Gate 判定。托管失败、错窗、缺样、计数回退、开关或导出证据不符时，观测报告为 `unavailable`，不输出成本，命令返回非零。保留全部原始目录。
 - [比较器](compare.py)核对轮序、运行身份、原件摘要、主机、制品、拓扑、依赖镜像名、负载及 Go 运行参数。任一轮不合格时列出问题并返回非零，不输出配对结论。完整时报告三组配对差值和相对增幅，时延只取微秒差。按建议预算逐项标为 `within`、`review`、`investigate` 或 `unavailable`，比较成功只表示数据可用。主机供电、配额、镜像实际内容和其他同机负载仍需另行核对。

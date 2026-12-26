@@ -4,6 +4,8 @@
 
 新增用例前先看[系统验收与旁路压测设计](docs/design.md)，了解制品交付、环境控制、玩家操作和结果判定如何配合。
 
+GD5-A 起，当前用例按[服务实例登记](docs/design.md)核对就绪、退出与同址换代。普通包、配置、clusterctl、探针与验收脚本须按版本成套留存。复验旧制品时沿用对应版本的脚本和清单。
+
 当前可收集 27 个系统用例。原 26 项的定向记录见[各构建的覆盖范围](#system-coverage)与[本批九项验收](#r2-system)，[跨 Game 存储交接](#st11)单列。ST11-E 新增断言已通过离线验证。
 
 旁路压测独立于系统用例。[S3-C 编排与取证](bench/README.md#s3-c)沿用两套指标，补齐逐 Gate、逐分片和逐进程核对。仅完成离线回归，[P4](bench/README.md#p4-local)仍对应原制品。
@@ -209,7 +211,7 @@ prepare 通过 txgame 的公开入口 `cmd/package-acceptance.py` 按名称请�
 
 ## E2 txgame 环境工具
 
-[本机托管](../txgame/cmd/README.md#启停用于调试或验收的本机拓扑)的服务进程不继承宿主的 `TX_METRICS_*`、`OTEL_*`。Gate 启动及重启时使用本轮分配的监听地址。[跨 Game 验收](#st11)通过 `--game-metrics` 额外启用 Game 指标。[邮箱取证](tools/lobby.py)直接访问对应实例的 `metricsUrl`，无需云服务。更新环境工具后按新清单交付，已打包的 clusterctl 不随源码变化。
+[本机托管](../txgame/cmd/README.md#启停用于调试或验收的本机拓扑)的服务进程不继承宿主的 `TX_CLUSTER_CONFIG`、`TX_METRICS_*`、`OTEL_*`。Gate 启动及重启时使用本轮分配的监听地址。[跨 Game 验收](#st11)通过 `--game-metrics` 额外启用 Game 指标。[邮箱取证](tools/lobby.py)直接访问对应实例的 `metricsUrl`，无需云服务。更新环境工具后按新清单交付，已打包的 clusterctl 不随源码变化。
 
 人工和自动化共用一个入口。txgame 环境工具负责环境操作，txbot 只持有玩家连接，测试侧读取两个进程各自的 stdout。将制品、清单及 topologies/ 复制到运行机后即可执行，示例在制品目录下运行：
 
@@ -305,7 +307,7 @@ pytest 通过 stdio 操作普通 txbot。两次 Login 停机期间，原角色�
 
 ## 跨 Game 建角与账号投影
 
-使用 txe2e 的 [账号拓扑声明](topologies/account.json)。一个 Login、两台 WS Gate 和两台 Game 就绪后，pytest 从本轮注册结果取得两个业务 NID。普通制品包含 txbot 和服务端只读查询及测试借号票工具 `account-observe`。
+使用 txe2e 的 [账号拓扑声明](topologies/account.json)。一个 Login、两台 WS Gate 和两台 Game 就绪后，pytest 从本轮登记取得两个 Game 实例 ID。普通制品包含 txbot 和服务端只读查询及测试借号票工具 `account-observe`。
 
 ```sh
 python3 tools/prepare.py --txgame ../txgame --txbot ../txbot --output artifacts/account-01
@@ -313,7 +315,7 @@ python3 -m pytest -q tests/test_account_creation.py --manifest artifacts/account
   --bundle artifacts/account-01 --run-dir runs/account-01
 ```
 
-空账号登录 → CreateRole 一次且尚无角色 Ready → RoleLogin 一次且收到一次 Ready → Ping、HTTP 回查同一账号仅含该服新角色、登出 → 查询 Mongo 账号投影和 Due Locator。每个候选均检查账号、角色、出生服和 Pending；只有两个有效归属同宿主时才换独立账号，最多 16 个。归属缺失、观察失败或投影不符均直接失败。每轮记录候选及对应 NID。[首次建角专项原构建结果](evidence/account-creation-darwin-amd64.json)
+空账号登录 → CreateRole 一次且尚无角色 Ready → RoleLogin 一次且收到一次 Ready → Ping、HTTP 回查同一账号仅含该服新角色、登出 → 查询 Mongo 账号投影和 Locator。每个候选均检查账号、角色、出生服和 Pending；只有两个有效归属同宿主时才换独立账号，最多 16 个。归属缺失、观察失败或投影不符均直接失败。每轮记录候选及对应服务实例 ID。[首次建角专项原构建结果](evidence/account-creation-darwin-amd64.json)
 
 ### 跨 Gate 借号与玩家顶回
 
@@ -405,7 +407,7 @@ Gate B 登录原角色 → 读回同一背包 → 升到 2，修订加一，原�
 
 ### Game/Pvp 合进程与受管写回
 
-拓扑中的一个键对应一个操作系统进程。[正序声明](topologies/game-pvp.json)将 `host` 设为 `["game","pvp"]`，[逆序声明](topologies/pvp-game.json)交换服务选择顺序。clusterctl 将数组按原顺序传给同一个普通服务程序的 `--services`。测试从进程成员与 Due 注册表核对两项服务、各自的 NID、监听端点及不相交的 Route，两侧玩家各经自己的 Gate 创建并操作房间。
+拓扑中的一个键对应一个操作系统进程。[正序声明](topologies/game-pvp.json)将 `host` 设为 `["game","pvp"]`，[逆序声明](topologies/pvp-game.json)交换服务选择顺序。clusterctl 将数组按原顺序传给同一个普通服务程序的 `--services`。测试按进程 ID 选出两项服务登记，核对独立的实例 ID、单向与 Unary 端点、不相交的 Route 和角色实际所属 Game，两侧玩家各经自己的 Gate 创建并操作房间。
 
 按双 Gate 用例的方式准备普通制品。复用同一包运行两种顺序：
 
@@ -423,6 +425,8 @@ python3 -m pytest -q tests/test_combined_services.py::test_combined_services --b
 [带 KCP 的四进程声明](topologies/battle.json)启动 Login、一个 WS Gate、Game 和 Pvp。大厅双玩家单独使用[无 KCP 的声明](topologies/room-lifecycle.json)。复用普通 test 包和普通 txbot。测试传入 `--actor-logs` 和 `--control`，在业务 Node 的运行配置副本上打开 Debug 日志，使用清单校验过的 txctl 依次调用 `drain` 和 `wait-drained`。
 
 开战后才接入时，[生命周期用例](tests/test_room_lifecycle.py)与宿主用例复用[逐批消费和确认](tools/player_checks.py)。入房追帧共用 15 秒期限，先读连续帧，出现 `frame_gap` 才补取。逐批核对房间、时间线、连接代次和帧序，确认执行到入房水位且已收齐当时已知的封帧。`inputReady` 只表示允许操作。
+
+[双宿主换代](tests/test_battle_hosts.py)先确认旧 Pvp 正常退出、登记撤销且新宿主使用不同 KCP 端点。向旧端点恢复可返回 `operation_failed` 或 `deadline_exceeded`。同时要求连接代次只增加一次，房间、时间线和执行帧不变，输入关闭。这只证明原连接无法恢复。向仍在线的宿主恢复已结束的房间，仍要求 `operation_failed`。
 
 大厅短断和直接登出各自完成后，在恢复或新登录前用原 KCP 连接观察一次。每次探测、等待状态和连续收帧共用 10 秒，全程核对原房间、时间线和连接代次，不发补帧请求。
 
@@ -450,24 +454,24 @@ python3 -m pytest -q tests/test_ownership.py --bundle artifacts/ownership \
   --manifest artifacts/ownership/manifest.json --run-dir runs/ownership-01
 ```
 
-使用普通制品。两个客户端分别记录选角发送次数、实收 Ready 或明确拒绝帧。若准备期间仅观察到传输断链，须确认该代未收到 Ready、拒绝或会话结束帧。pytest 同时在隔离 Redis 上读取本次竞争窗口内的 Lua 写入，核对旧 Gate 的角色/SID/CID 从接纳到解除、旧 SID 清零及新 Gate 接纳的 SID 与新端 Ready 一致。缺少任一步都判失败。Due Client 未暴露具体 WS 关闭码。仅归档本轮角色的身份和许可变更。
+使用普通制品。两个客户端分别记录选角发送次数、实收 Ready 或明确拒绝帧。若准备期间仅观察到传输断链，须确认该代未收到 Ready、拒绝或会话结束帧。pytest 同时在隔离 Redis 上读取本次竞争窗口内的 Lua 写入，核对旧 Gate 的角色/SID/CID 从接纳到解除、旧 SID 清零及新 Gate 接纳的 SID 与新端 Ready 一致。缺少任一步都判失败。玩家验收接口未提供具体 WS 关闭码。仅归档本轮角色的身份和许可变更。
 
 [原构建接管实测](evidence/ownership-takeover-darwin-amd64.json) · [原制品清单](manifests/ownership-takeover-darwin-amd64.json) · [原断言的两次失败和一次通过](evidence/ownership-darwin-amd64.json)
 
 ### 有限 Sched 调度
 
-[双节点拓扑](topologies/sched.json)分别启动 Game node 和 Sched node。构建机执行上面的 `tools/prepare.py` 时一并交付 `sched-probe`。运行机复用普通服务包、clusterctl、制品清单和已编译的工具。
+[双进程拓扑](topologies/sched.json)分别启动 Game 和 Sched。两者都应声明实体承载资格并公布业务 Unary 地址，只有 Game 公布单向通信入口。构建机执行上面的 `tools/prepare.py` 时一并交付 `sched-probe`。运行机复用普通服务包、clusterctl、制品清单和已编译的工具。
 
 ```sh
 python3 -m pytest -q tests/test_sched.py --bundle artifacts/my-build \
   --manifest artifacts/my-build/manifest.json --run-dir runs/finite-sched-01
 ```
 
-pytest 暂停固定巡检并等在途执行结束，记录两个目标的 Redis 计数基线。随后用工具向 GlobalSched actor 登记两份一次性任务，读取 GlobalGame actor 与 Server(1001) actor 的 Due 定位，核对两者均在本轮 Game node。原样重复登记后，分别读回 Revision、ExecutionID 和计数。环境关闭时核对成员摘除、进程退出码及隔离依赖回收。[定向结果](evidence/finite-sched-darwin-amd64.json) · [适用制品](manifests/finite-sched-darwin-amd64.json)
+pytest 暂停固定巡检并等在途执行结束，记录两个目标的 Redis 计数基线。随后用工具向 GlobalSched actor 登记两份一次性任务，读取 GlobalGame actor 与 Server(1001) actor 的 Locator 归属，核对两者均为本轮 Game 实例。原样重复登记后，分别读回 Revision、ExecutionID 和计数。环境关闭时核对成员摘除、进程退出码及隔离依赖回收。[定向结果](evidence/finite-sched-darwin-amd64.json) · [适用制品](manifests/finite-sched-darwin-amd64.json)
 
 ### Game/Pvp 五进程装配
 
-[拓扑声明](topologies/split-services.json)先启动 Game、Pvp，再启动两台 Gate 和一台 Login。用例从 clusterctl 的 ready.members 读取真实进程注册表，用 ready.dueMembers 核对业务 Node、Mesh、Route 和公告端点，再按逆序逐个停服。最后一个实例停止时 clusterctl 等待两张注册表清空。双玩家房间操作仍见合进程与双 Gate 用例。
+[拓扑声明](topologies/split-services.json)先启动 Game、Pvp，再启动两台 Gate 和一台 Login。用例从 clusterctl 的 `ready.members` 核对五条登记的进程与服务身份、路由及各自公布的端点，再按逆序逐个停服。每次停服须撤销该进程的全部登记，最后等待本轮成员表清空。双玩家房间操作仍见合进程与双 Gate 用例。
 
 ```sh
 python3 -m pytest -q tests/test_combined_services.py::test_split_services \
@@ -487,7 +491,7 @@ python3 -m pytest -q tests/test_merge_wiring.py --bundle artifacts/merge \
   --manifest artifacts/merge/manifest.json --run-dir runs/merge-wiring-01
 ```
 
-pytest 用 `clusterctl up --config-snapshot` 启动 Game、两台 Gate 和两台 Login。txbot 以 `player.servers` 读取两台 Login 的服务器列表；目录管理命令省略 `--file` 读取当前目录；存储工具的 `wiring` 对本轮 Mongo、角色 Redis 和 Due Locator 执行只读探测，并与环境就绪结果交叉核对。四阶段连续性的既有入口和适用构建见[原合服记录](../txgame/docs/acceptance/merge-continuity-20261129.md)。
+pytest 用 `clusterctl up --config-snapshot` 启动 Game、两台 Gate 和两台 Login。txbot 以 `player.servers` 读取两台 Login 的服务器列表；目录管理命令省略 `--file` 读取当前目录；存储工具的 `wiring` 对本轮 Mongo、角色 Redis 和 Locator 执行只读探测，并与环境就绪结果交叉核对。四阶段连续性的既有入口和适用构建见[原合服记录](../txgame/docs/acceptance/merge-continuity-20261129.md)。
 
 原构建无源码接线实测通过，首次管理命令输出混入日志的记录与修复后结果见[定向验收](evidence/merge-wiring-darwin-amd64.json)和[制品清单](manifests/merge-wiring-darwin-amd64.json)。
 
@@ -498,7 +502,7 @@ pytest 用 `clusterctl up --config-snapshot` 启动 Game、两台 Gate 和两台
 ```text
 before 双服建角 → 发布未来生效的 2→1 → pending 分榜、跨服选角未获 Ready
 → online 原 WS 跨过生效点、合榜 → 等待并核对 Mongo / Redis
-→ 原址重启 Game → restored 原角色只读恢复 → 核对新 NID、终态与退出
+→ 原址重启 Game → restored 原角色只读恢复 → 核对新 Game 实例 ID、终态与退出
 ```
 
 两台 Login 分别以同一账号为 1 服签票。生效前只列出 1 服角色。经 Gate 选择 2 服角色须收到一次 `account_rejected`，无 Ready、无角色 SID，原连接可改选 1 服角色并获得一次 Ready。生效后列表须包含两名角色及各自出生服，第一次选 2 服角色即成功。`loginChecks` 记录实际列表、选择结果、代次和发送次数。超时、断链或换代不能代替上述结果。

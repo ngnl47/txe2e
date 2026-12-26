@@ -6,6 +6,7 @@ from unittest.mock import Mock
 
 import pytest
 from conftest import Commands, players
+from tools.check_environment import check_replacement, check_split_members
 from tools.player import Player
 
 
@@ -134,7 +135,7 @@ def test_merge_continuity(merge_environment, inputs):
     config = work / "environment/program/assets/test/app.yml"
     urls = [nodes[n]["httpUrl"] for n in ("login-a", "login-b")]
     assert len(set(urls)) == 2
-    members = {name: n["instanceId"] for name, n in nodes.items()}
+    members = dict(nodes)
     phases = observed["phases"] = {}
     previous = []
 
@@ -196,8 +197,7 @@ def test_merge_continuity(merge_environment, inputs):
     def registered(name):
         rows = ctl.request("members")["members"]
         observed[name] = rows
-        assert sorted(r["id"] for r in rows) == sorted(members.values())
-        assert all(r["status"] == "running" for r in rows)
+        check_split_members(rows, members)
 
     def probe(op, *args, request=None, timeout=20):
         raw = subprocess.check_output([bundle / "merge-observe", op, "--config", config, *args], cwd=work,
@@ -209,7 +209,7 @@ def test_merge_continuity(merge_environment, inputs):
     observed["initialOwners"] = []
     for role in before:
         owner = probe("owner", "--role", str(role["roleID"]))
-        assert owner == {"roleID": role["roleID"], "nid": game["nid"]}
+        assert owner == {"roleID": role["roleID"], "nid": game["instanceId"]}
         observed["initialOwners"].append(owner)
     effective_at = time.time_ns() // 1_000_000 + 45000
     mapping = {"sourceServerID": 2, "targetServerID": 1, "effectiveAt": effective_at}
@@ -242,22 +242,21 @@ def test_merge_continuity(merge_environment, inputs):
     observed["gameRestart"] = restart
     old, new = restart["old"], restart["new"]
     assert old["instanceId"] == game["instanceId"] and old["exitCode"] == 0
-    assert old["instanceId"] != new["instanceId"] and old["nid"] != new["nid"]
-    assert old["endpoint"] == new["endpoint"]
-    members["game"] = new["instanceId"]
+    check_replacement(old, new)
+    members["game"] = new
     restored = phase("restored", effective_at)
     check_roles(online, restored, 0, new["instanceId"])
     owners = observed["owners"] = []
     for r in restored:
         owner = probe("owner", "--role", str(r["roleID"]))
         owners.append(owner)
-        assert owner == {"roleID": r["roleID"], "nid": new["nid"]}
+        assert owner == {"roleID": r["roleID"], "nid": new["instanceId"]}
     observed["afterRestart"] = probe("evidence", request=expected)
     assert observed["afterRestart"] == observed["beforeRestart"]
     registered("restoredMembers")
     for name in reversed(nodes):
         stopped = ctl.request("stop", node=name)["old"]
-        assert stopped["exitCode"] == 0 and stopped["instanceId"] == members.pop(name)
+        assert stopped["exitCode"] == 0 and stopped["instanceId"] == members.pop(name)["instanceId"]
     registered("stoppedMembers")
 
 

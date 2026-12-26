@@ -106,6 +106,20 @@ class BattleAcceptance(unittest.TestCase):
             with self.subTest(code=code), self.assertRaises(AssertionError):
                 control.check_failure({"ok":False,"error":{"code":code}})
 
+    def test_retired_resume_requires_failed_connection_attempt_and_unchanged_progress(self):
+        before = dict(roomId=70, timelineId="a", generation=3, executedFrame=10, inputReady=True)
+        after = dict(before, generation=4, inputReady=False)
+        for code in ("operation_failed", "deadline_exceeded"):
+            control.check_retired_resume(dict(ok=False, error=dict(code=code)), 70, before, after)
+        for result in (dict(ok=True), dict(ok=False, error=dict(code="busy"))):
+            with self.subTest(result=result), self.assertRaises(AssertionError):
+                control.check_retired_resume(result, 70, before, after)
+        timeout = dict(ok=False, error=dict(code="deadline_exceeded"))
+        for change in (dict(generation=3), dict(generation=5), dict(roomId=71), dict(timelineId="b"),
+                       dict(executedFrame=11), dict(inputReady=True)):
+            with self.subTest(change=change), self.assertRaises(AssertionError):
+                control.check_retired_resume(timeout, 70, before, dict(after, **change))
+
     def test_drain_rejection_still_requires_final_notification(self):
         seen = []
         rejected = {"ok": False, "error": {"code": "operation_failed"}}

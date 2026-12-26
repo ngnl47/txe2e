@@ -55,6 +55,17 @@ def check_failure(result):
     require(result["error"]["code"] == "operation_failed", f"工具或消费进度错误不能代替预期操作失败：{result}")
 
 
+def check_retired_resume(result, room_id, before, after):
+    """仅在宿主已退出且端点未被接管时，核对旧连接无法恢复。"""
+    require(result["ok"] is False, "已退出宿主的旧连接恢复成功")
+    require(result["error"]["code"] in ("operation_failed", "deadline_exceeded"), f"旧端点恢复返回非预期错误：{result}")
+    require(after["generation"] == before["generation"] + 1, "未观察到一次新的连接尝试")
+    require(before["roomId"] == after["roomId"] == room_id, "恢复尝试改变了原房间")
+    require(before["timelineId"] == after["timelineId"], "恢复尝试改变了原时间线")
+    require(before["executedFrame"] == after["executedFrame"], "恢复失败后执行帧发生变化")
+    require(after["inputReady"] is False, "恢复失败后仍允许战斗输入")
+
+
 def check_drain_failure(result, ended, receive, deadline):
     check_failure(result)
     # 关闭先拒绝新业务，再排水通知；拒绝不代表最终状态已经到达。

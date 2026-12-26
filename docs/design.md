@@ -33,6 +33,16 @@
 
 [人工调试](../README.md#e2-txgame-环境工具)用两个终端分别持有进程。pytest 的 [environment](../conftest.py) 在集群就绪后启动玩家驱动。退出时先释放玩家，再结束集群并收集退出结果。仅需环境控制的用例可使用 `cluster`。
 
+`ready.nodes` 按拓扑键操作进程，`ready.members` 与 `members` 命令按服务实例提供原始登记。单启时可直接用 `nodes[name].instanceId` 核对服务归属。合进程时按 `processID` 和服务名选择对应登记，不能按启动顺序或 ID 前缀推断。
+
+```text
+ready.nodes.host.processId
+  ├─ members[processID 相同，services = ["game"]] → Game id、单向端点、Unary 端点、路由
+  └─ members[processID 相同，services = ["pvp"]]  → Pvp id、单向端点、Unary 端点、路由
+```
+
+就绪时每项服务有一条 `running` 登记，按 `services` 识别服务，按 `processID` 和 `id` 核对本代身份。Gate、Game、Pvp 和 Sched 还要进入 `work` 并公布业务 Unary 地址 `endpoint`。Game、Pvp 和 Sched 必须声明 `entityHost`。只有 Gate、Game 和 Pvp 公布单向入口 `oneway` 及其 `kind`、`alias`。Gate 额外公布玩家 WebSocket 地址。Login 核对本进程登记和 HTTP 监听。停服后核对旧登记消失，原址重启时进程 ID 与服务实例 ID 均须变化。
+
 ```python
 @pytest.fixture
 def environment(request, inputs):
@@ -46,8 +56,9 @@ def environment(request, inputs):
 ```python
 change = ctl.request("restart", node="gate")
 assert change["old"]["pid"] == ready["nodes"]["gate"]["pid"]
-assert change["old"]["exitCode"] == 0 and change["new"]["pid"] != change["old"]["pid"]
-assert change["new"]["endpoint"] == change["old"]["endpoint"]
+assert change["old"]["exitCode"] == 0
+check_replacement(change["old"], change["new"])
+check_split_members(ctl.request("members")["members"], dict(ready["nodes"], gate=change["new"]))
 ```
 
 进程替换只证明环境动作完成。玩家侧还要看到原连接断开、原 SID 恢复被拒。随后用相同账号登录，检查角色列表仍只有原角色，普通大厅场景的步骤中没有 `CreateRole`。运行命令见[单独验收 Gate 重启](../README.md#单独验收-gate-重启)。

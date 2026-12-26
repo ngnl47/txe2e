@@ -9,6 +9,7 @@ from urllib.request import Request, urlopen
 import pytest
 
 from conftest import running_cluster
+from tools.check_environment import check_replacement
 from tools.sched import Sched, TARGETS, check_execution
 from tools.verify import verified_artifact
 
@@ -46,8 +47,8 @@ def test_changed_retry_batch_fails():
 @pytest.mark.parametrize("release", ["sched"], indirect=True)
 def test_sched_release(release):
     sched, ctl, nodes, evidence, digest_b, token = release
-    old_sched = sched.nid
-    old_game = nodes["game"]["nid"]
+    old_sched = sched.instance_id
+    old_game = nodes["game"]["instanceId"]
     admin_url = nodes["sched"]["adminUrl"]
 
     def admin(path, body=None, *, authenticated=True):
@@ -91,7 +92,7 @@ def test_sched_release(release):
     evidence["stoppedSched"] = dict(confirmed=confirmed, binding=binding)
     assert confirmed and binding == old_sched
     with pytest.raises(subprocess.CalledProcessError):
-        sched.call("list", {}, nid=old_sched)
+        sched.call("list", {}, instance_id=old_sched)
     stopped = evidence["stoppedJobs"] = {j: sched.record(j) for j in (*fixed_ids, "recover")}
     assert stopped["recover"]["State"] == "pending"
     before = sched.count("global")
@@ -100,9 +101,10 @@ def test_sched_release(release):
     assert deadline <= now_ms() + 60_000
     time.sleep(max(0, (deadline - now_ms() + 100) / 1000))
     replacement = ctl.request("start", node="sched", version="b")["new"]
-    assert replacement["packageSHA256"] == digest_b and replacement["nid"] != old_sched
+    assert replacement["packageSHA256"] == digest_b
+    check_replacement(nodes["sched"], replacement)
     admin_url = replacement["adminUrl"]
-    sched.nid = replacement["nid"]
+    sched.instance_id = replacement["instanceId"]
 
     # 新进程先独立补执行，首次管理 Actor 调用在 Redis 观察到完成后才发出。
     recovered = sched.wait_job("recover", lambda r: r["State"] == "done")
@@ -115,7 +117,7 @@ def test_sched_release(release):
     for j in fixed_ids:
         assert records[j]["LastExecutionID"] == stopped[j]["LastExecutionID"]
     sched.call("list", {})
-    assert sched.call("binding", {}) == sched.nid
+    assert sched.call("binding", {}) == sched.instance_id
     controls = admin("controls?job=declared-a&job=periodic")
     pauses = {(c["Scope"], c["ID"]) for c in controls if c["Paused"]}
     assert {("job", "declared-a"), ("kind", periodic_kind), ("job", "periodic")} <= pauses
@@ -156,9 +158,10 @@ def test_sched_release(release):
         assert sched.count(name) == baseline[name] + 1
 
     replacement_game = ctl.request("start", node="game", version="b")["new"]
-    new_game = replacement_game["nid"]
-    assert replacement_game["packageSHA256"] == digest_b and new_game != old_game
-    evidence["owners"] = dict(sched=[old_sched, sched.nid], game=[old_game, new_game])
+    new_game = replacement_game["instanceId"]
+    assert replacement_game["packageSHA256"] == digest_b
+    check_replacement(nodes["game"], replacement_game)
+    evidence["owners"] = dict(sched=[old_sched, sched.instance_id], game=[old_game, new_game])
     restored = evidence["restored"] = completed(pending, 2, new_game)
     replayed = evidence["replayed"] = {}
     for name, target in TARGETS.items():
@@ -170,7 +173,7 @@ def test_sched_release(release):
         assert replayed[name]["gameNID"] == new_game and replayed[name]["reply"]["skipped"]
         assert sched.count(name) == baseline[name] + 2
     evidence["afterGameHandoff"] = completed(phase("after-game-handoff"), 3, new_game)
-    assert sched.call("binding", {}) == sched.nid
+    assert sched.call("binding", {}) == sched.instance_id
     evidence["finalCounts"] = {name: sched.count(name) for name in TARGETS}
     for name in ("sched", "game"):
         assert ctl.request("stop", node=name)["old"]["exitCode"] == 0

@@ -1,4 +1,4 @@
-"""通过本轮制品、Due 与独立 Redis 读取调度验收数据。"""
+"""通过定向 RPC、实体定位与独立 Redis 读取调度验收数据。"""
 import json
 import subprocess
 import time
@@ -14,17 +14,17 @@ class Sched:
         self.work = work
         self.config = work / "environment/program/assets/test/app.yml"
         self.redis = ["docker", "exec", ready["redisContainer"], "redis-cli", "-n", str(ready["redisDB"]), "--json"]
-        self.nid = ready["nodes"]["sched"]["nid"]
+        self.instance_id = ready["nodes"]["sched"]["instanceId"]
 
-    def call(self, op, payload, *, nid=None):
+    def call(self, op, payload, *, instance_id=None):
         args = [self.probe, "--config", self.config]
-        if nid is not None:
-            args += ["--nid", nid]
+        if instance_id is not None:
+            args += ["--nid", instance_id]
         value = json.loads(subprocess.check_output([*args, op], input=json.dumps(payload), text=True,
                                                    cwd=self.work, timeout=15))
         if op in ("owner", "confirmed", "binding", "replay"):
             return value
-        assert value["schedNID"] == self.nid
+        assert value["schedNID"] == self.instance_id
         return value["reply"]
 
     def hget(self, key, field):

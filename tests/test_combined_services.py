@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 import pytest
 from conftest import players, running_cluster
+from tools.check_environment import check_replacement, check_split_members
 from tools.fusion import RoleSave, game_metrics, check_game
 from tools.fusion_monitor import monitor
 from tools.lobby import fight, mailbox, pair
@@ -98,6 +99,10 @@ def test_fusion_handoff(fusion_environment, inputs):
     observed["mongoAtHandoff"] = persisted_roles(ready, [baseline])
     assert observed["mongoAtHandoff"] == [baseline]
     replacement = ctl.request("start", node="second-game")["new"]
+    check_replacement(nodes["second-game"], replacement)
+    live = {name: node for name, node in nodes.items() if name != "first-game"}
+    live["second-game"] = replacement
+    check_split_members(ctl.request("members")["members"], live)
     second = Player(bot, "second")
     second.enter(credential, nodes["gate-b"], first.role)
     restored = observed["restored"] = second.identity("fusion-second")
@@ -126,22 +131,43 @@ def test_fusion_handoff(fusion_environment, inputs):
     assert observed["mongoAfterStop"] == expected
 
 
+def test_business_registry_observes_each_service():
+    host = dict(processId="shared")
+    owners = dict(game=host, pvp=host)
+    game = dict(id="a", processID="shared", kind="node", alias="game", services=["game"],
+                state="work", status="running", entityHost=True, endpoint="127.0.0.1:9200",
+                oneway="oneway://127.0.0.1:9300?is_secure=false", routes=[{"i": 1091737542}])
+    pvp = dict(game, id="b", alias="pvp", services=["pvp"], endpoint="127.0.0.1:9201",
+               oneway="oneway://127.0.0.1:9301?is_secure=false", routes=[{"i": -1210558618}])
+    login = dict(id="c", processID="other", services=["login"], status="running", endpoint="")
+    assert business_registry([login, pvp, game], owners) == dict(game=game, pvp=pvp)
+    for change in (dict(processID="retired"), dict(status="draining"), dict(state="hang"), dict(entityHost=False),
+                   dict(id=game["id"]), dict(services=["game"]), dict(endpoint=game["endpoint"]),
+                   dict(oneway=game["oneway"]), dict(routes=pvp["routes"] + game["routes"])):
+        with pytest.raises(AssertionError):
+            business_registry([game, dict(pvp, **change)], owners)
+
+
 def business_registry(records, owners):
-    nodes = [r for r in records if r["kind"] == "node"]
-    meshes = [r for r in records if r["kind"] == "mesh"]
-    assert len(nodes) == len(meshes) == 2
-    assert {r["alias"] for r in nodes} == {"game", "pvp"}
-    assert all(r["state"] == "work" and r["id"].startswith(owners[r["alias"]]["instanceId"] + ".") for r in nodes)
-    ids = {r["id"] for r in nodes}
-    assert len(ids) == len({r["endpoint"] for r in nodes}) == 2 and ids == {r["id"] for r in meshes}
+    nodes = [r for r in records if r.get("kind") == "node"]
+    assert sorted(r["alias"] for r in nodes) == ["game", "pvp"]
+    assert len({r["id"] for r in nodes}) == 2
+    addresses = set()
     for node in nodes:
-        mesh, = [r for r in meshes if r["id"] == node["id"]]
-        assert any(s.startswith(node["alias"] + ".") for s in mesh["services"])
-        endpoints = [urlsplit(r["endpoint"]) for r in (node, mesh)]
-        assert endpoints[0].hostname == endpoints[1].hostname and all(e.port > 0 for e in endpoints)
+        name = node["alias"]
+        assert node["services"] == [name] and node["processID"] == owners[name]["processId"]
+        assert node["id"] and node["status"] == "running" and node["state"] == "work"
+        assert node.get("entityHost") is True
+        # 单向监听与 Unary 公布地址可独立选择网卡，以服务登记核对归属。
+        oneway = urlsplit(node["oneway"])
+        assert oneway.scheme == "oneway"
+        for endpoint in (oneway, urlsplit("//" + node["endpoint"])):
+            assert endpoint.hostname and endpoint.port
+            addresses.add((endpoint.hostname, endpoint.port))
+    assert len(addresses) == 4
     routes = {r["alias"]: {entry["i"] for entry in r["routes"]} for r in nodes}
     assert 1091737542 in routes["game"] and -1210558618 in routes["pvp"] and routes["game"].isdisjoint(routes["pvp"])
-    return nodes, meshes
+    return {r["alias"]: r for r in nodes}
 
 
 @pytest.mark.parametrize("cluster,order", [("game-pvp", ["game", "pvp"]), ("pvp-game", ["pvp", "game"])],
@@ -150,8 +176,11 @@ def test_combined_services(cluster, bot, order):
     ctl, ready, observed, work = cluster
     host = ready["nodes"]["host"]
     assert host["service"] == order and sorted(host["registeredServices"]) == ["game", "pvp"]
-    nodes, meshes = business_registry(ready["dueMembers"], dict(game=host, pvp=host))
-    observed.update(host=host, nodes=nodes, meshes=meshes)
+    members = ready["members"]
+    assert len(members) == len({r["id"] for r in members}) == 5
+    assert {r["processID"] for r in members} == {n["processId"] for n in ready["nodes"].values()}
+    business = business_registry(members, dict(game=host, pvp=host))
+    observed.update(host=host, members=members)
     managed = order[0] == "game"
     players, ids = pair(bot, ready["nodes"])
     client = observed["client"] = dict(**ids, managedRoles=[], managedRanks=[], rooms=[], final={})
@@ -176,7 +205,7 @@ def test_combined_services(cluster, bot, order):
     for side in ("a", "b"):
         gate = ready["nodes"]["gate-" + side]
         assert (client[side]["gate"], client[side]["endpoint"], client[side]["gameOwner"]) == (
-            gate["instanceId"], gate["wsUrl"], host["instanceId"])
+            gate["instanceId"], gate["wsUrl"], business["game"]["id"])
     if managed:
         expected = sorted(client["managedRoles"], key=lambda r: r["roleID"])
         assert len(expected) == len(client["managedRanks"]) == 2
@@ -194,22 +223,23 @@ def test_split_services(cluster):
     order = ["game", "pvp", "gate-a", "gate-b", "login"]
     assert set(instances) == set(order)
     assert len({r["pid"] for r in instances.values()}) == 5
+    assert len({r["processId"] for r in instances.values()}) == 5
     members = ready["members"]
-    ids = {r["instanceId"] for r in instances.values()}
-    assert len(ids) == len(members) == 5 and ids == {m["id"] for m in members}
+    check_split_members(members, instances)
     for name in order:
         instance = instances[name]
         member, = [m for m in members if m["id"] == instance["instanceId"]]
         assert member["services"] == [name.split("-")[0]]
-        assert member["status"] == "running" and member["endpoint"] == instance["endpoint"]
+        if name == "login":
+            assert not member["endpoint"] and not member.get("oneway")
+        elif name.startswith("gate-"):
+            assert member["kind"] == "gate" and member["state"] == "work"
+            assert member["endpoint"] and urlsplit(member["oneway"]).scheme == "oneway"
         expected = {"gate.websocket": instance["wsUrl"].removeprefix("ws://")} if name.startswith("gate-") else {}
         assert member.get("endpoints", {}) == expected
     assert instances["gate-a"]["wsUrl"] != instances["gate-b"]["wsUrl"]
-    nodes, meshes = business_registry(ready["dueMembers"], instances)
-    for node in nodes:
-        owner = instances[node["alias"]]
-        assert (node["id"], node["endpoint"]) == (owner["nid"], owner["dueEndpoint"])
-    observed.update(members=members, nodes=nodes, meshes=meshes, exits={})
+    business_registry(members, instances)
+    observed.update(members=members, exits={})
     for name in reversed(order):
         old = ctl.request("stop", node=name)["old"]
         assert old["instanceId"] == instances[name]["instanceId"] and old["exitCode"] == 0

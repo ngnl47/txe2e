@@ -41,7 +41,7 @@ def test_cross_game_creation_and_gate_takeover(cluster, inputs, bot):
     with (bundle / "account-observe").open("rb") as artifact:
         assert entry["path"] == "account-observe" and hashlib.file_digest(artifact, "sha256").hexdigest() == entry["sha256"]
     nodes = ready["nodes"]
-    games = {n["nid"] for n in nodes.values() if n["service"] == "game"}
+    games = {n["instanceId"] for n in nodes.values() if n["service"] == "game"}
     assert len(games) == 2
     observed.update(gameNIDs=sorted(games), attempts=[])
     for attempt in range(1, 17):

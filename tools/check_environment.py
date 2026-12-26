@@ -36,6 +36,30 @@ def check(value, message):
         raise RuntimeError(message)
 
 
+def check_replacement(old, new):
+    """单服务原址重启时，进程与服务身份都应换代。Login 只核对 HTTP 地址。"""
+    check(old["service"] == new["service"], "重启前后服务不符")
+    for key in ("pid", "processId", "instanceId"):
+        check(old[key] and new[key] and old[key] != new[key], f"重启未更换 {key}")
+    address = "httpUrl" if old["service"] == "login" else "endpoint"
+    check(old[address] and old[address] == new[address], f"原址重启改变 {address}")
+    if old["service"] == "gate":
+        check(old["wsUrl"] == new["wsUrl"], "原址重启改变 Gate 玩家入口")
+
+
+def check_split_members(rows, nodes):
+    """核对单服务进程的当前完整登记，不能先滤掉尚未摘除的旧实例。"""
+    expected = {n["instanceId"]: n for n in nodes.values()}
+    check(len(expected) == len(nodes) == len(rows) and set(expected) == {r["id"] for r in rows},
+          "当前服务实例与预期不符")
+    for row in rows:
+        node = expected[row["id"]]
+        check(row["services"] == [node["service"]] and row["processID"] == node["processId"]
+              and row["endpoint"] == node["endpoint"], f'{row["id"]} 登记归属或端点不符')
+        check(row["status"] == "running" and (node["service"] == "login" or row["state"] == "work"),
+              f'{row["id"]} 尚未就绪')
+
+
 @contextmanager
 def process(args, work, log, env=None):
     with log.open("w") as stream:
@@ -126,8 +150,8 @@ def verify_case(bundle, work, case):
             if case == "lobby":
                 reply = command(owner, "restart", node="gate")
                 old, new = reply["old"], reply["new"]
-                check(old["pid"] == ready["nodes"]["gate"]["pid"] and old["exitCode"] == 0
-                      and old["pid"] != new["pid"] and old["endpoint"] == new["endpoint"], "Gate 替换异常")
+                check(old["pid"] == ready["nodes"]["gate"]["pid"] and old["exitCode"] == 0, "Gate 退出异常")
+                check_replacement(old, new)
                 for node in ("login", "game"):
                     os.kill(ready["nodes"][node]["pid"], 0)
                 observed["afterRestart"] = login(bundle, ready, work, "after-restart")

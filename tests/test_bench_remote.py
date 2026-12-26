@@ -382,7 +382,8 @@ def test_missing_login_exit_cannot_release_dependencies():
 
 
 def test_login_waits_for_all_gate_endpoints_and_cancellation(monkeypatch):
-    item = {"waitEndpoints": ["a:9200", "b:9200"]}
+    item = {"waitEndpoints": [dict(service="gate", endpoint=host + ":9200", websocket=host + ":9000")
+                              for host in ("a", "b")]}
     process = Mock()
     process.poll.return_value = None
     monkeypatch.setattr(worker.time, "sleep", lambda _: None)

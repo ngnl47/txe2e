@@ -177,16 +177,17 @@ def test_owner_recovery(cluster, inputs, bot):
     def snapshot():
         config = work / "environment/program/assets/test/app.yml"
         return json.loads(subprocess.check_output([probe, "ownership", "--config", config, "--role", str(role),
-                                                  "--old-nid", original["nid"]], cwd=work, timeout=20))
+                                                  "--old-nid", original["instanceId"]], cwd=work, timeout=20))
 
     before = observed["before"] = snapshot()
-    assert before == dict(roleID=role, nid=original["nid"], exitConfirmed=False, games={original["nid"]: "work"})
+    assert before == dict(roleID=role, nid=original["instanceId"], exitConfirmed=False,
+                          games={original["instanceId"]: "work"})
     assert ctl.request("stop", node="game-a")["old"]["exitCode"] == 0
     stopped = observed["stopped"] = snapshot()
     assert stopped == dict(before, exitConfirmed=True, games={})
     live = {name: ctl.request("start", node=name)["new"] for name in candidates}
-    available = {node["nid"]: "work" for node in live.values()}
-    assert len(available) == 2 and original["nid"] not in available
+    available = {node["instanceId"]: "work" for node in live.values()}
+    assert len(available) == 2 and original["instanceId"] not in available
     assert snapshot() == dict(stopped, games=available)
     outcomes, rows = observe_competition(ready, role, race)
     observed.update(competition=outcomes, admissionWrites=rows)
@@ -207,9 +208,8 @@ def test_owner_recovery(cluster, inputs, bot):
     counts = {}
     for node in live.values():
         log = (work / "environment" / node["log"]).read_text()
-        counts[node["nid"]] = actor_states(log, "role", role).count("ready")
-        if node["nid"] == after["nid"]:
-            assert recovered["gameOwner"] == node["instanceId"]
+        counts[node["instanceId"]] = actor_states(log, "role", role).count("ready")
+    assert recovered["gameOwner"] == after["nid"]
     observed["activations"] = counts
     assert counts == {nid: int(nid == after["nid"]) for nid in available}
 

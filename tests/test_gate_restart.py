@@ -5,7 +5,28 @@ import subprocess
 
 import pytest
 
+from tools.check_environment import check_replacement, check_split_members
 from tools.player import Player
+
+
+def test_gate_replacement_requires_new_process_and_instance():
+    old = dict(service="gate", pid=11, processId="a", instanceId="x", endpoint="host:92", wsUrl="ws://host:93")
+    new = dict(old, pid=12, processId="b", instanceId="y")
+    check_replacement(old, new)
+    for change in (dict(processId="a"), dict(instanceId="x"), dict(endpoint="host:94"), dict(wsUrl="ws://host:95")):
+        with pytest.raises(RuntimeError):
+            check_replacement(old, dict(new, **change))
+
+
+def test_members_require_complete_retirement_and_readiness():
+    nodes = dict(gate=dict(service="gate", processId="b", instanceId="y", endpoint="host:92"))
+    live = dict(services=["gate"], processID="b", id="y", endpoint="host:92", status="running", state="work")
+    check_split_members([live], nodes)
+    stale = dict(live, processID="a", id="x", status="draining")
+    for rows in ([live, stale], [dict(live, processID="a")], [dict(live, status="starting")],
+                 [dict(live, state="hang")]):
+        with pytest.raises(RuntimeError):
+            check_split_members(rows, nodes)
 
 
 @pytest.mark.parametrize("environment", ["lobby"], indirect=True)
@@ -41,8 +62,9 @@ def test_gate_restart(environment, inputs):
     assert online["connected"] and not online["transportClosed"]
     change = ctl.request("restart", node="gate")
     assert change["old"]["pid"] == ready["nodes"]["gate"]["pid"]
-    assert change["old"]["exitCode"] == 0 and change["new"]["pid"] != change["old"]["pid"]
-    assert change["new"]["endpoint"] == change["old"]["endpoint"]
+    assert change["old"]["exitCode"] == 0
+    check_replacement(change["old"], change["new"])
+    check_split_members(ctl.request("members")["members"], dict(ready["nodes"], gate=change["new"]))
     for name in ("game", "login"):
         os.kill(ready["nodes"][name]["pid"], 0)
     observed["afterRestart"] = original.op("call", command="System_Ping", args={"probeID": 12}, error="disconnected")
@@ -55,7 +77,7 @@ def test_gate_restart(environment, inputs):
     bundle, root = inputs
     run = subprocess.run([bundle / "txbot", "--scenario", "lobby", "--login", url, "--credential", account],
                          cwd=root, capture_output=True, timeout=60, check=True)
-    # 普通场景先输出 Due 横幅，进程的最终一行是结构化报告。
+    # 普通场景进程的最终一行是结构化报告。
     report = json.loads(run.stdout.splitlines()[-1])
     assert report["status"] == "passed"
     assert report["steps"][:3] == ["HTTP Login", "AccountReady", "Role Ready"]

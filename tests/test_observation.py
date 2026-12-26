@@ -95,7 +95,7 @@ go_gc_gomemlimit_bytes 99999
 def test_measurement_fails_closed_without_changing_gate_verdict(tmp_path, advance_time, monkeypatch, bad):
     from bench import observation
     enabled = bad == "wrong-switch"
-    nodes = {k: dict(service=k, metricsUrl=k, mutexUrl=k+"-mutex", pid=3, instanceId=k)
+    nodes = {k: dict(service=k, metricsUrl=k, mutexUrl=k+"-mutex", pid=3, processId="p-"+k, instanceId=k)
              for k in ("game", "gate")}
     sample = observation.Observation("A", tmp_path)
     sample.nodes = nodes
@@ -130,7 +130,8 @@ def test_measurement_fails_closed_without_changing_gate_verdict(tmp_path, advanc
 def test_periodic_http_success_alone_is_insufficient(tmp_path, advance_time, monkeypatch, fault):
     from bench import observation
     obs = observation.Observation("B", tmp_path)
-    obs.nodes = {"game": dict(pid=3, instanceId="game", service="game", metricsUrl="game", mutexUrl="mutex")}
+    obs.nodes = {"game": dict(pid=3, processId="p-game", instanceId="game", service="game",
+                              metricsUrl="game", mutexUrl="mutex")}
     obs.arm(dict(Seconds=10), 1)
 
     def read(url, timeout):
@@ -183,12 +184,13 @@ def test_compare_requires_all_nine_matching_rounds(tmp_path, advance_time, monke
               dict(runId=evidence["environmentRunId"], containers={"redis": dict(image="test-redis")}))
         obs = observation.Observation(group, path)
         obs.port = 1234
-        flags = [f"--metrics-{k}={str(group != 'A').lower()}" for k in ("publish-timing", "mesh", "actor")]
+        flags = [f"--metrics-{k}={str(group != 'A').lower()}" for k in ("publish-timing", "unary", "actor")]
         nodes = {}
         for pid, name in enumerate(("gate", "game"), 4):
             trace = {} if group != "C" else dict(OTEL_SERVICE_NAME=f"txgame-{name}", OTEL_TRACES_SAMPLER_ARG="0.01",
                                                 OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://127.0.0.1:1234/v1/traces")
-            nodes[name] = dict(pid=pid, service=name, log=name, instanceId=name, metricsUrl=name, mutexUrl=name+"-mutex",
+            nodes[name] = dict(pid=pid, service=name, log=name, processId="p-"+name, instanceId=name,
+                               metricsUrl=name, mutexUrl=name+"-mutex",
                                observation=dict(flags=flags, group=group, trace=trace))
             (path/"environment"/name).touch()
         obs.bind(nodes)
@@ -211,6 +213,8 @@ def test_compare_requires_all_nine_matching_rounds(tmp_path, advance_time, monke
             obs.poll()
         report = obs.finish(parse(["--target", "managed", "--sessions", "1", "--duration", "120s"]), evidence)
         assert report["status"] == "passed", report["problems"]
+        for name, measured in report["processes"].items():
+            assert measured["processId"] == "p-" + name and measured["instanceId"] == name
         assert len(report["requests"]) == (8 if group == "A" else 24)
 
     got = compare.compare(paths)

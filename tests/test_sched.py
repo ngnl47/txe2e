@@ -16,19 +16,42 @@ def test_incomplete_execution_fails():
         check_execution(record, target, 1, 4, 6)
 
 
+def check_sched_members(nodes, registered):
+    assert set(nodes) == {"game", "sched"}
+    assert sorted(r["services"] for r in registered) == [["game"], ["sched"]]
+    for r in registered:
+        name, = r["services"]
+        node = nodes[name]
+        assert r["status"] == "running" and r["state"] == "work" and r.get("entityHost") is True
+        assert r["services"] == node["registeredServices"]
+        assert r["id"] == node["instanceId"] and r["processID"] == node["processId"]
+        assert r["endpoint"] and r["endpoint"] == node["endpoint"]
+        if name == "game":
+            assert r["kind"] == "node" and r["alias"] == name and r["oneway"]
+        else:
+            assert not r.get("kind") and not r.get("alias") and not r.get("oneway")
+
+
+def test_sched_registration_requires_host_but_not_oneway():
+    nodes = {name: dict(instanceId=name + "-id", processId=name + "-process", registeredServices=[name],
+                        endpoint=name + ":9100") for name in ("game", "sched")}
+    game, sched = [dict(id=n["instanceId"], processID=n["processId"], services=n["registeredServices"],
+                        status="running", state="work", entityHost=True, endpoint=n["endpoint"]) for n in nodes.values()]
+    game.update(kind="node", alias="game", oneway="oneway://game:9200")
+    check_sched_members(nodes, [sched, game])
+    for change in (dict(entityHost=False), dict(state="hang"), dict(processID="retired"),
+                   dict(endpoint=""), dict(oneway="oneway://sched:9200"), dict(kind="node", alias="sched")):
+        with pytest.raises(AssertionError):
+            check_sched_members(nodes, [game, dict(sched, **change)])
+
+
 @pytest.mark.parametrize("cluster", ["sched"], indirect=True)
 def test_finite_sched(cluster, inputs):
     ctl, ready, evidence, work = cluster
-    sched = Sched(inputs, ready, work)
     nodes = ready["nodes"]
-    assert set(nodes) == {"game", "sched"}
-    registered = [r for r in ready["dueMembers"] if r["kind"] == "node"]
-    assert sorted(r["alias"] for r in registered) == ["game", "sched"]
-    for r in registered:
-        node = nodes[r["alias"]]
-        assert r["state"] == "work" and node["registeredServices"] == [r["alias"]]
-        assert r["id"] == node["nid"] and r["endpoint"] == node["dueEndpoint"]
-    evidence["nodes"] = {name: n["nid"] for name, n in nodes.items()}
+    check_sched_members(nodes, ready["members"])
+    sched = Sched(inputs, ready, work)
+    evidence["nodes"] = {name: n["instanceId"] for name, n in nodes.items()}
     fixed = "rank-inspect/global"
     pause = sched.call("pause", {"scope": "job", "iD": fixed})
     assert pause["paused"] and pause["iD"] == fixed
@@ -46,7 +69,7 @@ def test_finite_sched(cluster, inputs):
         task["execution"] = check_execution(record, TARGETS[name], task["created"]["revision"],
                                             task["before"], task["after"])
         task["owner"] = sched.call("owner", TARGETS[name])
-        assert task["owner"] == nodes["game"]["nid"]
+        assert task["owner"] == nodes["game"]["instanceId"]
     for task in tasks.values():
         duplicate = task["duplicate"] = sched.call("register", {"job": task["request"]})
         assert duplicate["revision"] == task["created"]["revision"] and duplicate["state"] == "done"

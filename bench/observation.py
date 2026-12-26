@@ -89,7 +89,7 @@ class Observation:
     def bind(self, nodes):
         self.nodes = {name: n for name, n in nodes.items() if n["service"] in ("gate", "game")}
         enabled = "false" if self.group == "A" else "true"
-        flags = [f"--metrics-{key}={enabled}" for key in ("publish-timing", "mesh", "actor")]
+        flags = [f"--metrics-{key}={enabled}" for key in ("publish-timing", "unary", "actor")]
         for name, node in self.nodes.items():
             trace = {}
             if self.group == "C":
@@ -181,7 +181,7 @@ class Observation:
             raise ValueError("无会话发布")
         if (delta[checks[-1]] > 0) != (self.group != "A"):
             raise ValueError("计时增量与组别不符")
-        return dict(pid=node["pid"], instanceId=node["instanceId"], service=node["service"],
+        return dict(pid=node["pid"], processId=node["processId"], instanceId=node["instanceId"], service=node["service"],
                     runtime={k: a[k] for k in RUNTIME}, before=a, after=b, delta=delta,
                     seconds=end-begin, cores=delta["process_cpu_seconds_total"]/(end-begin))
 

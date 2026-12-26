@@ -3,8 +3,9 @@ import time
 
 import pytest
 
+from tools.check_environment import check_replacement, check_split_members
 from tools.player_checks import (battle_step, check_automatic_start, check_drain_failure, check_expiry,
-                                 check_frames, consume_battle_batch, require, wait_no_current)
+                                 check_frames, check_retired_resume, consume_battle_batch, require, wait_no_current)
 
 
 @pytest.mark.parametrize("environment", ["battle-hosts"], indirect=True)
@@ -111,11 +112,20 @@ def test_battle_hosts(environment):
     assert change["instanceId"] != ready["nodes"]["arena"]["instanceId"]
     retired = ctl.wait(exit_id, deadline=deadline)["old"]
     assert retired["exitCode"] == 0 and retired["instanceId"] == ready["nodes"]["arena"]["instanceId"]
-    running = {row["id"] for row in ctl.request("members")["members"] if row["status"] == "running"}
-    assert retired["instanceId"] not in running and change["instanceId"] in running
-    evidence.update(retiredHost=retired["instanceId"], survivingHost=change["instanceId"])
+    check_replacement(ready["nodes"]["arena-b"], change)
+    live = {name: node for name, node in ready["nodes"].items() if name != "arena"}
+    live["arena-b"] = change
+    check_split_members(ctl.request("members")["members"], live)
+    # 旧端点已无人监听，KCP 握手超时只能证明未恢复，不能证明在线宿主拒绝了凭据。
+    assert retired["kcpEndpoint"] != change["kcpEndpoint"]
+    evidence.update(retiredHost=retired["instanceId"], survivingHost=change["instanceId"], retiredResume={})
     for player, rid in rooms.items():
-        reject("battle.resume", player, args={"roomId": rid})
+        before = bot.request("battle.status", player=player)
+        result = wait(send("battle.resume", player, args={"roomId": rid}), ok=None)
+        after = bot.request("battle.status", player=player)
+        check_retired_resume(result, rid, before, after)
+        evidence["retiredResume"][player] = dict(code=result["error"]["code"], generationBefore=before["generation"],
+                                                generationAfter=after["generation"], inputReady=after["inputReady"])
     next_room = call("p2", "FightRoom_Create", mapID=1001)["state"]
     rid = next_room["roomId"]
     wait(send("battle.enter", "p2", args={"roomId": rid}))
