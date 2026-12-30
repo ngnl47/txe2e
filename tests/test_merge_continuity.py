@@ -209,7 +209,7 @@ def test_merge_continuity(merge_environment, inputs):
     observed["initialOwners"] = []
     for role in before:
         owner = probe("owner", "--role", str(role["roleID"]))
-        assert owner == {"roleID": role["roleID"], "nid": game["instanceId"]}
+        assert owner == {"roleID": role["roleID"], "instanceID": game["instanceId"]}
         observed["initialOwners"].append(owner)
     effective_at = time.time_ns() // 1_000_000 + 45000
     mapping = {"sourceServerID": 2, "targetServerID": 1, "effectiveAt": effective_at}
@@ -250,7 +250,7 @@ def test_merge_continuity(merge_environment, inputs):
     for r in restored:
         owner = probe("owner", "--role", str(r["roleID"]))
         owners.append(owner)
-        assert owner == {"roleID": r["roleID"], "nid": new["instanceId"]}
+        assert owner == {"roleID": r["roleID"], "instanceID": new["instanceId"]}
     observed["afterRestart"] = probe("evidence", request=expected)
     assert observed["afterRestart"] == observed["beforeRestart"]
     registered("restoredMembers")

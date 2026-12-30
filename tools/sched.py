@@ -19,12 +19,12 @@ class Sched:
     def call(self, op, payload, *, instance_id=None):
         args = [self.probe, "--config", self.config]
         if instance_id is not None:
-            args += ["--nid", instance_id]
+            args += ["--instance-id", instance_id]
         value = json.loads(subprocess.check_output([*args, op], input=json.dumps(payload), text=True,
                                                    cwd=self.work, timeout=15))
         if op in ("owner", "confirmed", "binding", "replay"):
             return value
-        assert value["schedNID"] == self.instance_id
+        assert value["schedInstanceID"] == self.instance_id
         return value["reply"]
 
     def hget(self, key, field):

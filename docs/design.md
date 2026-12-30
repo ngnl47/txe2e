@@ -61,7 +61,7 @@ check_replacement(change["old"], change["new"])
 check_split_members(ctl.request("members")["members"], dict(ready["nodes"], gate=change["new"]))
 ```
 
-进程替换只证明环境动作完成。玩家侧还要看到原连接断开、原 SID 恢复被拒。随后用相同账号登录，检查角色列表仍只有原角色，普通大厅场景的步骤中没有 `CreateRole`。运行命令见[单独验收 Gate 重启](../README.md#单独验收-gate-重启)。
+进程替换只证明环境动作完成。玩家侧还要看到原连接断开、原 SID 恢复被拒。新 Gate 首次核验旧实例缺失时暂拒选角，玩家没有获得 SID，原接入记录保持不变。保护期后用相同账号重新签票登录，检查票据水位推进、角色列表仍只有原角色，普通大厅场景的步骤中没有 `CreateRole`。运行命令见[单独验收 Gate 重启](../README.md#单独验收-gate-重启)。
 
 ## 单向操作如何确认
 

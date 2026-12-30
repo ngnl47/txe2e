@@ -170,7 +170,7 @@ def test_sched_release(release):
         run = dict(jobID=old["JobID"], revision=old["Revision"], executionID=old["LastExecutionID"],
                    kind=old["Kind"], scheduledAt=old["RunAt"], timeZone=old["TimeZone"])
         replayed[name] = sched.call("replay", dict(target=target, run=run))
-        assert replayed[name]["gameNID"] == new_game and replayed[name]["reply"]["skipped"]
+        assert replayed[name]["gameInstanceID"] == new_game and replayed[name]["reply"]["skipped"]
         assert sched.count(name) == baseline[name] + 2
     evidence["afterGameHandoff"] = completed(phase("after-game-handoff"), 3, new_game)
     assert sched.call("binding", {}) == sched.instance_id

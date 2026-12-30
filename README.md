@@ -224,7 +224,9 @@ prepare 通过 txgame 的公开入口 `cmd/package-acceptance.py` 按名称请�
          {"id":"3","op":"stop"}
 ```
 
-battle 使用 `--topology-file ./topologies/battle.json` 并使用新的 run-dir；玩家追加 `--battle-config <ready.nodes.arena.battleConfig>`。公开环境契约和镜像版本见 [txgame 环境入口](../txgame/cmd/README.md#启停用于调试或验收的本机拓扑)。
+battle 使用 `--topology-file ./topologies/battle.json` 并使用新的 run-dir，玩家追加 `--battle-config <ready.nodes.arena.battleConfig>`。公开环境契约和镜像版本见 [txgame 环境入口](../txgame/cmd/README.md#启停用于调试或验收的本机拓扑)。
+
+双 Gate、订阅、Gate 重启与战斗恢复的 pytest 用例同时覆盖单服务进程和 Game/Pvp 合进程。组合部署依次使用 [game-pvp](topologies/game-pvp.json)、[lobby-combined](topologies/lobby-combined.json)（订阅和重启共用）和 [battle-combined](topologies/battle-combined.json)。按进程身份和服务名从 `ready.members` 区分两个服务实例。战斗用例沿用 `ready.nodes.arena.battleConfig`，需使用支持组合进程启用 KCP 的 clusterctl。
 
 复核 E2 使用 `python3 tools/check_environment.py artifacts/my-build/manifest.json artifacts/my-build <新验收目录>`，验证机还需 lsof 以核对 Pvp node 对 UDP 监听的实际持有。脚本只使用清单、三份制品和本机工具；依次验证 lobby 单独重启 Gate、battle 由 stdin EOF 退出、battle 密钥工具失败后回收已启动的大厅节点。最后逐一核对节点 PID、退出码和四个容器 ID。每轮生成 results.json 及详细日志。[改名时制品清单](manifests/clusterctl-darwin-amd64.json) · [改名后实测](evidence/clusterctl-darwin-amd64.json) · [E2 原构建清单](manifests/e2-darwin-amd64.json) · [原构建结果](evidence/e2-darwin-amd64.json)
 
@@ -250,7 +252,7 @@ python3 -m venv /tmp/txe2e-venv
 
 ### 单独验收 Gate 重启
 
-当前用例通过 txbot 的 `player.ticket` 核对角色列表。保持旧 WS 在线，仅重启 Gate，按原连接代次核对传输断开，再观察唯一一次恢复的拒绝帧。首次完整重登仍由普通 lobby 场景执行，随后用 stdio 核对新 SID 与原角色。[R2 复验](#r2-system)和 E3 原构建分别记录。
+当前用例通过 txbot 的 `player.ticket` 核对角色列表。保持旧 WS 在线，仅重启 Gate，按原连接代次核对传输断开，再观察唯一一次恢复的拒绝帧。旧 Gate 停服后接入记录保持原值。新实例首次选角因原实例登记缺失被暂拒，玩家回到未接入状态，接入记录不变。等待 10 秒保护期后由普通 lobby 场景重新取票登录，核对票据水位推进，随后用 stdio 核对新 SID 与原角色。[R2 复验](#r2-system)和 E3 原构建分别记录。
 
 在 txe2e 根目录使用上文准备的 Python 环境与普通制品，每次指定新的结果目录。
 
@@ -282,7 +284,7 @@ python3 -m pytest -q tests/test_dual_gate.py::test_dual_gate --manifest artifact
   --bundle artifacts/dual-gate --run-dir runs/dual-01
 ```
 
-`clusterctl up --topology-file topologies/dual-gate.json` 提供 login、game、gate-a、gate-b 的实例身份，两端 WS 和指标地址，以及本轮隔离 Redis 的容器 ID 与 DB。pytest 在 online、双方分别 offline/restored 的五个稳定阶段读取绑定。pytest 验证暂停消费、最后 Ack、原始命令及 BON、连续回放、对端 Ack 隔离、恢复不重投及跨存活 Gate 新登录。阶段观察与进程日志保存在 run-dir。[原构建记录](evidence/dual-gate-darwin-amd64.json) · [适用制品](manifests/dual-gate-darwin-amd64.json)
+`clusterctl up --topology-file topologies/dual-gate.json` 提供 login、game、gate-a、gate-b 的实例身份，两端 WS 和指标地址，以及本轮隔离 Redis 的容器 ID 与 DB。pytest 在 online、双方分别 offline/restored 的五个稳定阶段读取 Locator 的单条 UID 接入记录。物理连接状态由 txbot 观察，短断保留原记录，接续仅更换 CID。会话退休清空 Gate、SID、CID，保留已接纳票据序号。pytest 验证暂停消费、最后 Ack、原始命令及 BON、连续回放、对端 Ack 隔离、恢复不重投及跨存活 Gate 新登录。阶段观察与进程日志保存在 run-dir。[原构建记录](evidence/dual-gate-darwin-amd64.json) · [适用制品](manifests/dual-gate-darwin-amd64.json)
 
 ## 双 Login 与双 Gate 实例替换
 
@@ -298,7 +300,8 @@ python3 -m pytest -q tests/test_dual_gate.py::test_login_replacement_and_gate_re
 ```text
 两端 WS 在线 → 停 Login A，由 B 签票选角 → 原址启 A、停 B，由 A 签票选原角色
             → 启 B 并检查新票目标 → 客户端关闭两端 WS → 分别替换 Gate A、B
-            → 两端旧 SID 恢复被拒 → 原角色新登录 → 经各自 Gate 建房、开战、进入、操作两次、离开
+            → 两端旧 SID 恢复被拒 → 各自首次重新选角暂拒，旧记录不变
+            → 保护期后重新取票登录原角色 → 经各自 Gate 建房、开战、进入、操作两次、离开
 ```
 
 pytest 通过 stdio 操作普通 txbot。两次 Login 停机期间，原角色均查询背包并保持 SID/CID；重登后检查房间 ID、操作计数与帧推进。在线 WS 被重启打断由独立的 `test_gate_restart` 验证。[原构建证据](evidence/replacement-darwin-amd64.json) · [适用清单](manifests/replacement-darwin-amd64.json)
@@ -454,7 +457,7 @@ python3 -m pytest -q tests/test_ownership.py --bundle artifacts/ownership \
   --manifest artifacts/ownership/manifest.json --run-dir runs/ownership-01
 ```
 
-使用普通制品。两个客户端分别记录选角发送次数、实收 Ready 或明确拒绝帧。若准备期间仅观察到传输断链，须确认该代未收到 Ready、拒绝或会话结束帧。pytest 同时在隔离 Redis 上读取本次竞争窗口内的 Lua 写入，核对旧 Gate 的角色/SID/CID 从接纳到解除、旧 SID 清零及新 Gate 接纳的 SID 与新端 Ready 一致。缺少任一步都判失败。玩家验收接口未提供具体 WS 关闭码。仅归档本轮角色的身份和许可变更。
+使用普通制品。两个客户端分别记录选角发送次数、实收 Ready 或明确拒绝帧。若准备期间仅观察到传输断链，须确认该代未收到 Ready、拒绝或会话结束帧。pytest 同时在隔离 Redis 上读取本次竞争窗口内的 Lua 写入，只取本轮角色的 UID 接入记录。若两次接纳先后成功或一端只有断链证据，必须看到旧 Gate 接纳、退休时清空 Gate/SID/CID 并保留票据水位、新 Gate 以更高序号接纳，最终 SID 与新端 Ready 一致。仅一次写入时，同样核对接入记录与收到 Ready 的客户端一致。玩家验收接口未提供具体 WS 关闭码。仅归档本轮角色的身份和许可变更。
 
 [原构建接管实测](evidence/ownership-takeover-darwin-amd64.json) · [原制品清单](manifests/ownership-takeover-darwin-amd64.json) · [原断言的两次失败和一次通过](evidence/ownership-darwin-amd64.json)
 

@@ -43,7 +43,7 @@ def test_cross_game_creation_and_gate_takeover(cluster, inputs, bot):
     nodes = ready["nodes"]
     games = {n["instanceId"] for n in nodes.values() if n["service"] == "game"}
     assert len(games) == 2
-    observed.update(gameNIDs=sorted(games), attempts=[])
+    observed.update(gameInstanceIDs=sorted(games), attempts=[])
     for attempt in range(1, 17):
         credential = f"debug:creation-{attempt}"
         p = Player(bot, f"create-{attempt}")
@@ -66,7 +66,7 @@ def test_cross_game_creation_and_gate_takeover(cluster, inputs, bot):
         observed["attempts"].append(dict(creation=created, readyCount=facts["readyCount"], snapshot=snapshot))
         assert snapshot["accountID"] == created["accountID"] and snapshot["roleID"] == created["roleID"]
         assert snapshot["originServerID"] == 1001 and snapshot["pendingCount"] == 0
-        owners = {snapshot["accountNode"], snapshot["roleNode"]}
+        owners = {snapshot["accountInstanceID"], snapshot["roleInstanceID"]}
         assert owners <= games
         if owners == games:
             break

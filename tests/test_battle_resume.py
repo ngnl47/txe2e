@@ -5,7 +5,7 @@ import pytest
 from tools.player_checks import wait_no_current
 
 
-@pytest.mark.parametrize("environment", ["battle"], indirect=True)
+@pytest.mark.parametrize("environment", ["battle", "battle-combined"], indirect=True)
 def test_battle_resume(environment):
     bot, _, _, observed = environment
     who = {"player": "one"}
