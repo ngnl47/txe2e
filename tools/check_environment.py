@@ -47,8 +47,23 @@ def check_replacement(old, new):
         check(old["wsUrl"] == new["wsUrl"], "原址重启改变 Gate 玩家入口")
 
 
+def service_instances(ready):
+    """组合进程只有进程身份。按就绪时的登记分别取得 Game 和 Pvp 实例，供后续换代核对。"""
+    instances = dict(ready["nodes"])
+    for name, host in ready["nodes"].items():
+        if isinstance(host["service"], str):
+            continue
+        del instances[name]
+        for service in host["service"]:
+            check(service not in instances, f"服务实例名冲突 {service}")
+            member, = [r for r in ready["members"]
+                       if r["processID"] == host["processId"] and r["services"] == [service]]
+            instances[service] = dict(host, service=service, instanceId=member["id"], endpoint=member["endpoint"])
+    return instances
+
+
 def check_split_members(rows, nodes):
-    """核对单服务进程的当前完整登记，不能先滤掉尚未摘除的旧实例。"""
+    """核对按服务展开的完整登记，不能先滤掉尚未摘除的旧实例。"""
     expected = {n["instanceId"]: n for n in nodes.values()}
     check(len(expected) == len(nodes) == len(rows) and set(expected) == {r["id"] for r in rows},
           "当前服务实例与预期不符")

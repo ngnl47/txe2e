@@ -3,38 +3,21 @@ import hashlib
 import json
 import os
 import subprocess
-import time
 import pytest
 
-from tools.check_environment import check_replacement, log_events
+from tools.access import read_access, reject_first_login, wait_for_guard, wait_retired
+from tools.check_environment import check_replacement, check_split_members, log_events, service_instances
 from tools.player import Player, until
 from tools.lobby import confirmed, direct, fight, held_frames, mailbox, pair, replay_charge
 
 
-def bindings(ready, side, player, attached):
+def bindings(ready, side, player):
     node = ready["nodes"]["gate-" + side]
     assert player["gate"] == node["instanceId"] and player["endpoint"] == node["wsUrl"]
     assert player["gameOwner"] == ready["nodes"]["game"]["instanceId"]
-    return redis_binding(ready, side, player, attached)
-
-
-def redis_binding(ready, side, player, attached):
-    node = ready["nodes"]["gate-" + side]
-    role, sid = player["roleID"], player["sessionID"]
-    keys = [f"txgame:msgq:session:v2:{{{sid}}}", f"txgame:msgq:admission:v1:{{{role}}}"]
-    deadline = time.monotonic() + 10
-    while time.monotonic() < deadline:
-        rows = subprocess.check_output(["docker", "exec", ready["redisContainer"], "redis-cli",
-                                        "-n", str(ready["redisDB"]), "--json", "MGET", *keys],
-                                       text=True, timeout=5)
-        session, admission = [json.loads(v) if v else {} for v in json.loads(rows)]
-        if (session and admission and admission["SessionID"] == sid and admission["Attached"] == attached
-                and admission["Header"]["ConnectionID"] == session["connectionId"]):
-            assert session["sessionId"] == sid and session["roleId"] == role
-            assert session["instanceId"] == node["instanceId"] and session["connectionId"] > 0
-            return dict(role=role, sid=sid, cid=session["connectionId"], attached=attached)
-        time.sleep(.05)
-    pytest.fail(f"{side} 的 SID/CID 或接入状态未就绪")
+    row = read_access(ready, player["roleID"])
+    assert (row["sid"], row["gate"]) == (player["sessionID"], node["instanceId"])
+    return row
 
 
 def check_replay(original, replay, ack, o):
@@ -60,11 +43,16 @@ def notice(p, topic, text):
     return event["data"]["content"]
 
 
-@pytest.mark.parametrize("cluster", ["dual-gate"], indirect=True)
+@pytest.mark.parametrize("cluster", ["dual-gate", "game-pvp"], indirect=True)
 def test_dual_gate(cluster, bot):
     ctl, ready, observed, _ = cluster
-    nodes = ready["nodes"]
-    assert set(nodes) == {"login", "game", "gate-a", "gate-b"}
+    nodes = service_instances(ready)
+    check_split_members(ready["members"], nodes)
+    expected = {"login", "game", "gate-a", "gate-b"}
+    if "host" in ready["nodes"]:
+        expected.add("pvp")
+    assert set(nodes) == expected
+    ready = dict(ready, nodes=nodes)
     assert nodes["gate-a"]["instanceId"] != nodes["gate-b"]["instanceId"]
     game, = [row for row in ready["members"] if row["services"] == ["game"]]
     assert game["id"] == nodes["game"]["instanceId"] and game["oneway"]
@@ -74,10 +62,11 @@ def test_dual_gate(cluster, bot):
 
     def phase(key):
         for side, p in clients.items():
-            row = bindings(ready, side, ids[side], key != side + "-offline")
+            assert p.obs()["connected"] == (key != side + "-offline")
+            row = bindings(ready, side, ids[side])
             if side in previous:
                 old = previous[side]
-                assert (row["role"], row["sid"]) == (old["role"], old["sid"])
+                assert row == dict(old, cid=row["cid"])
                 assert (row["cid"] != old["cid"]) == (key == side + "-restored")
             previous[side] = row
         observed[key] = previous.copy()
@@ -144,7 +133,10 @@ def test_dual_gate(cluster, bot):
     assert switched.sid not in (a.sid, b.sid) and switched.access["accountId"] == a.access["accountId"]
     switched.call("Bag_Get")
     observed["switch"] = dict(old=ids["a"], fresh=switched.identity("switch"), rejection=a.ended())
+    current = observed["switch"]["binding"] = bindings(ready, "b", observed["switch"]["fresh"])
+    assert current["ticketSeq"] > previous["a"]["ticketSeq"]
     switched.op("logout")
+    observed["switch"]["retired"] = wait_retired(ready, current)
     b.op("logout")
     observed["final"] = [mailbox(nodes["gate-" + s], 0) for s in clients]
     old = ctl.request("stop", node="gate-a")["old"]
@@ -180,7 +172,7 @@ def test_login_replacement_and_gate_restart(cluster, bot):
         return new
 
     clients, ids = pair(bot, nodes)
-    initial = observed["online"] = {s: bindings(ready, s, ids[s], True) for s in clients}
+    initial = observed["online"] = {s: bindings(ready, s, ids[s]) for s in clients}
     surviving = observed["duringLoginStops"] = {}
     issued = {p.sid for p in clients.values()}
     previous = None
@@ -201,7 +193,7 @@ def test_login_replacement_and_gate_restart(cluster, bot):
             p.call("Bag_Get")
             p.op("ack")
             mailbox(nodes["gate-" + side], 1)
-            surviving[down][side] = bindings(ready, side, ids[side], True)
+            surviving[down][side] = bindings(ready, side, ids[side])
         assert surviving[down] == initial
         nodes[down] = start(down)
     ticket = Player(bot, "restored").ticket("debug:restored", url=nodes["login-b"]["httpUrl"])
@@ -211,15 +203,23 @@ def test_login_replacement_and_gate_restart(cluster, bot):
         node = "gate-" + side
         stop(node)
         nodes[node] = start(node)
+    rejected = {}
+    observed["guard"] = {}
+    for side, p in clients.items():
+        rejected[side] = p.ended()
+        observed["guard"][side] = reject_first_login(bot, ready, nodes["gate-" + side],
+                                                      "debug:pair-" + side, initial[side])
+    wait_for_guard()
     rooms = []
     for side, p in clients.items():
-        rejection = p.ended()
+        rejection = rejected[side]
         fresh = Player(bot, "new-" + side)
         fresh.enter("debug:pair-" + side, nodes["gate-" + side], p.role)
         identity = fresh.identity("new-" + side)
         assert all(identity[k] == ids[side][k] for k in ("endpoint", "accountID", "roleID", "gameOwner"))
         assert fresh.obs()["createAttempts"] == 0
-        binding = bindings(ready, side, identity, True)
+        binding = bindings(ready, side, identity)
+        assert binding["ticketSeq"] > initial[side]["ticketSeq"]
         assert fresh.sid not in issued
         issued.add(fresh.sid)
         room = fight(fresh)
@@ -261,8 +261,8 @@ def test_sid_capacity(cluster, inputs, bot):
         original = victim.identity("target")
 
         def checkpoint(phase, identity):
-            rows = stages[phase] = dict(victim=bindings(ready, side, identity, True),
-                                        healthy=bindings(ready, side, survivor, True))
+            rows = stages[phase] = dict(victim=bindings(ready, side, identity),
+                                        healthy=bindings(ready, side, survivor))
             assert rows["healthy"] == stages["online"]["healthy"]
             assert rows["healthy"]["sid"] != rows["victim"]["sid"]
             assert rows["healthy"]["role"] != rows["victim"]["role"]
@@ -316,14 +316,12 @@ def test_sid_capacity(cluster, inputs, bot):
         healthy.op("ack")
         stages["afterEviction"] = mailbox(gate, 1)
         assert stages["afterEviction"]["reclaimed"] == baseline["reclaimed"]
+        stages["retired"] = wait_retired(ready, old)
         sample("after")
         fresh = Player(bot, side + "-fresh")
         fresh.enter(credential, gate, victim.role)
         assert fresh.sid != victim.sid and fresh.access["accountId"] == victim.access["accountId"]
-        checkpoint("recovered", fresh.identity("new"))
-        key = "txgame:msgq:session:v2:{%s}" % old["sid"]
-        assert subprocess.check_output(["docker", "exec", ready["redisContainer"], "redis-cli",
-                                        "-n", str(ready["redisDB"]), "EXISTS", key], timeout=5).strip() == b"0"
+        assert checkpoint("recovered", fresh.identity("new"))["ticketSeq"] > old["ticketSeq"]
         evictions = log_events(logfile.read_text(), "msgq session evicted")
         identity = (gate["instanceId"], old["role"], old["sid"], old["cid"])
         eviction, = [e for e in evictions if tuple(e["attrs"][k] for k in
@@ -347,7 +345,6 @@ def test_instance_budget(cluster, bot):
         assert (limits["maxBacklogMessages"], limits["maxBacklogBytes"]) == (1024, 1 << 20)
         observed["limits"][name] = initialized
 
-    redis = ["docker", "exec", ready["redisContainer"], "redis-cli", "-n", str(ready["redisDB"])]
     gate_a, gate_b = (ready["nodes"]["gate-" + s] for s in ("a", "b"))
     victim, healthy, fresh = (Player(bot, name) for name in ("victim", "healthy", "fresh"))
     credential = "debug:budget"
@@ -366,21 +363,16 @@ def test_instance_budget(cluster, bot):
 
     def checkpoint(detached, identity):
         phase = "budget-detached" if detached else "budget-recovered"
-        state = dict(victim=identity, healthy=survivor)
-        rows = {}
-        for label, side, attached in (("victim", "a" if detached else "b", not detached), ("healthy", "a", True)):
-            row = rows[label] = redis_binding(ready, side, state[label], attached)
-            key = "txgame:msgq:role:{%s}" % row["role"]
-            owner = json.loads(subprocess.check_output([*redis, "--raw", "GET", key], timeout=5))
-            assert owner["roleId"] == row["role"] and owner["instanceId"] == ready["nodes"]["gate-" + side]["instanceId"]
+        rows = dict(victim=bindings(ready, "a" if detached else "b", identity),
+                    healthy=bindings(ready, "a", survivor))
+        assert victim.obs()["connected"] is False
         assert rows["victim"]["role"] != rows["healthy"]["role"]
         if not detached:
             old = observed["budget-detached"]["victim"]
             assert victim.sid == old["sid"] != rows["victim"]["sid"]
             assert old["role"] == rows["victim"]["role"]
             assert observed["budget-detached"]["healthy"] == rows["healthy"]
-            key = "txgame:msgq:session:v2:{%s}" % old["sid"]
-            assert subprocess.check_output([*redis, "EXISTS", key], timeout=5).strip() == b"0"
+            assert rows["victim"]["ticketSeq"] > old["ticketSeq"]
         observed[phase] = rows
 
     def reward(p):
@@ -421,6 +413,7 @@ def test_instance_budget(cluster, bot):
         reclaimed = observed["reclaimed"] = mailbox(gate_a, 1, charged=replay_charge(frames))
         assert reclaimed["reclaimed"] == empty["reclaimed"] + 1 and reclaimed["charged"] > 0
         observed["rejection"] = victim.ended()
+        observed["retired"] = wait_retired(ready, observed["budget-detached"]["victim"])
         assert healthy.obs()["ack"] == held["lastSentAck"] == before["ack"]
     finally:
         healthy.op("resume", args=dict(generation=before["generation"]))

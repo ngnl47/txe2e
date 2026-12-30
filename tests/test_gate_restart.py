@@ -5,7 +5,8 @@ import subprocess
 
 import pytest
 
-from tools.check_environment import check_replacement, check_split_members
+from tools.access import read_access, reject_first_login, wait_for_guard
+from tools.check_environment import check_replacement, check_split_members, service_instances
 from tools.player import Player
 
 
@@ -29,7 +30,7 @@ def test_members_require_complete_retirement_and_readiness():
             check_split_members(rows, nodes)
 
 
-@pytest.mark.parametrize("environment", ["lobby"], indirect=True)
+@pytest.mark.parametrize("environment", ["lobby", "lobby-combined"], indirect=True)
 def test_gate_restart(environment, inputs):
     bot, ctl, ready, observed = environment
     account = "debug:e3-gate"
@@ -60,20 +61,25 @@ def test_gate_restart(environment, inputs):
     observed["oldNotifyBeforePong"] = notification(original, rid, 11)
     online = original.obs()
     assert online["connected"] and not online["transportClosed"]
+    initial = observed["initial"] = read_access(ready, rid)
+    assert initial["gate"] == ready["nodes"]["gate"]["instanceId"] and initial["sid"] == old["sessionId"]
     change = ctl.request("restart", node="gate")
     assert change["old"]["pid"] == ready["nodes"]["gate"]["pid"]
     assert change["old"]["exitCode"] == 0
     check_replacement(change["old"], change["new"])
-    check_split_members(ctl.request("members")["members"], dict(ready["nodes"], gate=change["new"]))
+    instances = service_instances(ready)
+    check_split_members(ctl.request("members")["members"], dict(instances, gate=change["new"]))
     for name in ("game", "login"):
-        os.kill(ready["nodes"][name]["pid"], 0)
+        os.kill(instances[name]["pid"], 0)
     observed["afterRestart"] = original.op("call", command="System_Ping", args={"probeID": 12}, error="disconnected")
     closed = original.obs()
     assert closed["generation"] == online["generation"] and closed["transportClosed"] and not closed["connected"]
     observed.update(online=online, closed=closed, oldRestore=original.ended())
     original.op("release")
 
-    # 首次重新登录由普通场景报告实际步骤，可直接检查有没有执行 CreateRole。
+    observed["guard"] = reject_first_login(bot, ready, change["new"], account, initial)
+    wait_for_guard()
+    # 保护期后重新走完整 Login，普通场景报告实际步骤，检查有没有执行 CreateRole。
     bundle, root = inputs
     run = subprocess.run([bundle / "txbot", "--scenario", "lobby", "--login", url, "--credential", account],
                          cwd=root, capture_output=True, timeout=60, check=True)
@@ -82,12 +88,17 @@ def test_gate_restart(environment, inputs):
     assert report["status"] == "passed"
     assert report["steps"][:3] == ["HTTP Login", "AccountReady", "Role Ready"]
     assert "CreateRole" not in report["steps"] and "Notify→Pong" in report["steps"]
-    observed["firstReloginSteps"] = report["steps"]
+    observed["reloginSteps"] = report["steps"]
+    current = observed["afterRelogin"] = read_access(ready, rid)
+    assert current["ticketSeq"] > initial["ticketSeq"]
     assert roles() == [rid]
     replacement = Player(bot, "fresh")
     fresh = replacement.op("login", credential=account)
     assert fresh["roleId"] == rid and fresh["sessionId"] > 0 and fresh["sessionId"] != old["sessionId"]
     assert roles() == [rid]
     assert bag == replacement.call("Bag_Get")
+    binding = observed["fresh"] = read_access(ready, rid)
+    assert binding["gate"] == change["new"]["instanceId"] and binding["sid"] == fresh["sessionId"]
+    assert binding["ticketSeq"] > current["ticketSeq"]
     observed.update(roleId=rid, oldSid=old["sessionId"], freshSid=fresh["sessionId"],
                     rolesAfter=[rid], bag=bag, freshNotifyBeforePong=notification(replacement, rid, 13))

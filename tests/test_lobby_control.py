@@ -15,7 +15,7 @@ class LobbyCommands(Commands):
         return message
 
 
-@pytest.mark.parametrize("cluster", ["lobby"], indirect=True)
+@pytest.mark.parametrize("cluster", ["lobby", "lobby-combined"], indirect=True)
 def test_lobby_control(cluster, inputs):
     _, ready, evidence, work = cluster
     bundle, _ = inputs
